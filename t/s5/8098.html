@@ -1,0 +1,1483 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script>MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},options:{skipHtmlTags:['script','noscript','style','textarea','pre']}};</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<title>RRB NTPC CBT-I Official Paper (Held On: 5 Jan 2021 Shift 1)</title>
+<style>
+/* ── RESET ── */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Sans',sans-serif;
+  background:#f5f5f5;color:#1a1a1a;font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+
+/* ════════════════════════════════════
+   ATTEMPT MODE — BLACK HEADER (exact)
+   ════════════════════════════════════ */
+#hdr-attempt{
+  display:flex;align-items:center;justify-content:space-between;
+  background:#1a1a2e;color:#fff;
+  height:56px;padding:0 14px;
+  position:sticky;top:0;z-index:600;
+  box-shadow:0 2px 6px rgba(0,0,0,.4)
+}
+.hdr-left{display:flex;align-items:center;gap:10px}
+.hdr-pause{
+  width:34px;height:34px;border-radius:50%;
+  border:2px solid #fff;background:transparent;
+  color:#fff;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  font-size:14px;flex-shrink:0
+}
+.hdr-timer{font-size:20px;font-weight:700;letter-spacing:.5px;color:#fff}
+.hdr-testname{font-size:13px;color:#ccc;max-width:200px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hdr-hamburger{
+  width:34px;height:34px;background:transparent;
+  border:none;color:#fff;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px
+}
+.hdr-hamburger span{width:22px;height:2px;background:#fff;border-radius:2px;display:block}
+
+/* ════════════════════════════════════
+   VIEW MODE — WHITE HEADER
+   ════════════════════════════════════ */
+#hdr-view{
+  display:none;
+  align-items:center;
+  background:#1a1a2e;color:#fff;
+  height:56px;padding:0 14px;gap:12px;
+  position:sticky;top:0;z-index:600;
+  box-shadow:0 2px 6px rgba(0,0,0,.3)
+}
+.hdr-back{background:transparent;border:none;color:#fff;
+  font-size:22px;cursor:pointer;padding:4px 6px}
+.hdr-vtitle{font-size:15px;font-weight:600;color:#fff;flex:1;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hdr-lang-icon{
+  width:34px;height:34px;border-radius:4px;
+  background:rgba(255,255,255,.15);
+  display:flex;align-items:center;justify-content:center;
+  font-size:12px;font-weight:700;color:#fff;cursor:pointer
+}
+.hdr-hamburger2{
+  width:34px;height:34px;background:transparent;
+  border:none;color:#fff;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px
+}
+.hdr-hamburger2 span{width:22px;height:2px;background:#fff;border-radius:2px;display:block}
+
+/* ════════════════════════════════════
+   SECTION TABS (both modes)
+   ════════════════════════════════════ */
+.sec-tabs{
+  background:#fff;
+  border-bottom:1px solid #e0e0e0;
+  display:flex;overflow-x:auto;
+  position:sticky;top:56px;z-index:500;
+  scrollbar-width:none
+}
+.sec-tabs::-webkit-scrollbar{display:none}
+.stab{
+  padding:0 18px;height:48px;
+  border:none;background:transparent;
+  font-size:14px;font-weight:500;color:#666;
+  cursor:pointer;white-space:nowrap;
+  border-bottom:3px solid transparent;
+  margin-bottom:-1px;transition:color .15s
+}
+.stab.active{color:#1a1a2e;border-bottom-color:#1a1a2e;font-weight:700}
+.stab:hover{color:#1a1a2e}
+
+/* ════════════════════════════════════
+   ATTEMPT MODE LAYOUT — single column
+   ════════════════════════════════════ */
+#mode-attempt{display:block}
+#mode-view{display:none}
+.attempt-body{max-width:780px;margin:0 auto;padding:12px 12px 80px}
+
+/* ── per-question header row (Q number + time + marks + icons) ── */
+.qrow-hdr{
+  display:flex;align-items:center;gap:8px;
+  padding:10px 0 6px;
+  border-bottom:1px solid #ebebeb;
+  margin-bottom:0
+}
+.qnum-circle{
+  width:32px;height:32px;border-radius:50%;
+  background:#bbb;color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  font-size:13px;font-weight:700;flex-shrink:0;
+  transition:background .2s
+}
+.qnum-circle.attempted{background:#2196f3}
+.qnum-circle.marked{background:#ff9800}
+.qnum-circle.correct{background:#4caf50}
+.qnum-circle.wrong{background:#f44336}
+.qtimer{display:flex;align-items:center;gap:4px;font-size:12px;color:#888}
+.qtimer svg{opacity:.6}
+.badge-pos{
+  background:#e8f5e9;color:#388e3c;
+  font-size:12px;font-weight:700;
+  padding:2px 8px;border-radius:4px;border:1px solid #c8e6c9
+}
+.badge-neg{
+  background:#fce4ec;color:#c62828;
+  font-size:12px;font-weight:700;
+  padding:2px 8px;border-radius:4px;border:1px solid #f8bbd0
+}
+.qicons{margin-left:auto;display:flex;align-items:center;gap:14px}
+.qicon-btn{background:none;border:none;cursor:pointer;color:#aaa;
+  display:flex;align-items:center;font-size:18px;padding:2px}
+.qicon-btn.star-on{color:#f59e0b}
+.qicon-btn.bookmark-on{color:#2196f3}
+
+/* ── question card (attempt) ── */
+.qcard-attempt{
+  background:#fff;
+  border-radius:0;
+  margin-bottom:0;
+  padding-bottom:14px;
+  border-bottom:6px solid #f5f5f5;
+  display:none
+}
+.qcard-attempt.active-card{
+  display:block
+}
+.qcard-body-a{padding:14px 0 0}
+.qtext{font-size:15px;line-height:1.9;word-break:break-word;color:#1a1a1a}
+.qtext img{max-width:100%;height:auto;display:block;margin:8px 0;border-radius:4px}
+.passage{
+  background:#fff8e1;border-left:3px solid #fbc02d;
+  padding:10px 12px;margin-bottom:12px;
+  border-radius:0 4px 4px 0;font-size:14px;line-height:1.8
+}
+.passage img{max-width:100%;height:auto}
+
+/* ── options (attempt) ── */
+.opts-wrap{margin-top:14px;display:flex;flex-direction:column;gap:0}
+.opt-a{
+  display:flex;align-items:center;
+  padding:13px 14px;
+  border:1px solid #e0e0e0;
+  border-radius:6px;
+  margin-bottom:8px;
+  cursor:pointer;
+  background:#fff;
+  transition:border-color .12s,background .12s;
+  position:relative
+}
+.opt-a:hover{border-color:#aaa}
+.opt-num{
+  font-size:13px;color:#888;font-style:italic;
+  margin-right:12px;min-width:18px;flex-shrink:0
+}
+.opt-body-a{flex:1;font-size:15px;line-height:1.7;word-break:break-word}
+.opt-body-a img{max-width:100%;height:auto}
+
+/* selected (blue border + light blue bg) */
+.opt-a.sel{
+  border-color:#2196f3;
+  background:#e3f2fd
+}
+/* after submit — correct */
+.opt-a.reveal-correct{
+  border-color:#4caf50;background:#e8f5e9
+}
+/* after submit — user wrong */
+.opt-a.reveal-wrong{
+  border-color:#f44336;background:#fce4ec
+}
+.opt-a .opt-icon{
+  margin-left:10px;flex-shrink:0;
+  font-size:18px
+}
+
+/* ── bottom 3-button bar (attempt) ── */
+.bottom-bar{
+  position:fixed;bottom:0;left:0;right:0;
+  background:#fff;
+  border-top:1px solid #e0e0e0;
+  display:flex;align-items:center;gap:0;
+  padding:8px 12px;z-index:550;
+  box-shadow:0 -2px 8px rgba(0,0,0,.07)
+}
+.btn-mark-next{
+  flex:1;padding:11px 4px;
+  border:1.5px solid #888;border-radius:6px;
+  background:#fff;color:#333;
+  font-size:13px;font-weight:600;cursor:pointer;
+  margin-right:8px
+}
+.btn-clear{
+  flex:1;padding:11px 4px;
+  border:1.5px solid #888;border-radius:6px;
+  background:#fff;color:#333;
+  font-size:13px;font-weight:600;cursor:pointer;
+  margin-right:8px
+}
+.btn-save-next{
+  flex:1;padding:11px 4px;
+  border:none;border-radius:6px;
+  background:#4a6cf7;color:#fff;
+  font-size:13px;font-weight:600;cursor:pointer
+}
+
+/* ════════════════════════════════════
+   SIDE PANEL (hamburger drawer)
+   ════════════════════════════════════ */
+#side-overlay{
+  display:none;position:fixed;inset:0;
+  background:rgba(0,0,0,.45);z-index:700
+}
+#side-panel{
+  position:fixed;top:0;right:0;bottom:0;width:320px;
+  background:#fff;z-index:800;
+  transform:translateX(100%);transition:transform .25s ease;
+  display:flex;flex-direction:column;overflow:hidden
+}
+#side-panel.open{transform:translateX(0)}
+.sp-tabs{
+  display:flex;border-bottom:2px solid #f0f0f0;flex-shrink:0
+}
+.sp-tab{
+  flex:1;padding:14px;border:none;background:transparent;
+  font-size:14px;font-weight:600;cursor:pointer;color:#888;
+  border-bottom:3px solid transparent;margin-bottom:-2px
+}
+.sp-tab.active{color:#1a1a2e;border-bottom-color:#1a1a2e}
+.sp-body{flex:1;overflow-y:auto;padding:0}
+.sp-body::-webkit-scrollbar{width:4px}
+.sp-body::-webkit-scrollbar-thumb{background:#ddd}
+.sp-instructions{
+  display:flex;align-items:center;gap:8px;
+  padding:12px 16px;border-bottom:1px solid #f0f0f0;
+  cursor:pointer;font-size:14px;color:#555
+}
+/* legend */
+.sp-legend{
+  display:flex;flex-wrap:wrap;gap:12px;
+  padding:12px 16px;border-bottom:1px solid #f0f0f0
+}
+.leg-item{display:flex;align-items:center;gap:7px;font-size:12px;color:#555}
+.leg-dot{
+  width:20px;height:20px;border-radius:50%;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  font-size:10px
+}
+.leg-star{background:transparent;font-size:18px;color:#f44336}
+.leg-grey{background:#bbb}
+.leg-blue{background:#2196f3}
+.leg-white{background:#fff;border:1.5px solid #ccc}
+/* section block */
+.sp-sec-block{border-bottom:1px solid #f0f0f0}
+.sp-sec-hdr{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:12px 16px;cursor:pointer;font-weight:700;font-size:14px
+}
+.sp-sec-stats{
+  display:flex;align-items:center;gap:12px;
+  padding:4px 16px 10px;font-size:13px
+}
+.sp-stat{display:flex;align-items:center;gap:5px}
+.sp-stat .dot{width:14px;height:14px;border-radius:50%;flex-shrink:0}
+.sp-pal{
+  display:flex;flex-wrap:wrap;gap:8px;
+  padding:4px 16px 14px
+}
+.pal-btn{
+  width:38px;height:38px;border-radius:50%;
+  border:1.5px solid #ccc;background:#fff;
+  font-size:13px;font-weight:600;color:#555;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;
+  transition:all .15s;flex-shrink:0
+}
+.pal-btn:hover{border-color:#2196f3;color:#2196f3}
+.pal-btn.p-attempted{background:#2196f3;border-color:#2196f3;color:#fff}
+.pal-btn.p-marked{background:#ff9800;border-color:#ff9800;color:#fff}
+.pal-btn.p-correct{background:#4caf50;border-color:#4caf50;color:#fff}
+.pal-btn.p-wrong{background:#f44336;border-color:#f44336;color:#fff}
+.pal-btn.p-current{box-shadow:0 0 0 3px rgba(33,150,243,.4)}
+/* submit btn */
+.sp-submit{
+  flex-shrink:0;padding:14px 16px;
+  border-top:1px solid #e0e0e0
+}
+.sp-submit-btn{
+  width:100%;padding:13px;
+  background:#78909c;color:#fff;
+  border:none;border-radius:6px;
+  font-size:15px;font-weight:700;letter-spacing:.5px;
+  cursor:pointer;text-transform:uppercase
+}
+.sp-submit-btn:hover{background:#546e7a}
+
+/* submit confirm modal */
+#submit-modal{
+  display:none;position:fixed;inset:0;
+  background:rgba(0,0,0,.5);z-index:900;
+  align-items:center;justify-content:center
+}
+#submit-modal.show{display:flex}
+.modal-box{
+  background:#fff;border-radius:12px;
+  padding:24px;width:320px;max-width:90vw
+}
+.modal-row{display:flex;justify-content:space-between;
+  padding:10px 0;border-bottom:1px solid #f0f0f0;font-size:14px}
+.modal-row:last-of-type{border-bottom:none}
+.modal-label{color:#555}
+.modal-val{font-weight:700;color:#333}
+.modal-timer{color:#2196f3;font-weight:700}
+.modal-q{font-weight:700;font-size:15px;margin:16px 0 14px;text-align:center}
+.modal-btns{display:flex;gap:10px;margin-top:4px}
+.modal-yes{
+  flex:1;padding:12px;border:none;border-radius:6px;
+  background:#4a6cf7;color:#fff;font-size:14px;font-weight:700;cursor:pointer
+}
+.modal-no{
+  flex:1;padding:12px;border:none;border-radius:6px;
+  background:#90a4ae;color:#fff;font-size:14px;font-weight:700;cursor:pointer
+}
+
+/* ════════════════════════════════════
+   VIEW / SOLUTIONS MODE
+   ════════════════════════════════════ */
+.view-body{padding:0}
+/* top Q-number filter row */
+.sol-qrow{
+  background:#fff;
+  border-bottom:1px solid #e0e0e0;
+  display:flex;overflow-x:auto;gap:8px;
+  padding:10px 12px;
+  position:sticky;top:104px;z-index:490;
+  scrollbar-width:none
+}
+.sol-qrow::-webkit-scrollbar{display:none}
+.sol-qbtn{
+  width:34px;height:34px;border-radius:50%;flex-shrink:0;
+  border:1.5px solid #ccc;background:#f5f5f5;
+  font-size:12px;font-weight:600;color:#555;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  transition:all .15s
+}
+.sol-qbtn.sq-correct{background:#4caf50;border-color:#4caf50;color:#fff}
+.sol-qbtn.sq-wrong{background:#f44336;border-color:#f44336;color:#fff}
+.sol-qbtn.sq-skip{background:#bbb;border-color:#bbb;color:#fff}
+/* solution question card */
+.sol-card{
+  background:#fff;
+  border-bottom:6px solid #f5f5f5
+}
+.sol-card-hdr{
+  display:flex;align-items:center;gap:8px;
+  padding:12px 14px 8px;border-bottom:1px solid #f0f0f0
+}
+.sol-card-body{padding:12px 14px}
+/* option in solution view */
+.opt-sol{
+  display:flex;align-items:center;
+  padding:12px 14px;
+  border:1px solid #e8e8e8;border-radius:6px;
+  margin-bottom:8px;background:#fff;position:relative
+}
+.opt-sol.sol-correct{
+  border-color:#4caf50;background:#f1f8e9
+}
+.opt-sol.sol-wrong-sel{
+  border-color:#f44336;background:#fce4ec
+}
+.your-answer-badge{
+  display:inline-block;
+  background:#2196f3;color:#fff;
+  font-size:10px;font-weight:700;letter-spacing:.3px;
+  padding:3px 8px;border-radius:10px;
+  margin-left:8px;text-transform:uppercase;flex-shrink:0
+}
+.status-badge{
+  display:inline-block;font-size:12px;font-weight:700;
+  padding:3px 10px;border-radius:4px;border:1px solid transparent;
+  margin-right:6px
+}
+.status-skip{background:#eceff1;color:#546e7a;border-color:#cfd8dc}
+.status-ok{background:#e8f5e9;color:#388e3c;border-color:#c8e6c9}
+.status-err{background:#fce4ec;color:#c62828;border-color:#f8bbd0}
+.opt-sol-num{font-size:13px;color:#888;font-style:italic;
+  margin-right:12px;min-width:18px;flex-shrink:0}
+.opt-sol-body{flex:1;font-size:15px;line-height:1.7;word-break:break-word}
+.opt-sol-body img{max-width:100%;height:auto}
+.opt-sol-icon{
+  margin-left:10px;flex-shrink:0;
+  display:flex;align-items:center;gap:4px
+}
+/* "Correct Answers Is: X" bar */
+.correct-bar{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:10px 14px;font-size:13px;font-weight:600;color:#333;
+  border-top:1px solid #e8e8e8
+}
+.correct-pct{color:#888;font-weight:400}
+/* SOLUTION section */
+.solution-section{padding:12px 14px 4px}
+.sol-heading{
+  font-size:13px;font-weight:700;
+  letter-spacing:.5px;color:#333;
+  text-transform:uppercase;margin-bottom:10px
+}
+.sol-text{font-size:14px;line-height:1.9;word-break:break-word}
+.sol-text img{max-width:100%;height:auto;display:block;margin:8px 0}
+/* bottom bar solutions */
+.sol-bottom-bar{
+  position:fixed;bottom:0;left:0;right:0;
+  background:#fff;border-top:1px solid #e0e0e0;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:8px 14px;z-index:550;gap:10px;
+  box-shadow:0 -2px 6px rgba(0,0,0,.07)
+}
+.sol-reattempt{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:500;color:#333}
+.toggle-wrap{position:relative;width:44px;height:24px;cursor:pointer}
+.toggle-track{
+  width:44px;height:24px;border-radius:12px;
+  background:#4a6cf7;transition:background .2s
+}
+.toggle-track.off{background:#ccc}
+.toggle-thumb{
+  position:absolute;top:3px;left:3px;
+  width:18px;height:18px;border-radius:50%;
+  background:#fff;transition:left .2s;
+  box-shadow:0 1px 3px rgba(0,0,0,.3)
+}
+.toggle-track:not(.off) + .toggle-thumb,
+.toggle-thumb.on{left:23px}
+.sol-nav{display:flex;gap:8px}
+.sol-nav-btn{
+  width:42px;height:42px;border-radius:50%;
+  background:#4a6cf7;border:none;color:#fff;
+  font-size:18px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center
+}
+.sol-nav-btn:disabled{background:#ccc;cursor:default}
+
+/* ── section filter in solutions header ── */
+.sol-sec-dropdown{
+  font-size:13px;color:#4a6cf7;font-weight:600;
+  display:flex;align-items:center;gap:4px;cursor:pointer;
+  padding:4px 0
+}
+
+/* ════════════════════════════════════
+   ANALYSIS / RESULTS PAGE
+   ════════════════════════════════════ */
+#mode-analysis{display:none}
+.analysis-body{max-width:600px;margin:0 auto;padding:16px 14px 80px}
+.analysis-header{
+  background:linear-gradient(135deg,#1a1a2e 0%,#16213e 100%);
+  color:#fff;border-radius:12px;padding:20px;margin-bottom:16px;
+  text-align:center
+}
+.analysis-title{font-size:18px;font-weight:700;margin-bottom:4px}
+.analysis-subtitle{font-size:13px;color:#aaa;margin-bottom:16px}
+.analysis-score-big{font-size:42px;font-weight:800;color:#4a6cf7}
+.analysis-score-max{font-size:16px;color:#aaa;font-weight:400}
+.analysis-stats-row{
+  display:flex;justify-content:space-around;
+  margin-top:18px;padding-top:16px;
+  border-top:1px solid rgba(255,255,255,.15)
+}
+.analysis-stat{text-align:center}
+.analysis-stat-val{font-size:22px;font-weight:700}
+.analysis-stat-label{font-size:11px;color:#aaa;margin-top:2px}
+.analysis-card{
+  background:#fff;border-radius:10px;
+  padding:16px;margin-bottom:12px;
+  box-shadow:0 1px 4px rgba(0,0,0,.08)
+}
+.analysis-card-title{font-size:14px;font-weight:700;color:#333;margin-bottom:12px}
+.rank-row{display:flex;justify-content:space-around;gap:10px}
+.rank-box{flex:1;text-align:center;background:#f4f6ff;border:1px solid #e2e8ff;
+  border-radius:10px;padding:12px 6px}
+.rank-val{font-size:22px;font-weight:800;color:#4a6cf7}
+.rank-label{font-size:11px;color:#888;margin-top:3px}
+.rank-meta{font-size:11.5px;color:#999;margin-top:10px;line-height:1.5}
+.analysis-bar-row{
+  display:flex;align-items:center;gap:10px;margin-bottom:10px
+}
+.analysis-bar-label{font-size:13px;color:#555;min-width:80px}
+.analysis-bar-track{flex:1;height:8px;background:#eee;border-radius:4px;overflow:hidden}
+.analysis-bar-fill{height:100%;border-radius:4px;transition:width .5s}
+.analysis-bar-val{font-size:13px;font-weight:600;min-width:30px;text-align:right}
+.analysis-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.analysis-grid-item{
+  background:#f8f9fa;border-radius:8px;padding:12px;text-align:center
+}
+.analysis-grid-val{font-size:20px;font-weight:700}
+.analysis-grid-label{font-size:11px;color:#888;margin-top:2px}
+.analysis-grid-item.ag-correct .analysis-grid-val{color:#4caf50}
+.analysis-grid-item.ag-wrong .analysis-grid-val{color:#f44336}
+.analysis-grid-item.ag-skip .analysis-grid-val{color:#ff9800}
+.analysis-grid-item.ag-total .analysis-grid-val{color:#2196f3}
+.btn-view-solutions{
+  width:100%;padding:14px;border:none;border-radius:8px;
+  background:#4a6cf7;color:#fff;font-size:15px;font-weight:700;
+  cursor:pointer;margin-top:16px;letter-spacing:.3px
+}
+.btn-view-solutions:hover{background:#3d5ce0}
+
+/* section filter circles (solutions view) */
+.sol-sec-circles{
+  display:flex;gap:6px;align-items:center;padding:2px 0
+}
+.sol-sec-circle{
+  width:28px;height:28px;border-radius:50%;
+  border:2px solid #ccc;background:transparent;
+  font-size:11px;font-weight:700;color:#aaa;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;
+  transition:all .15s
+}
+.sol-sec-circle.sec-active{border-color:#4a6cf7;color:#4a6cf7;background:rgba(74,108,247,.1)}
+.sol-sec-circle.sec-all{font-size:9px;min-width:32px;border-radius:12px;padding:0 6px}
+
+/* offline notice */
+.offline-notice{
+  background:#fff3cd;color:#856404;border-bottom:1px solid #ffc107;
+  padding:6px 14px;font-size:12px;text-align:center;
+  display:none
+}
+
+/* ── responsive ── */
+@media(min-width:780px){
+  .attempt-body{padding:12px 20px 80px}
+  .bottom-bar{padding:8px 20px}
+}
+</style>
+</head>
+<body>
+
+<div class="offline-notice" id="offline-notice">
+  ⚠ Offline Mode — Images won't load. Everything else works normally.
+</div>
+
+<!-- ════════ ATTEMPT MODE HEADER ════════ -->
+<header id="hdr-attempt">
+  <div class="hdr-left">
+    <button class="hdr-pause" id="btn-pause" onclick="togglePause()">⏸</button>
+    <div>
+      <div class="hdr-timer" id="hdr-timer">90:00:00</div>
+      <div class="hdr-testname">RRB NTPC CBT-I Official Paper (Held On: 5 Jan 2021 Shift 1)</div>
+    </div>
+  </div>
+  <button class="hdr-hamburger" onclick="openPanel()">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<!-- ════════ VIEW MODE HEADER ════════ -->
+<header id="hdr-view">
+  <button class="hdr-back" onclick="switchMode('attempt')">‹</button>
+  <div>
+    <div class="hdr-vtitle">RRB NTPC CBT-I Official Paper (Held On: 5 Jan 2021 Shift 1)</div>
+    <div class="sol-sec-circles" id="sol-sec-circles"></div>
+  </div>
+  <div class="hdr-lang-icon">E अ</div>
+  <button class="hdr-hamburger2" onclick="openPanel()">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<!-- ════════ SECTION TABS ════════ -->
+<nav class="sec-tabs" id="sec-tabs"></nav>
+
+<!-- ════════ ATTEMPT MODE ════════ -->
+<div id="mode-attempt">
+  <div class="attempt-body" id="attempt-body"></div>
+</div>
+
+<!-- ════════ VIEW / SOLUTIONS MODE ════════ -->
+<div id="mode-view">
+  <div class="sol-qrow" id="sol-qrow"></div>
+  <div class="view-body" id="view-body"></div>
+</div>
+
+<!-- ════════ ANALYSIS / RESULTS PAGE ════════ -->
+<div id="mode-analysis">
+  <header id="hdr-analysis" style="display:flex;align-items:center;background:#1a1a2e;color:#fff;height:56px;padding:0 14px;gap:12px;box-shadow:0 2px 6px rgba(0,0,0,.3)">
+    <button class="hdr-back" onclick="switchMode('attempt')">&#8249;</button>
+    <div class="hdr-vtitle">RRB NTPC CBT-I Official Paper (Held On: 5 Jan 2021 Shift 1)</div>
+  </header>
+  <div class="analysis-body">
+    <div class="analysis-header">
+      <div class="analysis-title">RRB NTPC CBT-I Official Paper (Held On: 5 Jan 2021 Shift 1)</div>
+      <div class="analysis-subtitle">QUICK SUMMARY</div>
+      <div class="analysis-score-big"><span id="ana-score">0</span><span class="analysis-score-max"> / <span id="ana-max">0</span></span></div>
+      <div class="analysis-stats-row">
+        <div class="analysis-stat">
+          <div class="analysis-stat-val" id="ana-accuracy">0%</div>
+          <div class="analysis-stat-label">Accuracy</div>
+        </div>
+        <div class="analysis-stat">
+          <div class="analysis-stat-val" id="ana-attempted">0</div>
+          <div class="analysis-stat-label">Qs. Attempted</div>
+        </div>
+        <div class="analysis-stat">
+          <div class="analysis-stat-val" style="color:#4caf50" id="ana-correct-count">0</div>
+          <div class="analysis-stat-label">Correct</div>
+        </div>
+        <div class="analysis-stat">
+          <div class="analysis-stat-val" style="color:#f44336" id="ana-wrong-count">0</div>
+          <div class="analysis-stat-label">Incorrect</div>
+        </div>
+      </div>
+    </div>
+    <!-- Rank / percentile — shown only when Testbook attempt stats are present -->
+    <div class="analysis-card" id="ana-rank-card" style="display:none">
+      <div class="analysis-card-title">Rank &amp; Percentile <span style="font-size:11px;color:#999;font-weight:400">(estimated)</span></div>
+      <div class="rank-row">
+        <div class="rank-box">
+          <div class="rank-val" id="ana-rank">-</div>
+          <div class="rank-label">Est. Rank</div>
+        </div>
+        <div class="rank-box">
+          <div class="rank-val" id="ana-percentile">-</div>
+          <div class="rank-label">Percentile</div>
+        </div>
+        <div class="rank-box">
+          <div class="rank-val" id="ana-attempts">-</div>
+          <div class="rank-label">Total Attempts</div>
+        </div>
+      </div>
+      <div class="rank-meta" id="ana-rank-meta"></div>
+    </div>
+    <div class="analysis-card">
+      <div class="analysis-card-title">Question Analysis</div>
+      <div class="analysis-grid" id="ana-grid"></div>
+    </div>
+    <div class="analysis-card">
+      <div class="analysis-card-title">Section-wise Performance</div>
+      <div id="ana-sections"></div>
+    </div>
+    <button class="btn-view-solutions" onclick="switchMode('view')">Solutions &#8594;</button>
+  </div>
+</div>
+
+<!-- ════════ ATTEMPT BOTTOM BAR ════════ -->
+<div class="bottom-bar" id="attempt-bar">
+  <button class="btn-mark-next" onclick="prevQ()" id="btn-prevq" style="flex:0.6">&#8592; Prev</button>
+  <button class="btn-mark-next" onclick="markAndNext()">Mark &amp; Next</button>
+  <button class="btn-clear" onclick="clearCurrent()">Clear</button>
+  <button class="btn-save-next" onclick="saveAndNext()">Save &amp; Next</button>
+</div>
+
+<!-- ════════ SOLUTIONS BOTTOM BAR ════════ -->
+<div class="sol-bottom-bar" id="sol-bar" style="display:none">
+  <div class="sol-reattempt">
+    <div class="toggle-wrap" onclick="toggleReattempt()">
+      <div class="toggle-track" id="rt-track"></div>
+      <div class="toggle-thumb" id="rt-thumb"></div>
+    </div>
+    Reattempt Mode
+  </div>
+  <div class="sol-nav">
+    <button class="sol-nav-btn" id="btn-prev" onclick="solNav(-1)">←</button>
+    <button class="sol-nav-btn" id="btn-next" onclick="solNav(1)">→</button>
+  </div>
+</div>
+
+<!-- ════════ SIDE PANEL ════════ -->
+<div id="side-overlay" onclick="closePanel()"></div>
+<div id="side-panel">
+  <div class="sp-tabs">
+    <button class="sp-tab active" onclick="spTab(0)">Grid View</button>
+    <button class="sp-tab" onclick="spTab(1)">List View</button>
+  </div>
+  <div class="sp-body" id="sp-body">
+    <div class="sp-instructions">
+      <span style="font-size:18px;color:#555">ℹ</span>
+      <span>View Instructions</span>
+    </div>
+    <div class="sp-legend">
+      <div class="leg-item"><span class="leg-dot leg-star">★</span> Marked for Review</div>
+      <div class="leg-item"><div class="leg-dot leg-grey"></div> Unattempted</div>
+      <div class="leg-item"><div class="leg-dot leg-blue"></div> Attempted</div>
+      <div class="leg-item"><div class="leg-dot leg-white"></div> Unseen</div>
+    </div>
+    <div id="sp-sections"></div>
+  </div>
+  <div class="sp-submit">
+    <button class="sp-submit-btn" onclick="openSubmitModal()">Submit Test</button>
+  </div>
+</div>
+
+<!-- ════════ SUBMIT CONFIRM MODAL ════════ -->
+<div id="submit-modal">
+  <div class="modal-box">
+    <div class="modal-row">
+      <span class="modal-label">Time Left</span>
+      <span class="modal-val modal-timer" id="modal-timer">90:00:00</span>
+    </div>
+    <div class="modal-row">
+      <span class="modal-label">Attempted</span>
+      <span class="modal-val" id="modal-attempted">0</span>
+    </div>
+    <div class="modal-row">
+      <span class="modal-label">Unattempted</span>
+      <span class="modal-val" id="modal-unattempted">100</span>
+    </div>
+    <div class="modal-row">
+      <span class="modal-label">Marked</span>
+      <span class="modal-val" id="modal-marked">0</span>
+    </div>
+    <div class="modal-q">Are you sure you want to submit the test?</div>
+    <div class="modal-btns">
+      <button class="modal-yes" onclick="confirmSubmit()">Yes</button>
+      <button class="modal-no" onclick="closeSubmitModal()">No</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════════════════
+// DATA
+// ══════════════════════════════════════════
+var Q_MAP      = {"1": {"correct": 3, "pos": 1, "neg": 0, "si": 0}, "2": {"correct": 0, "pos": 1, "neg": 0, "si": 0}, "3": {"correct": 3, "pos": 1, "neg": 0, "si": 0}, "4": {"correct": 0, "pos": 1, "neg": 0, "si": 0}, "5": {"correct": 2, "pos": 1, "neg": 0, "si": 0}, "6": {"correct": 2, "pos": 1, "neg": 0, "si": 0}, "7": {"correct": 2, "pos": 1, "neg": 0, "si": 0}, "8": {"correct": 1, "pos": 1, "neg": 0, "si": 0}, "9": {"correct": 0, "pos": 1, "neg": 0, "si": 0}, "10": {"correct": 0, "pos": 1, "neg": 0, "si": 0}, "11": {"correct": 3, "pos": 1, "neg": 0, "si": 0}, "12": {"correct": 0, "pos": 1, "neg": 0, "si": 0}, "13": {"correct": 1, "pos": 1, "neg": 0, "si": 0}, "14": {"correct": 1, "pos": 1, "neg": 0, "si": 0}, "15": {"correct": 2, "pos": 1, "neg": 0, "si": 0}, "16": {"correct": 2, "pos": 1, "neg": 0, "si": 0}, "17": {"correct": 3, "pos": 1, "neg": 0, "si": 0}, "18": {"correct": 2, "pos": 1, "neg": 0, "si": 0}, "19": {"correct": 0, "pos": 1, "neg": 0, "si": 0}, "20": {"correct": 2, "pos": 1, "neg": 0, "si": 0}, "21": {"correct": 2, "pos": 1, "neg": 0, "si": 0}, "22": {"correct": 0, "pos": 1, "neg": 0, "si": 0}, "23": {"correct": 1, "pos": 1, "neg": 0, "si": 0}, "24": {"correct": 0, "pos": 1, "neg": 0, "si": 0}, "25": {"correct": 3, "pos": 1, "neg": 0, "si": 0}, "26": {"correct": 3, "pos": 1, "neg": 0, "si": 0}, "27": {"correct": 1, "pos": 1, "neg": 0, "si": 0}, "28": {"correct": 0, "pos": 1, "neg": 0, "si": 0}, "29": {"correct": 3, "pos": 1, "neg": 0, "si": 0}, "30": {"correct": 3, "pos": 1, "neg": 0, "si": 0}, "31": {"correct": 1, "pos": 1, "neg": 0, "si": 0}, "32": {"correct": 0, "pos": 1, "neg": 0, "si": 0}, "33": {"correct": 3, "pos": 1, "neg": 0, "si": 0}, "34": {"correct": 0, "pos": 1, "neg": 0, "si": 0}, "35": {"correct": 3, "pos": 1, "neg": 0, "si": 0}, "36": {"correct": 1, "pos": 1, "neg": 0, "si": 0}, "37": {"correct": 2, "pos": 1, "neg": 0, "si": 0}, "38": {"correct": 2, "pos": 1, "neg": 0, "si": 0}, "39": {"correct": 3, "pos": 1, "neg": 0, "si": 0}, "40": {"correct": 1, "pos": 1, "neg": 0, "si": 0}, "41": {"correct": 0, "pos": 1, "neg": 0, "si": 0}, "42": {"correct": 3, "pos": 1, "neg": 0, "si": 0}, "43": {"correct": 2, "pos": 1, "neg": 0, "si": 0}, "44": {"correct": 0, "pos": 1, "neg": 0, "si": 0}, "45": {"correct": 1, "pos": 1, "neg": 0, "si": 0}, "46": {"correct": 2, "pos": 1, "neg": 0, "si": 0}, "47": {"correct": 2, "pos": 1, "neg": 0, "si": 0}, "48": {"correct": 2, "pos": 1, "neg": 0, "si": 0}, "49": {"correct": 0, "pos": 1, "neg": 0, "si": 0}, "50": {"correct": 2, "pos": 1, "neg": 0, "si": 0}, "51": {"correct": 3, "pos": 1, "neg": 0, "si": 0}, "52": {"correct": 1, "pos": 1, "neg": 0, "si": 0}, "53": {"correct": 0, "pos": 1, "neg": 0, "si": 0}, "54": {"correct": 2, "pos": 1, "neg": 0, "si": 0}, "55": {"correct": 3, "pos": 1, "neg": 0, "si": 0}, "56": {"correct": 3, "pos": 1, "neg": 0, "si": 0}, "57": {"correct": 2, "pos": 1, "neg": 0, "si": 0}, "58": {"correct": 1, "pos": 1, "neg": 0, "si": 0}, "59": {"correct": 1, "pos": 1, "neg": 0, "si": 0}, "60": {"correct": 3, "pos": 1, "neg": 0, "si": 0}, "61": {"correct": 1, "pos": 1, "neg": 0, "si": 0}, "62": {"correct": 2, "pos": 1, "neg": 0, "si": 0}, "63": {"correct": 1, "pos": 1, "neg": 0, "si": 0}, "64": {"correct": 0, "pos": 1, "neg": 0, "si": 0}, "65": {"correct": 2, "pos": 1, "neg": 0, "si": 0}, "66": {"correct": 2, "pos": 1, "neg": 0, "si": 0}, "67": {"correct": 3, "pos": 1, "neg": 0, "si": 0}, "68": {"correct": 2, "pos": 1, "neg": 0, "si": 0}, "69": {"correct": 0, "pos": 1, "neg": 0, "si": 0}, "70": {"correct": 1, "pos": 1, "neg": 0, "si": 0}, "71": {"correct": 1, "pos": 1, "neg": 0, "si": 0}, "72": {"correct": 1, "pos": 1, "neg": 0, "si": 0}, "73": {"correct": 1, "pos": 1, "neg": 0, "si": 0}, "74": {"correct": 1, "pos": 1, "neg": 0, "si": 0}, "75": {"correct": 0, "pos": 1, "neg": 0, "si": 0}, "76": {"correct": 1, "pos": 1, "neg": 0, "si": 0}, "77": {"correct": 0, "pos": 1, "neg": 0, "si": 0}, "78": {"correct": 2, "pos": 1, "neg": 0, "si": 0}, "79": {"correct": 3, "pos": 1, "neg": 0, "si": 0}, "80": {"correct": 0, "pos": 1, "neg": 0, "si": 0}, "81": {"correct": 3, "pos": 1, "neg": 0, "si": 0}, "82": {"correct": 2, "pos": 1, "neg": 0, "si": 0}, "83": {"correct": 3, "pos": 1, "neg": 0, "si": 0}, "84": {"correct": 0, "pos": 1, "neg": 0, "si": 0}, "85": {"correct": 1, "pos": 1, "neg": 0, "si": 0}, "86": {"correct": 1, "pos": 1, "neg": 0, "si": 0}, "87": {"correct": 0, "pos": 1, "neg": 0, "si": 0}, "88": {"correct": 2, "pos": 1, "neg": 0, "si": 0}, "89": {"correct": 0, "pos": 1, "neg": 0, "si": 0}, "90": {"correct": 3, "pos": 1, "neg": 0, "si": 0}, "91": {"correct": 3, "pos": 1, "neg": 0, "si": 0}, "92": {"correct": 2, "pos": 1, "neg": 0, "si": 0}, "93": {"correct": 0, "pos": 1, "neg": 0, "si": 0}, "94": {"correct": 2, "pos": 1, "neg": 0, "si": 0}, "95": {"correct": 2, "pos": 1, "neg": 0, "si": 0}, "96": {"correct": 3, "pos": 1, "neg": 0, "si": 0}, "97": {"correct": 1, "pos": 1, "neg": 0, "si": 0}, "98": {"correct": 1, "pos": 1, "neg": 0, "si": 0}, "99": {"correct": 1, "pos": 1, "neg": 0, "si": 0}, "100": {"correct": 3, "pos": 1, "neg": 0, "si": 0}};
+var Q_DATA     = [{"n": 1, "si": 0, "text": "Who was the eighth Secretary-General of UN?", "comp": "", "opts": ["Antonio Guterres", "Kofi Annan", "U Thant", "Ban Ki-Moon"], "cidx": 3, "sol": "<p>The correct answer is&nbsp;<u><strong>Ban Ki-Moon</strong></u>.</p>\n\n<p><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/key-point-image.png\" width=\"26px\" /><strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Key Points</u></span></strong></span></p>\n\n<ul>\n\t<li><strong>Ban Ki-moon </strong>was the <strong>United Nations eighth&nbsp;Secretary-General.</strong></li>\n\t<li>His first priority has been to rally world leaders behind a series of emerging global concerns, ranging from climate change and economic turmoil to pandemics and rising food, energy, and water pressures.</li>\n\t<li>He has worked to develop bridges and strengthen the Organization by giving voice to the world&#39;s poorest and most vulnerable people.</li>\n\t<li>Mr. Ban was in office from January 1, 2007, to December 31, 2016.</li>\n\t<li>The General Assembly unanimously re-elected him for a second term on June 21, 2011.</li>\n</ul>\n\n<p><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/important-point-image.png\" width=\"26px\" /><strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Important Points</u></span></strong></span></p>\n\n<ul>\n\t<li><strong>Ant&oacute;nio Manuel de Oliveira Guterres</strong>&nbsp;is a Portuguese politician who has served as the United Nations&#39; ninth Secretary-General since 2017.</li>\n\t<li>From January 1997 to December 2006, <strong>Kofi Atta Annan</strong>, a Ghanaian diplomat, served as the United Nations&#39; seventh Secretary-General.</li>\n\t<li><strong>Maha Thray Sithu U Thant, sometimes known as U Thant</strong>, was a Burmese diplomat who served as the UN&#39;s third Secretary-General from 1961 to 1971, making him the first non-Scandinavian to hold the position.</li>\n</ul>\n", "pos": 0, "neg": 0}, {"n": 2, "si": 0, "text": "Which of the following Indian mines is one of the world&#39;s largest uranium mine?", "comp": "", "opts": ["Tummalapalle mine", "Jaduguda mine", "Narwapahar mine", "Bhatin mine"], "cidx": 0, "sol": "<p>The Tummalapalle Mine\u00a0is a uranium mine found in Tumalapalli hamlet in Kadapa, Andhra Pradesh, India. The results of studies undertaken by India's Atomic Energy Commission in 2011 led analysts to believe that this mine may hold one of the world's greatest uranium reserves.</p>\n", "pos": 0, "neg": 0}, {"n": 3, "si": 0, "text": "The ratio of two weights, 27 kg and 108 g, is:", "comp": "", "opts": ["300 : 1", "240 : 1", "270 : 1", "250 : 1"], "cidx": 3, "sol": "<p><strong>Given:</strong></p>\n\n<p>The ratio of two weights = 27 kg = 27&nbsp;&times; 1000 = 27000 g&nbsp;and 108 g</p>\n\n<p><strong>Calculation:</strong></p>\n\n<p>Required ratio = 27000 : 108</p>\n\n<p>&rArr; 250 : 1</p>\n\n<p><strong>&there4; Required ratio is 250 : 1</strong></p>\n", "pos": 0, "neg": 0}, {"n": 4, "si": 0, "text": "Which temple in Thanjavur has chola architecture and was built by Emperor Rajaraja?", "comp": "", "opts": ["Brihadisvara Temple", "Naganathaswamy Temple", "Thirumananjeri Temple", "Lord Murugan Temple"], "cidx": 0, "sol": "<p>Thanjavur's Brihadisvara Temple\u00a0is a Hindu shrine dedicated to Shiva. It is one of the largest temples in South India and a model of fully realised Tamil architecture. Built between 1003 and 1010 AD by Raja Raja Chola I. This 11th-century temple's initial monuments were built around a moat.</p>\n", "pos": 0, "neg": 0}, {"n": 5, "si": 0, "text": "<p>How many D&#39;s are there in the&nbsp; following series which are immediately followed by W but NOT immediately preceded by K?</p>\n\n<p>KDCWKDWNKGDWDHKVDWZDW</p>\n", "comp": "", "opts": ["1", "2", "3", "4"], "cidx": 2, "sol": "<p style=\"color: rgb(33, 37, 41);\">KDCWKDWNK<u><span style=\"font-weight: bolder;\">GDW</span></u>DHK<u><span style=\"font-weight: bolder;\">VDWZDW</span></u></p>\n\n<p style=\"color: rgb(33, 37, 41);\">There are three pair of word which is GDW, VDW and ZDW.</p>\n", "pos": 0, "neg": 0}, {"n": 6, "si": 0, "text": "Four letter clusters have given out of which three are alike in some manner and one is different, Select the odd one", "comp": "", "opts": ["PSRQ", "VYXW", "CGEF", "JMLK"], "cidx": 2, "sol": "<p style=\"color: rgb(33, 37, 41);\"><img alt=\"\" src=\"https://storage.googleapis.com/tb-img/production/21/10/Q25_2.2.png\" style=\"color: rgb(33, 37, 41);\" /></p>\n", "pos": 0, "neg": 0}, {"n": 7, "si": 0, "text": "Which of the following cities has emerged as the most important centre with nearly half the cotton mills of the state located there?", "comp": "", "opts": ["Bengaluru", "Madurai", "Coimbatore", "Chennai"], "cidx": 2, "sol": "<p>The correct answer is&nbsp;<u><strong>Coimbatore</strong></u>.</p>\n\n<p><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/key-point-image.png\" width=\"26px\" /><strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Key Points</u></span></strong></span></p>\n\n<ul>\n\t<li>The state of Tamil Nadu has the most mills, with the majority of them producing yarn rather than cloth.</li>\n\t<li>With over half of the mills located there, <strong>Coimbatore</strong> has emerged as the most important center.</li>\n\t<li>Other prominent cities include Chennai, Madurai, Tirunelveli, Tuticorin, Thanjavur, Ramanathapuram, and Salem.</li>\n\t<li>Cotton textiles have grown in Karnataka&#39;s cotton-producing industry.</li>\n\t<li>The cotton textile sector is based on the cotton-producing Telangana region, with the majority of mills spinning yarn.</li>\n\t<li>Telangana&#39;s Hyderabad, Secunderabad, and Warangal, as well as Andhra Pradesh&#39;s Guntur, are key centers.</li>\n</ul>\n", "pos": 0, "neg": 0}, {"n": 8, "si": 0, "text": "Total cost per unit of output is known as:", "comp": "", "opts": ["Average fixed cost", "Average cost", "Average variable cost", "Average product"], "cidx": 1, "sol": "<p>The correct answer is&nbsp;<u><strong>average cost</strong></u>.</p>\n\n<p><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/key-point-image.png\" width=\"26px\" /><strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Key Points</u></span></strong></span></p>\n\n<ul>\n\t<li><strong>The average cost per unit of production (AC) </strong>is also known as the average total cost (ATC). Divide the total cost (TC) by the quantity produced by the company <span style=\"\">(Q)&nbsp;</span>to find it. The average cost has a significant impact on how companies price their goods.</li>\n\t<li>Firms&#39; sales of specific commodities are directly proportional to the size of the market and how their competitors choose to operate.</li>\n\t<li>With cost on the vertical axis and quantity on the horizontal axis, an average cost curve can be shown.</li>\n\t<li>The average fixed cost (AFC) is calculated by dividing the fixed costs of production (FC) by the quantity (Q) of output generated.</li>\n\t<li>The variable cost per unit is the average variable cost in economics. The entire variable cost is divided by the output to get the average variable cost.</li>\n\t<li>The average product, also known as the output per unit of factor inputs or the average of the total product per unit of input, is determined by dividing the Total Product by the inputs (variable factors).</li>\n</ul>\n", "pos": 0, "neg": 0}, {"n": 9, "si": 0, "text": "Who was the Raja of Burdwan when Permanent Settlement was imposed?", "comp": "", "opts": ["Tejchand", "Mehtab Chand", "Sangam Rai", "Abu Ray"], "cidx": 0, "sol": "<p>The correct answer is&nbsp;<strong>Tejchand.</strong></p>\n\n<p><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/key-point-image.png\" width=\"26px\" /><strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Key Points</u></span></strong></span></p>\n\n<ul>\n\t<li><strong>Tejchand </strong>was the Raja of Burdwan at the time the Permanent Settlement was implemented.</li>\n\t<li>Following that, the estate prospered under Mehtab Chand. During the Santhal insurrection and the 1857 revolution, Mehtab Chand assisted the British.</li>\n\t<li>A number of the Raja of Burdwan&#39;s mahals (estates) were up for sale. In 1793, the Permanent Settlement was established.</li>\n\t<li>The revenue that each zamindar was required to pay was set by the East India Company.</li>\n</ul>\n\n<p><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/important-point-image.png\" width=\"26px\" /><strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Important Points</u></span></strong></span></p>\n\n<ul>\n\t<li>Maharaja Tej Chand had a son named Pratap Chand Rai, who vanished during his father&#39;s lifetime and was never seen or heard from again.</li>\n</ul>\n", "pos": 0, "neg": 0}, {"n": 10, "si": 0, "text": "A bus passes two persons moving in the direction of the moving bus at a speed of 3 km/h and 5 km/h, respectively. The bus passes the first person in 10s and the second person in 11s. The speed of the bus is :", "comp": "", "opts": ["25 km/h", "24 km/h", "27 km/h", "28 km/h"], "cidx": 0, "sol": "<span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/shortcut-trick-image.png\" width=\"26px\" /> <u style=\"font-size: 21px; font-weight: 700; display: inline !important;\">Shortcut Trick</u></span>\n<p>Let the <strong>speed of the bus</strong> be <strong>S</strong> km/h.</p>\n<p>Since the bus and persons move in the <strong>same direction</strong>, use relative speed: (S \u2212 S<sub>p</sub>).</p>\n<p>Distance (Bus Length) is constant \u21d2 (S \u2212 3) \u00d7 10 = (S \u2212 5) \u00d7 11</p>\n<p>\u21d2 10S \u2212 30 = 11S \u2212 55</p>\n<p>\u21d2 S = 25 km/h.</p>\n<p><strong>\u2234 The correct answer is 25 km/h.</strong></p>\n<p><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/alternate-methord-image.png\" width=\"26px\" /><strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Alternate Method</u></span></strong></span></p>\n<div style=\"text-align: left;\"><img src=\"https://cdn.testbook.com/tb_solImg_7f8b9088.png/1785439857.png\" style=\"max-width: 100%; height: auto; width: 420px; max-height: 200px;\"></div>\n<p><strong>Given:</strong> Speed of 1<sup>st</sup> person = 3 km/h, Time = 10 s. Speed of 2<sup>nd</sup> person = 5 km/h, Time = 11 s.</p>\n<p><strong>Formula:</strong> Distance = Relative Speed \u00d7 Time</p>\n<p>\u21d2 Convert time to hours or equate distance directly in consistent units.</p>\n<p>\u21d2 (S \u2212 3) \u00d7 (10/3600) = (S \u2212 5) \u00d7 (11/3600)</p>\n<p>\u21d2 10(S \u2212 3) = 11(S \u2212 5)</p>\n<p>\u21d2 10S \u2212 30 = 11S \u2212 55</p>\n<p>\u21d2 11S \u2212 10S = 55 \u2212 30</p>\n<p>\u21d2 S = 25 km/h</p>\n<p><strong>\u2234 The correct answer is 25 km/h.</strong></p>\n<p><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/additional-information-image.png\" width=\"26px\" /><strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Additional Information</u></span></strong></span></p>\n<p style=\"margin:8px 0 2px 0;font-weight:700;color:#222222;\">Relative Speed Concept</p>\n<p style=\"margin:0 0 8px 0;color:#444444;\">When two objects move in the <strong>same direction</strong>, relative speed is the difference (u \u2212 v). In <strong>opposite directions</strong>, it is the sum (u + v).</p>\n<p style=\"margin:8px 0 2px 0;font-weight:700;color:#222222;\">Unit Conversion</p>\n<p style=\"margin:0 0 8px 0;color:#444444;\">To convert <strong>km/h to m/s</strong>, multiply by 5/18. To convert <strong>m/s to km/h</strong>, multiply by 18/5.</p>\n<p style=\"margin:8px 0 2px 0;font-weight:700;color:#222222;\">Train/Bus Passing a Person</p>\n<p style=\"margin:0 0 8px 0;color:#444444;\">When a vehicle passes a person, the <strong>distance covered</strong> is equal to the <strong>length of the vehicle</strong> itself.</p>", "pos": 0, "neg": 0}, {"n": 11, "si": 0, "text": "<p>Select the option that is related to the third word in the same way as the second word is related to the first word,.</p>\n\n<p>Bihar : Jharkhand :: Chhattisgarh:</p>\n", "comp": "", "opts": ["Maharashtra", "Raipur", "Ranchi", "Madya Pradesh"], "cidx": 3, "sol": "<p>Jharkhand is the part of Bihar before year 2000 but from year 2000 Jharkhand separated from Bihar. Chhattisgarh is related to Madya Pradesh because in the year 2000 Chhattisgarh separated from Madya Pradesh.</p>\n", "pos": 0, "neg": 0}, {"n": 12, "si": 0, "text": "<p>Select the option that is best represented by the given Venn diagram.</p>\n\n<p><img alt=\"\" src=\"https://storage.googleapis.com/tb-img/production/21/11/F1_Puja%20T_03-11-21_Savita_D4.png\" style=\"width: 124px; height: 114px;\" /></p>\n", "comp": "", "opts": ["Doctor, Man, Student", "table, Chair, Furniture", "Gold, silver, ornaments", "Family, Parents, Children"], "cidx": 0, "sol": "<p><img alt=\"\" src=\"https://storage.googleapis.com/tb-img/production/21/11/F1_Puja%20T_03-11-21_Savita_D6.png\" style=\"color: rgb(33, 37, 41); width: 228px; height: 155px;\" /></p>\n\n<p>Some doctor are man, some man are student, some doctor are student, some doctor are student as we as man.</p>\n", "pos": 0, "neg": 0}, {"n": 13, "si": 0, "text": "A Shopkeeper incurs a loss of 20% after selling a machine for Rs 4800. In order to gain a profit of 20% at what price should the shopkeeper sell the same machine?", "comp": "", "opts": ["Rs 7500", "Rs 7200", "Rs 6600", "Rs 6000"], "cidx": 1, "sol": "<span style='display: flex;gap: 6px;align-items: center;'><img height='26px' src='//cdn.testbook.com/resources/lms_creative_elements/shortcut-trick-image.png' width='26px' /> <u style='font-size: 21px; font-weight: 700; display: inline !important;'>Shortcut Trick</u></span>\n<p>Initial SP (80% of CP) = \u20b94800</p>\n<p>Target SP (120% of CP) = (4800 \u00f7 80) \u00d7 120</p>\n<p>Target SP = 60 \u00d7 120 = \u20b97200</p>\n<p><strong>\u2234 The correct answer is \u20b97200.</strong></p>\n<p><span style='display: flex;gap: 6px;align-items: center;'><img height='26px' src='//cdn.testbook.com/resources/lms_creative_elements/alternate-methord-image.png' width='26px' /><strong><span style='vertical-align: middle;font-size: 21px;'><u>Alternate Method</u></span></strong></span></p>\n<p>Given: Selling Price<sub>1</sub> = \u20b94800, Loss = 20%, Target Profit = 20%</p>\n<p>Formula Used: CP = [SP \u00d7 100] \u00f7 [100 \u2212 Loss%] | SP = [CP \u00d7 (100 + Profit%)] \u00f7 100</p>\n<svg width='420' height='200' viewBox='0 0 420 200' xmlns='http://www.w3.org/2000/svg' style='display:block;margin:12px 0;background:#ffffff;border-radius:10px;border:1px solid #cccccc;'>\n  <rect x='160' y='70' width='100' height='40' fill='#ddeeff' stroke='#2255cc' stroke-width='2' />\n  <text x='210' y='95' text-anchor='middle' fill='#2255cc' font-weight='bold'>CP</text>\n  <rect x='20' y='70' width='100' height='40' fill='#fff0cc' stroke='#cc5500' stroke-width='1.5' />\n  <text x='70' y='95' text-anchor='middle' fill='#cc5500'>SP1 (Loss)</text>\n  <rect x='300' y='70' width='100' height='40' fill='#ccffcc' stroke='#007700' stroke-width='1.5' />\n  <text x='350' y='95' text-anchor='middle' fill='#007700'>SP2 (Profit)</text>\n  <path d='M 160 80 L 120 80' stroke='#cc0000' stroke-width='1.5' marker-end='url(#arrow)' />\n  <path d='M 260 80 L 300 80' stroke='#007700' stroke-width='1.5' marker-end='url(#arrow)' />\n  <text x='140' y='60' text-anchor='middle' fill='#cc0000' font-size='12'>\u221220%</text>\n  <text x='280' y='60' text-anchor='middle' fill='#007700' font-size='12'>+20%</text>\n  <text x='70' y='130' text-anchor='middle' fill='#222222' font-size='13'>\u20b94800</text>\n  <text x='210' y='130' text-anchor='middle' fill='#222222' font-size='13'>\u20b96000</text>\n  <text x='350' y='130' text-anchor='middle' fill='#2255cc' font-weight='bold' font-size='13'>\u20b97200</text>\n</svg>\n<p>\u21d2 CP = [4800 \u00d7 100] \u00f7 [100 \u2212 20]</p>\n<p>\u21d2 CP = 480000 \u00f7 80 = \u20b96000</p>\n<p>\u21d2 New SP = [6000 \u00d7 (100 + 20)] \u00f7 100</p>\n<p>\u21d2 New SP = [6000 \u00d7 120] \u00f7 100</p>\n<p>\u21d2 New SP = 720000 \u00f7 100 = \u20b97200</p>\n<p><strong>\u2234 The correct answer is \u20b97200.</strong></p>\n<p><span style='display: flex;gap: 6px;align-items: center;'><img height='26px' src='//cdn.testbook.com/resources/lms_creative_elements/additional-information-image.png' width='26px' /><strong><span style='vertical-align: middle;font-size: 21px;'><u>Additional Information</u></span></strong></span></p>\n<p style='margin:8px 0 2px 0;font-weight:700;color:#222222;'>Relationship between CP, MP and Discount</p>\n<p style='margin:0 0 8px 0;color:#444444;'>The Cost Price and Marked Price are related by the formula: CP \u00d7 (100 + Profit%) = MP \u00d7 (100 \u2212 Discount%).</p>\n<p style='margin:8px 0 2px 0;font-weight:700;color:#222222;'>Successive Discounts</p>\n<p style='margin:0 0 8px 0;color:#444444;'>If two successive discounts of a% and b% are given, the effective discount is (a + b \u2212 [a \u00d7 b] \u00f7 100)%.</p>\n<p style='margin:8px 0 2px 0;font-weight:700;color:#222222;'>Dishonest Dealer Concept</p>\n<p style='margin:0 0 8px 0;color:#444444;'>Profit % = [Error \u00f7 (True Value \u2212 Error)] \u00d7 100, when a dealer uses less weight than the actual weight.</p>", "pos": 0, "neg": 0}, {"n": 14, "si": 0, "text": "In a certain code language CRUDE is written as BSTED. How is MOIST written that language?", "comp": "", "opts": ["LNHRS", "LPHTS", "NPJTU", "NNJRU"], "cidx": 1, "sol": "<p>\u00a0<img alt=\"\" src=\"https://storage.googleapis.com/tb-img/production/21/10/Q25_5.1.png\" style=\"width: 157px; height: 110px;\" /></p>\n", "pos": 0, "neg": 0}, {"n": 15, "si": 0, "text": "Where was the First experimental satellite telecommunication earth station set up in 1967 in India?", "comp": "", "opts": ["Ahmednagar", "Allahabad", "Ahmedabad", "Aurangabad"], "cidx": 2, "sol": "<p>The correct answer is <u><strong>Ahmedabad</strong></u>.</p>\n\n<p><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/key-point-image.png\" width=\"26px\" /><strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Key Points</u></span></strong></span></p>\n\n<ul>\n\t<li><strong>The first &#39;Experimental Satellite Communication Earth Station (ESCES)&#39;</strong> was operationalized in Ahmedabad in 1967, and it also served as a training facility for Indian and international scientists and engineers.</li>\n\t<li>ISRO was clear that it did not need to wait for its own satellites to begin application development, and that foreign satellites may be utilized in the early phases to demonstrate that a satellite system can contribute to national development.</li>\n\t<li>The Satellite Telecommunication Experiments Project (STEP), a cooperative project of ISRO and the Post and Telegraphs Department (P&amp;T) in 1977-79, used the Franco-German Symphonie satellite.</li>\n</ul>\n\n<p><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/important-point-image.png\" width=\"26px\" /><strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Important Points</u></span></strong></span></p>\n\n<ul>\n\t<li><strong>The &lsquo;Kheda Communications Project (KCP)&#39; followed SITE,</strong> which served as a field laboratory for need-based and locale-specific programme transmission in Gujarat&#39;s Kheda area.</li>\n\t<li>In 1984, KCP received the UNESCO-IPDC (International Programme for the Development of Communication) award for efficiency in rural communication.</li>\n\t<li>The first Indian spacecraft, &#39;Aryabhata,&#39; was developed during this time and launched using a Soviet Launcher.</li>\n\t<li>Another significant milestone was the creation of the SLV-3, the first launch vehicle capable of placing 40 kg in Low Earth Orbit (LEO), which flew for the first time in 1980.</li>\n</ul>\n", "pos": 0, "neg": 0}, {"n": 16, "si": 0, "text": "Which of the following statements is true?", "comp": "", "opts": ["Every complex number can be expressed in the form of a real number", "Every integer is natural number", "Every real number can be written in the complex form", "Every real number is an integer"], "cidx": 2, "sol": "<p>From option 1 - Every complex number is the combination of real and imaginary number. But in the option say every complex number can be expressed in the form of a real number which is wrong.</p>\n\n<p>From option 2 -&nbsp;Every natural number is integer but every integer is not natural number. So from option 2 every integer is natural number is not correct.</p>\n\n<p><strong>From option 3 - Every complex number is the combination of real and imaginary number. So,&nbsp;every real number can be written in the complex form, which&nbsp;is correct.</strong></p>\n\n<p>From option 4 - Every integer is real number but every real number is not an integer. from this option&nbsp;every real number is an integer is not correct.</p>\n\n<p>Hence, <strong>&quot;option 3&quot;</strong> is the correct answer.</p>\n\n<p><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/additional-information-image.png\" width=\"26px\" /><strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Additional Information</u></span></strong></span><strong>Complex numbers </strong>are numbers that consist of two parts &mdash; <strong>a real number</strong> and an <strong>imaginary number</strong>.</p>\n\n<p>The standard format for complex numbers is a + bi, with the real number first and the imaginary number last. Because either part could be 0, technically any real number or imaginary number can be considered a complex number.</p>\n\n<p><strong>Natural numbers: </strong>The counting numbers {1, 2, 3, ...} are commonly called natural numbers; however, other definitions include 0, so that the non-negative integers {0, 1, 2, 3, ...} are also called natural numbers. Natural numbers including 0 are also called whole numbers.</p>\n\n<p><strong>Integers</strong> are the collection of<strong> whole numbers and negative numbers.</strong> Similar to whole numbers, integers also does not include the fractional part.</p>\n\n<p>Thus, we can say,<strong> integers are numbers that can be positive, negative or zero, but cannot be a fraction.</strong></p>\n", "pos": 0, "neg": 0}, {"n": 17, "si": 0, "text": "Land which is left without cultivation for one or less than one agricultural year is known as:", "comp": "", "opts": ["culturable waste land", "waste land", "net sown area", "current fallow"], "cidx": 3, "sol": "Land that is left without cultivation for one or less than one agricultural year is known as\u00a0current fallow. It\u00a0\u00a0represents the cropped area that is kept fallow during the current year. If a seeding area is not cropped against the same year, it may be treated as current fallow.", "pos": 0, "neg": 0}, {"n": 18, "si": 0, "text": "<p>Select the option that would come next in the given series.</p>\n\n<p><img alt=\"\" src=\"https://storage.googleapis.com/tb-img/production/21/11/F1_Puja%20T_03-11-21_Savita_D7.png\" style=\"width: 230px; height: 88px;\" /></p>\n", "comp": "", "opts": ["<img alt=\"\" src=\"https://storage.googleapis.com/tb-img/production/21/11/F1_Puja%20T_03-11-21_Savita_D8.png\" style=\"width: 83px; height: 12px;\" />", "<img alt=\"\" src=\"https://storage.googleapis.com/tb-img/production/21/11/F1_Puja%20T_03-11-21_Savita_D9.png\" style=\"width: 12px; height: 83px;\" />", "<img alt=\"\" src=\"https://storage.googleapis.com/tb-img/production/21/11/F1_Puja%20T_03-11-21_Savita_D10.png\" style=\"width: 83px; height: 12px;\" />", "<img alt=\"\" src=\"https://storage.googleapis.com/tb-img/production/21/11/F1_Puja%20T_03-11-21_Savita_D11.png\" style=\"width: 12px; height: 83px;\" />"], "cidx": 2, "sol": "<img alt=\"\" src=\"https://storage.googleapis.com/tb-img/production/21/10/Q25_7.png\" style=\"color: rgb(33, 37, 41); width: 450px; height: 116px;\" />", "pos": 0, "neg": 0}, {"n": 19, "si": 0, "text": "Colonial rule was first established in:", "comp": "", "opts": ["Bengal", "Surat", "Delhi", "Bombay"], "cidx": 0, "sol": "<p>The English East India Company (E.I.C.)\u00a0built its raj in the countryside, applied its revenue policies, and saw how these policies affected diverse groups of people. The Bengal was the first place where colonial rule was established.</p>\n", "pos": 0, "neg": 0}, {"n": 20, "si": 0, "text": "When was the State Reorganisation Commission formed in India?", "comp": "", "opts": ["1952", "1950", "1953", "1951"], "cidx": 2, "sol": "<p>The correct answer is <strong><u>1953</u></strong>.</p>\n\n<p><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/key-point-image.png\" width=\"26px\" /><strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Key Points</u></span></strong></span></p>\n\n<ul>\n\t<li><strong>On December 22, 1953, the Central Government of India</strong> established the States Reorganisation Commission (SRC) to suggest the reorganisation of state boundaries.</li>\n\t<li>The Commission suggested in 1955, after nearly two years of research, that India&#39;s state boundaries be reorganized into 14 states and six territories.</li>\n\t<li>Fazal Ali, K. M. Panikkar, and H. N. Kunzru were members of the States Reorganisation Commission.</li>\n\t<li>The States Reorganization Act of 1956 implemented some of its proposals.</li>\n\t<li>On December 14, 1955, the report was presented to the Lok Sabha.</li>\n\t<li>Some of the SRC&#39;s proposals were enacted by the States Reorganization Act of 1956. It also established Laccadive, Minicoy, and Amindivi Islands, Himachal Pradesh, and Tripura as UTs, in addition to the three proposed by the SRC. In addition to these UTs, it established a total of 14 states.</li>\n</ul>\n", "pos": 0, "neg": 0}, {"n": 21, "si": 0, "text": "The value so obtained on adding the sum and the difference of the numbers 3.03 and 2.05, is:", "comp": "", "opts": ["0.606", "60.06", "6.06", "600.6"], "cidx": 2, "sol": "<p><strong>Calculation:</strong></p>\n\n<p>Sum of the given value = (3.03 + 2.05)</p>\n\n<p>&rArr; 5.08</p>\n\n<p>Difference of the given value = (3.03&nbsp;<span style=\" line-height: 115%;  background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial;\">&ndash;&nbsp;</span>2.05)</p>\n\n<p>&rArr; 0.98</p>\n\n<p>Required value obtained on adding = (5.08 + 0.98)</p>\n\n<p>&rArr; 6.06</p>\n\n<p><strong>&there4; The value so obtained on adding the sum and the difference is 6.06</strong></p>\n", "pos": 0, "neg": 0}, {"n": 22, "si": 0, "text": "If x = 2 and y = 5, evaluate 5xy - y<sup>2</sup>", "comp": "", "opts": ["25", "40", "20", "0"], "cidx": 0, "sol": "<p><strong>Calculation:</strong></p>\n\n<p>5xy - y<span style=\"position: relative;  line-height: 0; vertical-align: baseline; top: -0.5em;font-size:10.5px;\">2</span></p>\n\n<p>&rArr; (5&nbsp;&times; 2&nbsp;&times; 5)&nbsp;<span style=\" line-height: 115%;  background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial;\">&ndash;&nbsp;</span>5<sup>2</sup></p>\n\n<p>&rArr; 50&nbsp;<span style=\" line-height: 115%;  background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial;\">&ndash;&nbsp;</span>25</p>\n\n<p>&rArr; 25</p>\n\n<p><strong>&there4; Required value is 25</strong></p>\n", "pos": 0, "neg": 0}, {"n": 23, "si": 0, "text": "In which part of a neuron is information acquired?", "comp": "", "opts": ["Axon", "Dendrite", "Cell body", "Nerve ending"], "cidx": 1, "sol": "<p>The correct answer is&nbsp;<u><strong>Dendrite</strong></u>.</p>\n\n<p><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/key-point-image.png\" width=\"26px\" /><strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Key Points</u></span></strong></span></p>\n\n<ul>\n\t<li><strong>The dendrite </strong>is the part of the neuron that receives information, while the axon is the component of the neuron that transmits information as an electrical impulse.</li>\n\t<li>The discharge of chemical compounds into the gap between the axon and the dendrites is how information is transferred from neuron to neuron.</li>\n\t<li>Neurotransmitters are the substances involved, and neurotransmission is the mechanism.</li>\n</ul>\n\n<p><img src=\"https:https://storage.googleapis.com/tb-img/production/20/01/F%20_A.B_23.1.20_Pallavi_D1.png\" style=\"height: 435px; width: 300px;\" /></p>\n\n<p><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/important-point-image.png\" width=\"26px\" /><strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Important Points</u></span></strong></span></p>\n\n<ul>\n\t<li>In invertebrates, an axon is a long, slender projection of a nerve cell, or neuron, that transports electrical impulses called action potentials away from the nerve cell body.</li>\n\t<li>The cell body (also known as the soma) is the spherical portion of the neuron that houses the nucleus.</li>\n\t<li>The musculotendinous junction and the loose connective tissue layers surrounding the tendon, such as the paratenon, epitenon, and endotenon, contain nerve endings.</li>\n</ul>\n", "pos": 0, "neg": 0}, {"n": 24, "si": 0, "text": "The value of sin(45&deg; + A) - cos&nbsp;(45&deg; - A) is:", "comp": "", "opts": ["0", "1", "2 cosA", "2 sinA"], "cidx": 0, "sol": "<p style=\"color: rgb(33, 37, 41);\">sin(45\u00b0 + A)\u00a0<span style=\"line-height: 16.1px; background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial;\">\u2013 cos(45\u00b0 - A)</span>\u00a0\u21d2\u00a0sin(45\u00b0 + A)\u00a0<span style=\"background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial; line-height: 16.1px;\">\u2013 sin(90- (45\u00b0 - A))</span></p>\n\n<p style=\"color: rgb(33, 37, 41);\">\u21d2\u00a0sin(45\u00b0 + A) -\u00a0sin(45\u00b0 + A)\u00a0<span style=\"line-height: 16.1px; background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial;\">\u21d2 0</span></p>\n", "pos": 0, "neg": 0}, {"n": 25, "si": 0, "text": "Which of these is NOT a computer characteristic?", "comp": "", "opts": ["Speed", "Accuracy", "Data storage", "Intelligence quotient"], "cidx": 3, "sol": "<p>The correct answer is&nbsp;<u><strong>Intelligence quotient</strong></u>.</p>\n\n<p><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/key-point-image.png\" width=\"26px\" /><strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Key Points</u></span></strong></span></p>\n\n<ul>\n\t<li>A total score resulting from a set of standardized tests or subtests designed to estimate human intelligence is known as an <strong>intelligence quotient (IQ)</strong>.</li>\n\t<li>The psychologist William Stern invented the abbreviation &quot;IQ&quot; for the German term Intelligenzquotient, which he used to describe a scoring procedure for intelligence tests at the University of Breslau that he promoted in a 1912 book.</li>\n\t<li>IQ was traditionally calculated by dividing a person&#39;s mental age, as determined by an intelligence test, by the person&#39;s chronological age, both given in years and months.</li>\n\t<li>Intelligence test results are assessments of intelligence.</li>\n\t<li>Computers&#39; speed, precision, diligence, versatility, and storage capacity are features that have made them so powerful and generally useful.</li>\n</ul>\n", "pos": 0, "neg": 0}, {"n": 26, "si": 0, "text": "Anil and Balbeer can finish a task in 3 days. They started working together, but after 2 days Anil got injured. Balbeer took 2 more days to finish the task. In how many days can Balbeer alone finish the same task?", "comp": "", "opts": ["5", "9", "10", "6"], "cidx": 3, "sol": "<p><strong>Given:</strong></p>\n\n<p>Anil and Balbeer can finish a task = 3 days</p>\n\n<p>They worked together = 2&nbsp;days</p>\n\n<p>Balbeer took more days to finish the task = 2</p>\n\n<p><strong>Calculation:</strong></p>\n\n<p>LCM of 2 and 3 is 6</p>\n\n<p>Anil and Balbeer do work = 6/3</p>\n\n<p>&rArr; 2 units/day</p>\n\n<p>Anil and Balbeer 2 days work = 2&nbsp;&times; 2 = 4 units</p>\n\n<p>Work left = 6&nbsp;<span style=\" line-height: 115%;  background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial;\">&ndash;&nbsp;</span>4 = 2 units</p>\n\n<p>Remaining work is done by Anil in 2 days</p>\n\n<p>Anil&#39;s per day work = 2/2 = 1 unit/day</p>\n\n<p>Balbeer&#39;s per unit work = (Anil + Balbeer)&#39;s work&nbsp;<span style=\" line-height: 115%;  background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial;\">&ndash;&nbsp;</span>Anil&#39;s work</p>\n\n<p>&rArr; 2&nbsp;<span style=\" line-height: 115%;  background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial;\">&ndash;&nbsp;</span>1 = 1 unit/day</p>\n\n<p>Balbeer alone can finish the same task = 6/1</p>\n\n<p>&rArr; 6 days</p>\n\n<p><strong>&there4; Balbeer alone can finish the same task is 6 days</strong></p>\n", "pos": 0, "neg": 0}, {"n": 27, "si": 0, "text": "The difference between the compound interest and the simple interest on a sum of money at 10% for 2 years (compound annually) is Rs 50. The sum of money is:", "comp": "", "opts": ["Rs 4,000", "Rs 5,000", "Rs 4500", "Rs 2.500"], "cidx": 1, "sol": "<p style=\"color: rgb(33, 37, 41);\">CI\u00a0<span style=\"line-height: 16.1px; background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial;\">\u2013\u00a0</span>SI = P\u00a0\u00d7 (R/100)<span style=\"position: relative;  line-height: 0; vertical-align: baseline; top: -0.5em;font-size:10.5px;\">2</span></p>\n\n<p style=\"color: rgb(33, 37, 41);\">\u21d2 P\u00a0\u00d7 (10/100)<span style=\"position: relative;  line-height: 0; vertical-align: baseline; top: -0.5em;font-size:10.5px;\">2</span>\u00a0= Rs. 50 \u21d2 P\u00a0\u00d7 (1/10)<span style=\"position: relative;  line-height: 0; vertical-align: baseline; top: -0.5em;font-size:10.5px;\">2</span>\u00a0= Rs. 50</p>\n\n<p style=\"color: rgb(33, 37, 41);\">\u21d2 P\u00a0\u00d7 (1/100) = Rs. 50 \u21d2 P = Rs. 5000</p>\n", "pos": 0, "neg": 0}, {"n": 28, "si": 0, "text": "When is International Dance Day celebrated?", "comp": "", "opts": ["29<sup>th</sup> April", "28<span style=\"position: relative;  line-height: 0; vertical-align: baseline; top: -0.5em;font-size:10.5px;\">th</span>&nbsp;April", "27<span style=\"position: relative;  line-height: 0; vertical-align: baseline; top: -0.5em;font-size:10.5px;\">th</span>&nbsp;April", "30<span style=\"position: relative;  line-height: 0; vertical-align: baseline; top: -0.5em;font-size:10.5px;\">th</span>&nbsp;April"], "cidx": 0, "sol": "<p>The correct answer is&nbsp;<u><strong>29th April</strong></u>.</p>\n\n<p><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/key-point-image.png\" width=\"26px\" /><strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Key Points</u></span></strong></span></p>\n\n<ul>\n\t<li><strong>The Dance Committee of the International Theatre Institute (ITI)</strong>, UNESCO&#39;s major partner for the performing arts, developed International Dance Day as a global celebration of dance.</li>\n\t<li>Every year on the 29th of April, the event commemorates the birth of Jean-Georges Noverre (1727&ndash;1810), the father of modern ballet.</li>\n\t<li>Through events and festivals organized on the date all across the world, the day aims to stimulate involvement and education in dance. ITI is officially recognized by UNESCO as the event&#39;s originator and organizers.</li>\n\t<li>Every year on April 29, the International Theatre Institute invites its members, as well as dancers, choreographers, dance students, and lovers, to a Gala Celebration to commemorate International Dance Day.</li>\n\t<li>The Gala Celebration is hosted in a host city chosen by the International Theatre Institute&#39;s Executive Council - for example, in 2017 it was held in Shanghai, China, and in 2018 it was held in Havana, Cuba.</li>\n</ul>\n", "pos": 0, "neg": 0}, {"n": 29, "si": 0, "text": "Which of these is NOT a part of capital receipt?", "comp": "", "opts": ["Recovery of loan&nbsp;", "Disinvestment", "Borrowing", "Tax"], "cidx": 3, "sol": "<p>The correct answer is&nbsp;<u><strong>Tax</strong></u>.</p>\n\n<p><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/key-point-image.png\" width=\"26px\" /><strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Key Points</u></span></strong></span></p>\n\n<ul>\n\t<li><strong>Capital receipts </strong>are the cash received from the sale of fixed assets, cash received from the sale of company shares, and cash received through the issue of a debt instrument, such as loans and bonds.</li>\n\t<li>Capital receipts are government revenues that either (i)&nbsp;generate liabilities (e.g. borrowing) or (ii) reduce assets (e.g. disinvestment).</li>\n\t<li>A capital receipt occurs when the government raises funds by incurring liability or selling its assets.</li>\n\t<li>Revenue receipts are government receipts that do not (i) increase obligations or (ii) deplete assets.</li>\n\t<li>These are tax revenues, interest, and dividends on government investments, cess, and other government receipts for services given.</li>\n</ul>\n", "pos": 0, "neg": 0}, {"n": 30, "si": 0, "text": "In which year was India&#39;s first nuclear reactor formally inaugurated by Prime minister JL Nehru?", "comp": "", "opts": ["1955", "1967", "1965", "1957"], "cidx": 3, "sol": "<p>The correct answer is <b><u>1957.</u></b></p>\n\n<p><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/key-point-image.png\" width=\"26px\" /><strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Key Points</u></span></strong></span></p>\n\n<ul>\n\t<li><strong>Apsara, India&#39;s and Asia&#39;s first nuclear reactor</strong>, went into operation on August 4, 1956, at 3:45 p.m., and was inaugurated by Prime Minister Nehru on January 20, 1957.</li>\n\t<li>Homi Jehangir Bhabha founded the Atomic Energy Establishment Trombay (AEET) in January 1954.</li>\n\t<li>Dr. Homi Bhabha intended to develop atomic energy research in India. Engineers and scientists from throughout the country who were working on the design and development of nuclear reactors were summoned to this facility.</li>\n\t<li>On March 15, 1955, the decision was made to construct India&#39;s first nuclear research reactor.</li>\n\t<li>Dr. Homi Bhabha was in charge of the entire programme. This reactor was designed to look like a swimming pool and have a thermal capacity of 1 MW (MWt).</li>\n\t<li>The construction of the research reactor began on the grounds of the Bhabha Atomic Research Center (BARC).</li>\n</ul>\n", "pos": 0, "neg": 0}, {"n": 31, "si": 0, "text": "Who led the Khilafat movement?", "comp": "", "opts": ["Mahatma Gandhi", "Ali Brothers", "Muhammad Ali Jinnah", "None of these"], "cidx": 1, "sol": "<span style=\"\"><strong>Ali Brothers</strong>\u00a0led the<strong> Khilafat movement.</strong> Ali Brothers were\u00a0</span><strong>Shaukat Ali and\u00a0Mohammad Ali Jauhar</strong>.\u00a0The Khilafat movement is a pan-Islamic force in India that<strong> began in 1919</strong> with the goal of <strong>resurrecting the Ottoman caliph as a symbol of unification among India's Muslim community</strong> during the British Raj.", "pos": 0, "neg": 0}, {"n": 32, "si": 0, "text": "<p>Select the option that is related to the third word in the same way as the second word is related to the first word.</p>\n\n<p>Shirt : Apparel :: Necklace : ?</p>\n", "comp": "", "opts": ["Jewellery", "Neck", "Chain", "Gold"], "cidx": 0, "sol": "<p>Apparel is related to shirts.\u00a0 Similarly, Jewellery is related to necklaces.</p>\n", "pos": 0, "neg": 0}, {"n": 33, "si": 0, "text": "Identify the principal organ of the UN which got suspended in 1994?", "comp": "", "opts": ["International Court of Justice", "General Assembly", "Security Council", "Trusteeship Council"], "cidx": 3, "sol": "<p>The correct answer is&nbsp;<u><strong>Trusteeship Council</strong></u>.</p>\n\n<p><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/key-point-image.png\" width=\"26px\" /><strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Key Points</u></span></strong></span></p>\n\n<ul>\n\t<li><strong>The Trusteeship Council ceased operations on November 1, 199</strong>4, a month after Palau, the final remaining United Nations trust territory, gained independence.</li>\n\t<li>The Council revised its rules of procedure on May 25, 1994, to remove the requirement to convene annually and instead agreed to meet as needed &mdash; by its decision or the decision of its President, or at the request of a majority of its members, the General Assembly, or the Security Council.</li>\n\t<li>The Trusteeship Council was formed as one of the United Nations&#39; primary organizations by the UN Charter, with the duty of supervising the administration of Trust Territories put under the International Trusteeship System.</li>\n\t<li>The Trusteeship Council is authorized by the Charter to examine and discuss reports from the Administering Authority on the political, economic, social, and educational advancement of the peoples of Trust Territories, as well as to examine petitions from and undertake periodic and other special missions to Trust Territories in consultation with the Administering Authority.</li>\n</ul>\n", "pos": 0, "neg": 0}, {"n": 34, "si": 0, "text": "If the price of a grocery item consumed by a family increases by 25%, then by what percentage should its consumption reduce, so as to keep the expenditure on this item unchanged?", "comp": "", "opts": ["20%", "25%", "67%", "50%"], "cidx": 0, "sol": "<p style=\"color: rgb(33, 37, 41);\">Let the original price of grocery be Rs. 100,\u00a0Increased price = Rs. 25</p>\n\n<p style=\"color: rgb(33, 37, 41);\">Reduction in consumption = [(25/125) \u00d7 100]% \u21d2 20%</p>\n", "pos": 0, "neg": 0}, {"n": 35, "si": 0, "text": "The balance of exports and imports of goods is referred to as:", "comp": "", "opts": ["current account", "Current account balance", "current account deficit", "<span style=\"\">Balance of&nbsp;</span>trade&nbsp;"], "cidx": 3, "sol": "<p>The correct answer is&nbsp;<strong>Balance of trade&nbsp;\u200b.</strong></p>\n\n<p><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/key-point-image.png\" width=\"26px\" /><strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Key Points</u></span></strong></span></p>\n\n<ul>\n\t<li><strong>The difference between the value of a country&#39;s exports and the value of its imports for a certain period is known as the balance of trade (BOT).</strong></li>\n\t<li>The main component of a country&#39;s balance of payments is the balance of trade (BOP).</li>\n\t<li>The balance of trade between a country&#39;s goods and the balance of trade between its services are sometimes reported separately. The trade balance, also known as the international trade balance, commercial balance, or net exports, is a term used to describe the balance of commerce.</li>\n\t<li>The total value of exports minus the total value of imports is a simple method for determining the BOT. The BOT is a metric used by economists to assess a country&#39;s economic strength.</li>\n\t<li>A trade deficit or a negative trade balance is when a country buys more products and services in terms of value than it exports. A trade surplus or positive trade balance occurs when a country exports more products and services than it imports.</li>\n</ul>\n", "pos": 0, "neg": 0}, {"n": 36, "si": 0, "text": "Find the&nbsp; value of 7 + 5 - 2&nbsp;&times; (7 + 89) - 94&nbsp;&divide; 2 + (33&nbsp;&nbsp;&divide;&nbsp; 3 + 9&nbsp;&times; 2 - 7)&nbsp;&divide; 11.", "comp": "", "opts": ["-235", "-225", "245", "-245"], "cidx": 1, "sol": "<p dir=\"ltr\" style=\"color: rgb(33, 37, 41);\">7 + 5 - 2\u00a0\u00d7 (7 + 89) - 94\u00a0\u00f7 2 + (33\u00a0\u00a0\u00f7\u00a0 3 + 9\u00a0\u00d7 2 - 7)\u00a0\u00f7 11.</p>\n\n<p dir=\"ltr\" style=\"color: rgb(33, 37, 41);\">\u21d2 7 + 5\u00a0<span style=\"line-height: 16.1px; background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial;\">\u2013\u00a0</span>2\u00a0\u00d7 96\u00a0<span style=\"line-height: 16.1px; background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial;\">\u2013\u00a0</span>94\u00a0\u00f7 2 + (33\u00a0\u00f7 3 + 9\u00a0\u00d7 2\u00a0<span style=\"line-height: 16.1px; background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial;\">\u2013 7)\u00a0\u00f7 11</span></p>\n\n<p dir=\"ltr\" style=\"color: rgb(33, 37, 41);\"><span style=\"line-height: 16.1px; background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial;\">\u21d2 7 + 5\u00a0\u2013 2\u00a0\u00d7 96\u00a0\u2013 94\u00a0\u00f7 2 + (11 + 18\u00a0\u2013 7)\u00a0\u00f7 11</span></p>\n\n<p dir=\"ltr\" style=\"color: rgb(33, 37, 41);\"><span style=\"line-height: 16.1px; background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial;\">\u21d2 7 + 5\u00a0\u2013 2\u00a0\u00d7 96\u00a0\u2013 94\u00a0\u00f7 2 + 22\u00a0\u00f7 11</span></p>\n\n<p dir=\"ltr\" style=\"color: rgb(33, 37, 41);\"><span style=\"line-height: 16.1px; background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial;\">\u21d2 7 + 5\u00a0\u2013 2\u00a0\u00d7 96\u00a0\u2013 47 + 2\u21d2\u00a0\u2013 227 + 2 \u21d2\u00a0\u2013 225</span></p>\n", "pos": 0, "neg": 0}, {"n": 37, "si": 0, "text": "The value of&nbsp;<span class=\"math-tex\">\\(\\frac{2}{5} \\times 350 + 30\\% \\)</span>&nbsp;of 250 is:", "comp": "", "opts": ["115", "125", "215", "225"], "cidx": 2, "sol": "<p><strong>Calculation:</strong></p>\n\n<p>2/5&nbsp;&times; 350 + 30% of 250</p>\n\n<p>&rArr; 2/5&nbsp;&times; 350 + 30/100&nbsp;&times; 250</p>\n\n<p>&rArr; 140 + 75</p>\n\n<p>&rArr; 215</p>\n\n<p><strong>&there4; Required value is 215</strong></p>\n", "pos": 0, "neg": 0}, {"n": 38, "si": 0, "text": "The value of&nbsp;<span class=\"math-tex\">\\(\\sqrt {\\frac{{36.1}}{{102.4}}} \\)</span>&nbsp;is:", "comp": "", "opts": ["6.1/34", "19/34", "19/32", "19/31"], "cidx": 2, "sol": "<p><strong>Calculation:</strong></p>\n\n<p><span class=\"math-tex\">\\(\\sqrt {\\frac{{36.1}}{{102.4}}} \\)</span></p>\n\n<p>&rArr; 19/32</p>\n\n<p><strong>&there4; Required value is 19/32</strong></p>\n", "pos": 0, "neg": 0}, {"n": 39, "si": 0, "text": "Which of the following countries is a permanent member of the United Nations Security Council?", "comp": "", "opts": ["India", "Japan", "Canada", "China"], "cidx": 3, "sol": "<p>The correct answer is&nbsp;<u><strong>China</strong></u>.</p>\n\n<p><span style=\"display: flex;gap: 6px;align-items: center;\"><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/key-point-image.png\" width=\"26px\" /><strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Key Points</u></span></strong></span>&nbsp;</span></p>\n\n<ul>\n\t<li><strong>The Permanent Members of the United Nations Security Council</strong> (also known as the Permanent Five, Big Five, or P5) are the five sovereign states granted a permanent seat on the UN Security Council by the United Nations Charter of 1945: China, France, Russia, the United Kingdom, and the United States.</li>\n\t<li>The permanent members were all allies in World War II (and the war&#39;s winners), and they are all nuclear weapons powers.</li>\n\t<li>The General Assembly elects the remaining ten members of the council, bringing the total number of UN member states to 15.</li>\n\t<li>Each of the five permanent members has a veto power, allowing them to block the passage of any &quot;substantive&quot; draught Council resolution, regardless of worldwide support.</li>\n\t<li>The French Republic, the Republic of China, the Soviet Union, the United Kingdom, and the United States were the five permanent members of the Security Council at the time of the UN&#39;s formation in 1945.</li>\n</ul>\n", "pos": 0, "neg": 0}, {"n": 40, "si": 0, "text": "The value of sin 15&deg; is:", "comp": "", "opts": ["<span class=\"math-tex\">\\(\\frac{1}{{\\sqrt 2 }}\\)</span>", "<span class=\"math-tex\">\\(\\frac{{\\sqrt 3 - 1}}{{2\\sqrt 2 }}\\)</span>", "<span class=\"math-tex\">\\(\\frac{{\\sqrt 3 + 1}}{{2\\sqrt 2 }}\\)</span>", "<span class=\"math-tex\">\\(\\frac{{\\sqrt 3 - 1}}{{\\sqrt 3+1 }}\\)</span>"], "cidx": 1, "sol": "<p><strong>Formula used:</strong></p>\n\n<p>Sin(A&nbsp;<span style=\" line-height: 115%;  background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial;\">&ndash;&nbsp;</span>B) = Sin A Cos B&nbsp;<span style=\" line-height: 115%;  background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial;\">&ndash;&nbsp;</span>Cos A Sin B</p>\n\n<p><strong>Calculation:</strong></p>\n\n<p>&rArr; Sin (45&deg;&nbsp;<span style=\" line-height: 115%;  background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial;\">&ndash;&nbsp;</span>30&deg;) = Sin 45&deg; Cos 30&deg;&nbsp;<span style=\" line-height: 115%;  background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial;\">&ndash;&nbsp;</span>Cos 45&deg; Sin 30&deg;&nbsp;</p>\n\n<p>&rArr; 1/&radic;2&nbsp;&times;&nbsp;&radic;3/2&nbsp;<span style=\" line-height: 115%;  background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial;\">&ndash;&nbsp;</span>1/&radic;2&nbsp;&times; 1/2</p>\n\n<p>&rArr;&nbsp;&radic;3/2&radic;2&nbsp;<span style=\" line-height: 115%;  background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial;\">&ndash;&nbsp;</span>1/2&radic;2</p>\n\n<p>&rArr; (&radic;3&nbsp;<span style=\" line-height: 115%;  background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial;\">&ndash;&nbsp;</span>1)/2&radic;2&nbsp;&times; 2&radic;2</p>\n\n<p>&rArr; (&radic;6&nbsp;<span style=\" line-height: 115%;  background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial;\">&ndash;&nbsp;</span>&radic;2)/4</p>\n\n<p>&rArr;&nbsp;&radic;3&nbsp;<span style=\" line-height: 115%;  background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial;\">&ndash;&nbsp;</span>1/2&radic;2</p>\n\n<p><strong>&there4; The value of sin 15&deg; is&nbsp;<span class=\"math-tex\">\\(\\frac{{\\sqrt 3 - 1}}{{2\\sqrt 2 }}\\)</span></strong></p>\n", "pos": 0, "neg": 0}, {"n": 41, "si": 0, "text": "<p>What is the total surface area of the visible faces in the given figure?</p>\n\n<p><img alt=\"\" src=\"https://storage.googleapis.com/tb-img/production/21/10/F1_Arun_Madhuri_26.10.2021_D7.png\" style=\"width: 329px; height: 224px;\" /></p>\n", "comp": "", "opts": ["384 cm<sup>2</sup>", "905 cm<span style=\"position: relative;  line-height: 0; vertical-align: baseline; top: -0.5em;font-size:10.5px;\">2</span>", "1325cm<span style=\"position: relative;  line-height: 0; vertical-align: baseline; top: -0.5em;font-size:10.5px;\">2</span>", "580 cm<span style=\"position: relative;  line-height: 0; vertical-align: baseline; top: -0.5em;font-size:10.5px;\">2</span>"], "cidx": 0, "sol": "<p style=\"color: rgb(33, 37, 41);\">Total area of visible faces = (105 + 35 + 104 + 65 + 35 + 40) cm<span style=\"position: relative;  line-height: 0; vertical-align: baseline; top: -0.5em;font-size:10.5px;\">2</span>\u00a0\u21d2 384 cm<span style=\"position: relative;  line-height: 0; vertical-align: baseline; top: -0.5em;font-size:10.5px;\">2</span></p>\n", "pos": 0, "neg": 0}, {"n": 42, "si": 0, "text": "An airplane is carrying 500 passengers, of which 45% are men and 20% are children. The ratio of the number of men women and children in the lowest terms is", "comp": "", "opts": ["7 : 4 : 9", "4 :74 : 9", "9 : 4 : 7", "9 :7 : 4"], "cidx": 3, "sol": "<p><strong>Given:</strong></p>\n\n<p>Total passengers in airplane = 500</p>\n\n<p>No. of men = 45%</p>\n\n<p>No. of children = 20%</p>\n\n<p><strong>Calculation:</strong></p>\n\n<p>Number of men = 45/100&nbsp;&times; 500</p>\n\n<p>&rArr; 225</p>\n\n<p>Number of children = 20/100&nbsp;&times; 500</p>\n\n<p>&rArr; 100</p>\n\n<p>Total number of men and children = (225 + 100)</p>\n\n<p>&rArr; 325</p>\n\n<p>Number of women = 500&nbsp;<span style=\" line-height: 115%;  background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial;\">&ndash;&nbsp;</span>325</p>\n\n<p>&rArr; 175</p>\n\n<p>Required ratio of men, women and children = 225 : 175 : 100</p>\n\n<p>&rArr; 9 : 7 : 4</p>\n\n<p><strong>&there4; Required ratio of men, women and children is 9 : 7 : 4</strong></p>\n", "pos": 0, "neg": 0}, {"n": 43, "si": 0, "text": "Who is the author of the book &#39;Shades of Saffron&#39;?", "comp": "", "opts": ["Chidanand Rajghatta", "Kamla Bhasin", "Saba Naqvi", "Arundhati Roy"], "cidx": 2, "sol": "The correct answer is\u00a0Saba Naqvi.\u00a0Shades of Saffron: From Vajpayee to Modi, by Saba Naqvi,\u00a0provides a ringside view of the Bhartiya Janata Party's (BJP) history from its foundation in 1980 to its emergence as India's main political party.\u00a0<span style=\"font-family: var(--bs-body-font-family); font-size: var(--bs-body-font-size); font-weight: var(--bs-body-font-weight); text-align: var(--bs-body-text-align);\">When it comes to the Vajpayee years, Naqvi, who has covered the BJP for two decades, is at her best.</span>", "pos": 0, "neg": 0}, {"n": 44, "si": 0, "text": "Who won the Spanish &#39;La Liga&#39; title, 2019-20?", "comp": "", "opts": ["Real Madrid C.F", "SD Huesca", "Rayo Vallecano", "FC Barcelona"], "cidx": 0, "sol": "<p>The correct answer is <u><strong>Real Madrid C.F</strong></u>.</p>\n\n<p><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/key-point-image.png\" width=\"26px\" /><strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Key Points</u></span></strong></span></p>\n\n<ul>\n\t<li><strong>Real Madrid was crowned the La Liga 2019-20 champions after they bear Villarreal 2-1&nbsp;at the empty Alfredo Di Stefano Stadium. </strong>\n\n\t<ul>\n\t\t<li>Their cause was strengthened further by the unexpected 1-2 defeat of Barcelona at the hands of Osasuna.</li>\n\t</ul>\n\t</li>\n\t<li>Karim Benzema was the star of the night for Los Blancos as he scored a brace to help them win their 34th Spanish league title.</li>\n\t<li>The French striker scored his first of the match in the 17th minute and followed it up with a controversial penalty at the fag end of the contest.</li>\n</ul>\n\n<p><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/additional-information-image.png\" width=\"26px\" /><strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Additional Information</u></span></strong></span></p>\n\n<ul>\n\t<li>The Campeonato Nacional de Liga de Primera Divisi&oacute;n, <strong>also known as La Liga</strong>, came into existence in 1929 with only 10 participating teams.</li>\n\t<li>It is one of the most popular football leagues in the world and some of the best players in history like<strong> Lionel Messi and Cristiano Ronaldo </strong>have plied their trades in the Spanish top-flight over the years.</li>\n\t<li>Before La Liga&#39;s inception, the &lsquo;Copa Del Rey&rsquo; was Spain&#39;s national championship.</li>\n\t<li>The basic structure of La Liga imbibes the double round-robin system with 20 participating teams.\n\t<ul>\n\t\t<li>Each team has 38 matches every season where they play two games each against the rest of the teams.</li>\n\t</ul>\n\t</li>\n</ul>\n", "pos": 0, "neg": 0}, {"n": 45, "si": 0, "text": "Anil alone can complete a task in 6 days and Bhushan alone can complete it in 8 days Anil and Bhushan undertook the task for Rs 3,200 with the help of chaman, they completed the task 3 days. What is Chaman&#39;s share in this earining?", "comp": "", "opts": ["Rs 600", "Rs 400", "Rs 375", "Rs 800"], "cidx": 1, "sol": "<p style=\"color: rgb(33, 37, 41);\">Anil one days work = 1/6 days</p>\n\n<p style=\"color: rgb(33, 37, 41);\">Bhushan one days work = 1/8 days</p>\n\n<p style=\"color: rgb(33, 37, 41);\">Chaman one days work = 1/3</p>\n\n<p style=\"color: rgb(33, 37, 41);\">\u00a01/3\u00a0<span style=\"line-height: 16.1px; background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial;\">\u2013\u00a0</span>(1/6 + 1/8) \u21d2 1/3\u00a0<span style=\"line-height: 16.1px; background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial;\">\u2013\u00a0</span>7/24 \u21d2 1/24</p>\n\n<p style=\"color: rgb(33, 37, 41);\">Ratio of Anil, Bhushan and Chaman = 1/6 : 1/8 : 1/24 \u21d2 4 : 3 : 1</p>\n\n<p style=\"color: rgb(33, 37, 41);\">Chaman's share = Rs. (1/8\u00a0\u00d7 3200) \u21d2 Rs. 400</p>\n", "pos": 0, "neg": 0}, {"n": 46, "si": 0, "text": "Shakila incurs a loss of 10% after selling a machine part for Rs 540. In order to gain a profit of 10%, at what price should Shakila sell the same part?", "comp": "", "opts": ["Rs 550", "Rs 60", "Rs 660", "Rs 600"], "cidx": 2, "sol": "<p><span style=\"font-weight: 700;\">Given:&nbsp;</span></p>\n\n<p>Loss% = 10</p>\n\n<p>Selling price of machine = Rs. 540</p>\n\n<p><span style=\"font-weight: 700;\">Calculation:</span></p>\n\n<p>Cost price = selling price + 0.90&nbsp;cost price</p>\n\n<p>&rArr; 0.90 cost price = 540</p>\n\n<p>&rArr; CP = 540/0.90</p>\n\n<p>&rArr; 600</p>\n\n<p>To earn a 10% profit&nbsp;selling price = 1.1&nbsp;cost price</p>\n\n<p>&rArr; SP = 1.1&nbsp;&times; 600</p>\n\n<p>&rArr; Rs. 660</p>\n\n<p><strong><span style=\"font-weight: 700;\">&there4; SP of the machine is Rs. 660</span></strong></p>\n\n<p><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/alternate-methord-image.png\" width=\"26px\" /><strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Alternate Method</u></span></strong></span><strong>&nbsp;Calculation:</strong></p>\n\n<p>Let the CP&nbsp;of machine be 100</p>\n\n<p>Then,</p>\n\n<p>According&nbsp;to question</p>\n\n<p>90% = 540</p>\n\n<p>110% = (540&nbsp;&times; 110)/90</p>\n\n<p>&rArr; 660</p>\n\n<p><strong>&there4; SP of the machine is Rs. 660</strong></p>\n", "pos": 0, "neg": 0}, {"n": 47, "si": 0, "text": "What is Tamil New Year also known as?", "comp": "", "opts": ["Vishu", "Bestu Varas", "Varusha Pirappu", "Ugadi"], "cidx": 2, "sol": "<p>Tamil people across the world are celebrating New year on\u00a0the first day of the Chithirai month.\u00a0This special day is also referred to as Puthandu or Varusha Pirappu.</p>\n", "pos": 0, "neg": 0}, {"n": 48, "si": 0, "text": "In Computer field, What does LIFO stand for?", "comp": "", "opts": ["Lost - In - First -Out", "Lost - In - Finish -Out", "Last - In - First -Out", "Left - In - First -Out"], "cidx": 2, "sol": "LIFO is an abbreviation for Last in, first out is same as first in, last out (FILO). It is a method for handling data structures where the last element is processed first and the first element is processed last.\u00a0", "pos": 0, "neg": 0}, {"n": 49, "si": 0, "text": "The movement for a separate Andhra was called:", "comp": "", "opts": ["Visalandhra movement", "Telugu Andhra&nbsp;movement", "Hamara Andhra&nbsp;&nbsp;movement", "Azad Andhra&nbsp;movement"], "cidx": 0, "sol": "<span style=\"\">The movement for a separate Andhra was called the Visalandhra movement.\u00a0</span>The Vishalandhra, Vishal Andhra, or Visalandhra Movement was a movement in post-independent India for a separate state of Andhra Pradesh for all Telugu speakers.", "pos": 0, "neg": 0}, {"n": 50, "si": 0, "text": "Which essential element is used in the synthesis of proteins and other compounds in plants?", "comp": "", "opts": ["Magnesium", "Phosphorous", "Nitrogen", "Potasium"], "cidx": 2, "sol": "Nitrogen is crucial for all organisms, being a key component of proteins, nucleic acids, and various organic compounds. Despite its abundance in the atmosphere (78% by volume), it is less available in soil, crust rocks, and seawater, often limiting plant growth. Plants absorb nitrate and ammonium from soil, and some, like legumes, can symbiotically fix atmospheric N\u2082 with rhizobia. Nitrogen, part of the Nitrogen Cycle, competes with microbes for soil availability, and exists as N\u2082, linked by a strong triple covalent bond (N \u2261 N).", "pos": 0, "neg": 0}, {"n": 51, "si": 0, "text": "Some organisms use simple food material obtained from inorganic sources in the form of carbon dioxide and water. what are these organisms known as?", "comp": "", "opts": ["Saprophytes", "Holozoic", "Heterotrophs", "Autotrophs"], "cidx": 3, "sol": "<p>The correct answer is&nbsp;<u><strong>Autotrophs</strong></u>.</p>\n\n<p><span style=\"display: flex; gap: 6px; align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/key-point-image.png\" width=\"26px\" /><span style=\"font-weight: 700;\"><span style=\"vertical-align: middle;\"><u>Key Points</u></span></span></span></p>\n\n<ul>\n\t<li><strong>Autotrophs</strong>\n\n\t<ul>\n\t\t<li>An autotroph or primary producer is an organism that <strong>produces complex organic compounds</strong> (such as carbohydrates, fats, and proteins) using carbon from simple substances such as carbon dioxide, generally using energy from light (photosynthesis) or inorganic chemical reactions (chemosynthesis).</li>\n\t\t<li><strong>They convert an abiotic source of energy (e.g. light) into energy stored in organic compounds, which can be used by other organisms (e.g. heterotrophs).</strong></li>\n\t\t<li>Autotrophs do not need a living source of carbon or energy and are the producers in a food chain, such as plants on land or algae in water (in contrast to heterotrophs as consumers of autotrophs or other heterotrophs).</li>\n\t\t<li><strong>Autotrophs can reduce carbon dioxide to make organic compounds for biosynthesis and as stored chemical fuel. </strong></li>\n\t\t<li>Most autotrophs use water as the reducing agent, but some can use other hydrogen compounds such as hydrogen sulfide.</li>\n\t</ul>\n\t</li>\n</ul>\n\n<p><span style=\"display: flex; gap: 6px; align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/additional-information-image.png\" width=\"26px\" /><span style=\"font-weight: 700;\"><span style=\"vertical-align: middle;\"><u>Additional Information</u></span></span></span></p>\n\n<ul>\n\t<li><strong>Heterotroph</strong>\n\n\t<ul>\n\t\t<li><strong>\u200b</strong>A heterotroph is an organism that cannot produce its own food, instead of taking nutrition from other sources of organic carbon, mainly plant or animal matter.</li>\n\t\t<li>In the food chain, heterotrophs are primary, secondary, and tertiary consumers, but not producers.</li>\n\t</ul>\n\t</li>\n\t<li><strong>Saprotrophic nutrition</strong>\n\t<ul>\n\t\t<li>Saprotrophic nutrition is a process of chemoheterotrophic extracellular digestion involved in the processing of decayed (dead or waste) organic matter.</li>\n\t\t<li>It occurs in saprotrophs and is most often associated with fungi (for example Mucor) and soil bacteria.</li>\n\t\t<li>Saprotrophic microscopic fungi are sometimes called saprobes; saprotrophic plants or bacterial flora are called saprophytes (sapro- &#39;rotten material&#39; + -phyte &#39;plant&#39;), although it is now believed that all plants previously thought to be saprotrophic are in fact parasites of microscopic fungi or other plants.&nbsp;</li>\n\t</ul>\n\t</li>\n\t<li><strong>Holozoic nutrition</strong>\n\t<ul>\n\t\t<li><strong>Holozoic</strong> <strong>nutrition</strong> is a type of heterotrophic nutrition that is characterized by the internalization and internal processing of liquids or solid food particles.</li>\n\t</ul>\n\t</li>\n</ul>\n", "pos": 0, "neg": 0}, {"n": 52, "si": 0, "text": "<p>which of the following is NOT a rational number?</p>\n\n<p><span class=\"math-tex\">\\(\\sqrt {{3^2} + {4^2},} \\sqrt {12.96,} \\sqrt {125,\\;} and\\;\\sqrt {900} \\)</span></p>\n", "comp": "", "opts": ["<span class=\"math-tex\">\\(\\sqrt {12.96} \\)</span>", "<span class=\"math-tex\">\\(\\sqrt {125} \\)</span>", "<span class=\"math-tex\">\\(\\sqrt {900} \\)</span>", "<span class=\"math-tex\">\\(\\sqrt {{3^2} + {4^2}} \\)</span>"], "cidx": 1, "sol": "<p><span style=\"\">Rational number - A number which is in the form of p/q\u00a0</span>\u00a0where p and q are the integers and q\u00a0\u2260 0</p>\n\n<p><span style=\"\">\u21d2\u00a0\u221a125 = 5\u221a5 is not a rational number.</span></p>\n", "pos": 0, "neg": 0}, {"n": 53, "si": 0, "text": "If the dimensions of a room are 2 m, 3 m and 4 m, then how many cuboids of size&nbsp;<span class=\"math-tex\">\\(\\frac{1}{2}m \\times \\frac{1}{3}m \\times \\frac{1}{4}m\\)</span>&nbsp;can be placed in the same room?", "comp": "", "opts": ["576", "672", "676", "760"], "cidx": 0, "sol": "<p style=\"color: rgb(33, 37, 41);\">Number of cubes placed in the room = Capacity of the room/Volume of a cube</p>\n\n<p style=\"color: rgb(33, 37, 41);\">\u21d2 (2\u00a0\u00d7 3\u00a0\u00d7 4)/(1/2\u00a0\u00d7 1/3\u00a0\u00d7 1/4) \u21d2 24/1/24 \u21d2 24\u00a0\u00d7 24 cubes\u00a0\u21d2 576 cubes</p>\n", "pos": 0, "neg": 0}, {"n": 54, "si": 0, "text": "A students required 20% marks to pass in psychology. He/ She secured 10% marks and failed by 20 marks. what is the passing marks?", "comp": "", "opts": ["50", "20", "40", "60"], "cidx": 2, "sol": "<p style=\"color: rgb(33, 37, 41);\">10% + 20 = 20% \u21d2 10% = 20 \u21d2 100% = 200</p>\n\n<p style=\"color: rgb(33, 37, 41);\">Now,\u00a0Students marks to pass in psychology = 20% of 200</p>\n\n<p style=\"color: rgb(33, 37, 41);\">\u21d2 20/100\u00a0\u00d7 200 \u21d2 40</p>\n", "pos": 0, "neg": 0}, {"n": 55, "si": 0, "text": "<p>The value of&nbsp;<span class=\"math-tex\">\\(1 \\div \\left\\{ {\\left. {\\frac{1}{2} + \\frac{1}{3} + \\frac{1}{6} \\div \\left( {\\frac{3}{4} - \\frac{1}{3}} \\right)} \\right\\}} \\right.\\)</span></p>\n", "comp": "", "opts": ["5/12", "1", "1/12", "30/37"], "cidx": 3, "sol": "<p dir=\"ltr\"><span style=\"font-weight: 700;\">Concept Used:</span></p>\n\n<p dir=\"ltr\">Follow the BODMAS rule according to the table given below:</p>\n\n<p dir=\"ltr\"><img alt=\"\" src=\"https://storage.googleapis.com/tb-img/production/21/07/Reported_29.7.21_Sunny_D4.png\" style=\"width: 431px; height: 237px;\" /></p>\n\n<p><strong>Calculation:</strong></p>\n\n<p>&rArr; 1&nbsp;&divide; {1/2 + 1/3 + 1/6&nbsp;&divide; (9&nbsp;<span style=\" line-height: 115%;  background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial;\">&ndash;&nbsp;</span>4)/12}</p>\n\n<p>&rArr; 1&nbsp;&divide; {1/2 + 1/3 + 1/6&nbsp;&divide; 5/12}</p>\n\n<p>&rArr; 1&nbsp;&divide; {1/2 + 1/3 + 1/6&nbsp;&times; 12/5}</p>\n\n<p>&rArr; 1&nbsp;&divide; {1/2 + 1/3 + 2/5}</p>\n\n<p>&rArr; 1&nbsp;&divide; {(15 + 10 + 12)/30}</p>\n\n<p>&rArr; 1&nbsp;&divide; {37/30}</p>\n\n<p>&rArr; 1&nbsp;&times; 30/37</p>\n\n<p>&rArr; 30/37</p>\n\n<p><strong>&there4; Required value of ? is 30/37</strong></p>\n", "pos": 0, "neg": 0}, {"n": 56, "si": 0, "text": "<p>The Rourkela Steel Plant started with the inauguration of first blast furnace by the then Preside of India in:</p>\n", "comp": "", "opts": ["1958", "1969", "1968", "1959"], "cidx": 3, "sol": "The Rourkela Steel Plant was inaugurated with the first blast furnace by the then President of India in **1959**. This significant event marked the establishment of one of India's earliest and largest steel plants.", "pos": 0, "neg": 0}, {"n": 57, "si": 0, "text": "If the denominator of a rational number is of the form 2<sup>n</sup>5<sup>m</sup>, where n and m are non-negative integers, then what will be the&nbsp; decimal expansion of the number?", "comp": "", "opts": ["Non-terminating but recurring", "Can&#39;t be deternined", "Terminating", "Non-terninating and non-recurring"], "cidx": 2, "sol": "<p style=\"color: rgb(33, 37, 41);\"><span style=\"box-sizing: inherit; margin: 0px; padding: 0px; border: 0px; font-variant-numeric: inherit; font-variant-east-asian: inherit; font-stretch: inherit; line-height: inherit; vertical-align: baseline;\">A rational number is terminating if it can be expressed in the form:\u00a0</span><span style=\"box-sizing: inherit; margin: 0px; padding: 0px; border: 0px; font-variant-numeric: inherit; font-variant-east-asian: inherit; font-stretch: inherit; line-height: inherit; vertical-align: baseline;\">p/(2<sup style=\"box-sizing: inherit;  line-height: inherit; vertical-align: super; margin: 0px; padding: 0px; border: 0px; font-style: inherit; font-variant: inherit; font-weight: inherit; font-stretch: inherit;font-size:10.5px;\">n</sup>\u00d75<sup style=\"box-sizing: inherit;  line-height: inherit; vertical-align: super; margin: 0px; padding: 0px; border: 0px; font-style: inherit; font-variant: inherit; font-weight: inherit; font-stretch: inherit;font-size:10.5px;\">m</sup>).\u00a0</span><span style=\"box-sizing: inherit; margin: 0px; padding: 0px; border: 0px; font-variant-numeric: inherit; font-variant-east-asian: inherit; font-stretch: inherit; line-height: inherit; vertical-align: baseline;\">The rational number whose denominator is a number that has no other factor than 2 or 5,</span>\u00a0will terminate the result sooner or\u00a0later after the decimal point.</p>\n", "pos": 0, "neg": 0}, {"n": 58, "si": 0, "text": "<p>Select the number from among the given options that can replace the quesion mark? in the following series.</p>\n\n<p>7, 12,19, ?, 39</p>\n", "comp": "", "opts": ["24", "28", "29", "26"], "cidx": 1, "sol": "<img alt=\"\" src=\"https://storage.googleapis.com/tb-img/production/21/10/q25_22.0.png\" style=\"width: 216px; height: 155px;\" />", "pos": 0, "neg": 0}, {"n": 59, "si": 0, "text": "How many factors of the number 21600 are perfect squares?", "comp": "", "opts": ["15", "12", "10", "6"], "cidx": 1, "sol": "<p><strong>Concept used:</strong></p>\n\n<p>Factorize the given number and then make pairs of same numbers to get the possible square factors</p>\n\n<p><strong>Calculation:</strong></p>\n\n<p>&rArr; 21600 = 2<sup>2</sup>&nbsp;&times; 2<sup>2</sup>&nbsp;&times; 2&nbsp;&times; 3<sup>2</sup>&nbsp;&times; 3&nbsp;&times; 5<sup>2</sup></p>\n\n<p>Factors of 21600 that are perfect squares is</p>\n\n<p>&rArr; 1</p>\n\n<p>&rArr; 2<sup>2&nbsp;</sup>= 4,</p>\n\n<p>&rArr; 3<sup>2</sup>&nbsp;= 9,</p>\n\n<p>&rArr; 2<sup>2</sup>&nbsp;&times; 2<sup>2</sup>&nbsp;= 16</p>\n\n<p>&rArr; 5<sup>2&nbsp;</sup>= 25</p>\n\n<p>&rArr; 2<sup>2&nbsp;</sup>&times;&nbsp;3<sup>2</sup>&nbsp;= 36</p>\n\n<p>&rArr; 2<sup>2</sup>&nbsp;&times; 5<sup>2</sup>&nbsp;= 100</p>\n\n<p>&rArr; 2<sup>2&nbsp;</sup>&times; 2<sup>2</sup>&nbsp;&times; 3<sup>2</sup>&nbsp;= 144</p>\n\n<p>&rArr; 3<sup>2</sup>&nbsp;&times; 5<sup>2</sup>&nbsp;= 225</p>\n\n<p>&rArr; 2<sup>2&nbsp;</sup>&times; 2<sup>2</sup>&nbsp;&times; 5<sup>2</sup>&nbsp;= 400</p>\n\n<p>&rArr; 3<sup>2</sup>&nbsp;&times; 5<sup>2</sup>&nbsp;&times;&nbsp;2<sup>2</sup>&nbsp;= 900</p>\n\n<p>&rArr;&nbsp;<span style=\"\">3</span><span style=\" line-height: 0; position: relative; vertical-align: baseline; top: -0.5em; font-size:10.5px;\">2</span><span style=\"\">&nbsp;&times; 5</span><span style=\" line-height: 0; position: relative; vertical-align: baseline; top: -0.5em; font-size:10.5px;\">2</span><span style=\"\">&nbsp;&times;&nbsp;2<sup>4</sup>&nbsp;= 3600</span></p>\n\n<p>Number of factors of 21600 whose perfect square = 12</p>\n\n<p><strong>&there4;&nbsp;&nbsp;Factors of the number 21600 perfect squares is 12</strong></p>\n", "pos": 0, "neg": 0}, {"n": 60, "si": 0, "text": "In a frequency distribution, the mid value of a class is 12 and its width is 6. The lower limit of the class is:", "comp": "", "opts": ["`1", "18", "6", "9"], "cidx": 3, "sol": "<p><strong>Given:</strong></p>\n\n<p>The mid value of a class = 12</p>\n\n<p>Width = 6</p>\n\n<p><strong>Formula used:</strong></p>\n\n<p>Lower limit = Mid value&nbsp;<span style=\" line-height: 115%;  background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial;\">&ndash;&nbsp;</span>width/2</p>\n\n<p><strong>Calculation:</strong></p>\n\n<p>Lower limit = 12&nbsp;<span style=\" line-height: 115%;  background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial;\">&ndash;&nbsp;</span>6/2</p>\n\n<p>&rArr; 12&nbsp;<span style=\" line-height: 115%;  background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial;\">&ndash;&nbsp;</span>3</p>\n\n<p>&rArr; 9</p>\n\n<p><strong>&there4; The lower limit of the class is 9</strong></p>\n", "pos": 0, "neg": 0}, {"n": 61, "si": 0, "text": "The exterior angles of any polygon sum up to:", "comp": "", "opts": ["270&deg;", "360&deg;", "90&deg;", "180&deg;"], "cidx": 1, "sol": "<p><span style=\"color: rgb(77, 81, 86); \">Exterior angle - An\u00a0exterior angles of polygon is the angle between a side and its adjacent extended side</span></p>\n\n<p><span style=\"color: rgb(77, 81, 86); \">The exterior angles of any polygon sum up to 360\u00b0.\u00a0</span></p>\n", "pos": 0, "neg": 0}, {"n": 62, "si": 0, "text": "What is the least number, which when divided by 12, 21, and 35, leaves the same remainder 6?", "comp": "", "opts": ["576", "420", "426", "414"], "cidx": 2, "sol": "<p><strong>Given:</strong></p>\n\n<p>Numbers = 12, 21&nbsp;and 35</p>\n\n<p>Remainder = 6</p>\n\n<p><strong>Calculation:</strong></p>\n\n<p>LCM of numbers 12, 21,&nbsp;and 35 is 420</p>\n\n<p>Remainder = 6</p>\n\n<p>Number = 420 + 6</p>\n\n<p>&rArr; 426</p>\n\n<p><strong>&there4; The least number which when divided by 12,12 and 35 leaves the same remainder 6 is 426</strong></p>\n", "pos": 0, "neg": 0}, {"n": 63, "si": 0, "text": "Among various electrical safety devices, one based on the heating effect of electric current is called a:", "comp": "", "opts": ["Surge protector", "fuse", "protecitve replay", "circuit breaker"], "cidx": 1, "sol": "<p>Fuse is based on the heating effect of electric current. The fuse breaks the circuit if a fault in an appliance causes too much current to flow .This protects the wiring and the appliance if something goes wrong. The fuse contains a piece of wire that melts easily. If the current going through the fuse is too great, the wire heats up until it melts and breaks the circuit.</p>\n", "pos": 0, "neg": 0}, {"n": 64, "si": 0, "text": "If in a certain code language, REWARI is coded as TGYCTK, then how is DELHI coded in the same code language?", "comp": "", "opts": ["FGNJK", "FGLJK", "FGOJK", "FGMJK"], "cidx": 0, "sol": "<p><img alt=\"\" src=\"https://storage.googleapis.com/tb-img/production/21/10/Q25_8.1.png\" /></p>\n", "pos": 0, "neg": 0}, {"n": 65, "si": 0, "text": "The sum of the deviations about the mean is always:", "comp": "", "opts": ["the total standard deviation", "positive", "zero", "the range"], "cidx": 2, "sol": "<p><strong>Concept:</strong></p>\n\n<p>The sum of the deviations of a given set of data about their mean is always zero i.e. sum of positive deviation from mean is equal to the sum of negative deviations.&nbsp;</p>\n\n<p>For example: 2, 4, 5, 8, 11&nbsp;</p>\n\n<p>Mean ( x\u0305 ) = (2 + 4 + 5 + 8 + 11)/5 = 30/5 = 6&nbsp;</p>\n\n<p>x<sub>i</sub>&nbsp; &nbsp; &nbsp; x<sub>i</sub>&nbsp;- x\u0305&nbsp;</p>\n\n<p>2&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;- 4</p>\n\n<p>4&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;- 2</p>\n\n<p>5&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;- 1</p>\n\n<p>8&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;2</p>\n\n<p>11&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;5</p>\n\n<p>&sum;(&nbsp;x<span style=\"position: relative;  line-height: 0; vertical-align: baseline; bottom: -0.25em;font-size:10.5px;\">i</span>&nbsp;- x\u0305 ) = - 4 - 2 - 1 + 2 + 5 = 0&nbsp;</p>\n\n<p><strong>&there4; The&nbsp;sum of the deviations about the mean is always zero.</strong></p>\n", "pos": 0, "neg": 0}, {"n": 66, "si": 0, "text": "The expression &#39;Aaya Ram,, Gaya Ram&#39; become popular in political vocabulary in India to describe:", "comp": "", "opts": ["Bipin Lal", "Durgesh Lal", "Gaya Lal", "Jaya Lal"], "cidx": 2, "sol": "The expression 'Aaya Ram, Gaya Ram' become popular in political vocabulary in India to describe Gaya Lal. He was an independent politician named Gaya Lal who was elected MLA in the elections.\u00a0Gaya Lal was elected from the Hassanpur assembly seat.\u00a0", "pos": 0, "neg": 0}, {"n": 67, "si": 0, "text": "<p>Select the number from the given options that can replace the question mark(?) below:</p>\n\n<p>If 243 (222) 317, then 548 (?) 621</p>\n", "comp": "", "opts": ["210", "209", "211", "219"], "cidx": 3, "sol": "<p style=\"color: rgb(33, 37, 41);\">The logic follows here is: 317 - 243 = 74, 74\u00a0\u00d7 3 = 222</p>\n\n<p style=\"color: rgb(33, 37, 41);\">Similarly, to solve 548 (?) 621: 621 - 548 = 73, 73\u00a0\u00d7 3 = 219</p>\n", "pos": 0, "neg": 0}, {"n": 68, "si": 0, "text": "What was considered as a symbol of human society that would NOT glorify machines and technology during the Indian National Movement?", "comp": "", "opts": ["Potter&#39;s wheel", "Handloom", "Charkha", "Spinning jenny"], "cidx": 2, "sol": "<p>The correct answer is <b><u>Charkha</u></b>.</p>\n\n<p><span style=\"display: flex; gap: 6px; align-items: center;\"><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/key-point-image.png\" width=\"26px\" /><strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Key Points</u></span></strong></span></span></p>\n\n<ul>\n\t<li><strong>Charkha</strong>&nbsp;was considered a symbol of human society that would not glorify machines and technology during the Indian National Movement.</li>\n\t<li>\u200bThe Spinning Wheel or Charkha became not only a symbol of the revolution, but it now is a symbol synonymous with the power of self-reliance, perseverance, and determination.\n\t<ul>\n\t\t<li>From then to now the Charkha has initiated an upheaval and marked the path of progress for the Indian Spinning can Industry.</li>\n\t</ul>\n\t</li>\n\t<li><span style=\"font-weight: 700;\">Indian National Movement</span>\n\t<ul>\n\t\t<li>Romesh Chunder Dutt, a retired ICS officer,<span style=\"font-weight: 700;\">&nbsp;published &#39;The Economic History of India&#39; at the beginning of the 20<span style=\"position: relative;  line-height: 0; vertical-align: baseline; top: -0.5em;font-size:10.5px;\">th</span>&nbsp;Century.</span>\n\t\t<ul>\n\t\t\t<li>In this book,&nbsp;<span style=\"font-weight: 700;\">he examined in minute detail the entire economic record of colonial rule since 1757</span>.&nbsp;</li>\n\t\t</ul>\n\t\t</li>\n\t\t<li>The focal point of the<span style=\"font-weight: 700;\">&nbsp;nationalist critique was the drain theory.</span>&nbsp;<span style=\"font-weight: 700;\"><span style=\"font-weight: 700;\">\u200b</span></span></li>\n\t</ul>\n\t</li>\n</ul>\n\n<p><span style=\"display: flex; gap: 6px; align-items: center;\"><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/additional-information-image.png\" width=\"26px\" /><strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Additional Information</u></span></strong></span></span></p>\n\n<ul>\n\t<li>On 8<span style=\"position: relative;  line-height: 0; vertical-align: baseline; top: -0.5em;font-size:10.5px;\">th</span>&nbsp;August 1942, Mahatma Gandhi gave a clarion call to end British rule and launched the Quit India Movement<span style=\"font-weight: 700;\">&nbsp;at the session of the All-India Congress Committee in Mumbai.</span></li>\n\t<li>Gandhiji gave the call &ldquo;Do or Die&rdquo; in his speech delivered at the Gowalia Tank Maidan, now popularly known as&nbsp;<span style=\"font-weight: 700;\">August Kranti Maidan.</span></li>\n\t<li><span style=\"font-weight: 700;\">Aruna Asaf Ali</span>&nbsp;popularly known as the &#39;Grand Old Lady&#39; of the Independence Movement is known for hoisting the Indian&nbsp;<span style=\"font-weight: 700;\">flag at the Gowalia Tank Maidan in Mumbai during the Quit India Movement.</span></li>\n\t<li>The slogan &lsquo;Quit India&rsquo; was coined by Yusuf Meherally, a socialist and trade unionist who also served&nbsp;<span style=\"font-weight: 700;\">as Mayor of Mumbai.</span></li>\n\t<li><span style=\"font-weight: 700;\">Meherally had also coined the slogan &ldquo;Simon Go Back&rdquo;.\u200b</span></li>\n</ul>\n", "pos": 0, "neg": 0}, {"n": 69, "si": 0, "text": "Dena bank and Vijaya Bank have recently merged with:", "comp": "", "opts": ["Bank of Baroda", "State Bank of India", "Punjab National Bank", "Bank of India"], "cidx": 0, "sol": "<p>The correct answer is&nbsp;<span style=\"font-weight: 700;\"><u>Bank of Baroda</u></span>.</p>\n\n<p><span style=\"display: flex; gap: 6px; align-items: center;\"><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/key-point-image.png\" width=\"26px\" /><strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Key Points</u></span></strong></span></span></p>\n\n<ul>\n\t<li><strong>Bank of Baroda</strong>\n\n\t<ul>\n\t\t<li><strong>Vijaya Bank and Dena Bank were merged with Bank of Baroda with effect from 1 April 2019.</strong></li>\n\t\t<li>The bank said all customers will now have access to a total of 8,248 domestic branches and 10,318 ATMs across the country.<span style=\"font-weight: 700;\">\u200b</span></li>\n\t\t<li>According to the Scheme of Amalgamation, shareholders of Vijaya Bank will get 402 equity shares of BoB for every 1,000 shares held.</li>\n\t\t<li>In the case of Dena Bank, its shareholders will get 110 shares of BoB for every 1,000 shares.</li>\n\t</ul>\n\t</li>\n</ul>\n\n<p><span style=\"display: flex; gap: 6px; align-items: center;\"><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/additional-information-image.png\" width=\"26px\" /><strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Additional Information</u></span></strong></span></span></p>\n\n<ul>\n\t<li><u><span style=\"font-weight: 700;\">Punjab National Bank anchor banks were Oriental Bank of Commerce and United Bank of India merged</span></u>.</li>\n\t<li>PNB is anchoring its merger with Oriental Bank of Commerce and United Bank of India&nbsp;<span style=\"font-weight: 700;\">to create the country&rsquo;s second-largest lender in terms of business size.</span></li>\n\t<li>Similarly,<span style=\"font-weight: 700;\">&nbsp;the Union Bank of India&nbsp;</span>is anchoring its merger with&nbsp;<span style=\"font-weight: 700;\">Andhra Bank and Corporation Bank.</span></li>\n\t<li>while<span style=\"font-weight: 700;\">&nbsp;Canara Bank</span>&nbsp;is the anchor bank for its<span style=\"font-weight: 700;\">&nbsp;amalgamation with Syndicate Bank.</span></li>\n\t<li><span style=\"font-weight: 700;\">Indian Bank</span>&nbsp;will become<span style=\"font-weight: 700;\">&nbsp;the country&#39;s seventh-largest bank with a total business of Rs 8.5 lakh crore.</span></li>\n\t<li>Consultant Ernst &amp; Young (E&amp;Y), which has been appointed by the anchor bank PNB, will&nbsp;<span style=\"font-weight: 700;\">supervise the process of harmonization and standardization.</span>\n\t<ul>\n\t\t<li><span style=\"font-weight: 700;\">It includes issues relating to HR, software, products and services.</span></li>\n\t</ul>\n\t</li>\n</ul>\n", "pos": 0, "neg": 0}, {"n": 70, "si": 0, "text": "Which of the following is NOT an input device?", "comp": "", "opts": ["Light pen", "Plotter", "Track ball", "Touch screen"], "cidx": 1, "sol": "<p>The correct answer is&nbsp;<u><span style=\"font-weight: 700;\">Plotter</span></u>.</p>\n\n<p><span style=\"display: flex; gap: 6px; align-items: center;\"><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/key-point-image.png\" width=\"26px\" /><strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Key Points</u></span></strong></span></span></p>\n\n<ul>\n\t<li><span style=\"font-weight: 700;\">An output device is any piece of computer hardware equipment that converts information into human-readable form.&nbsp;</span>\n\n\t<ul>\n\t\t<li>&nbsp;It can be text, graphics, tactile, audio, and video.</li>\n\t\t<li><span style=\"font-weight: 700;\">Some of the output devices are Visual Display Units i.e. a Monitor, Printer graphic Output devices, <u>Plotters</u>, Speakers.</span></li>\n\t</ul>\n\t</li>\n\t<li>An output device is any hardware device used to send data from a computer to another device or user.&nbsp;</li>\n</ul>\n\n<p><span style=\"display: flex; gap: 6px; align-items: center;\"><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/additional-information-image.png\" width=\"26px\" /><strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Additional Information</u></span></strong></span></span></p>\n\n<ul>\n\t<li>An input device is a piece of equipment used to provide data and control signals to an information processing system such as a computer or information appliance.\n\t<ul>\n\t\t<li><span style=\"font-weight: 700;\">Examples of input devices include keyboards, mouse, trackballs, lightpen, scanners, cameras, touch screen&nbsp;joysticks, and microphones.&nbsp;</span></li>\n\t</ul>\n\t</li>\n\t<li>Language and memory, Data and instructions, Text and graphics,&nbsp;Storage and commandsFeedbackCorrect.</li>\n\t<li>These are the two categories of input.</li>\n\t<li>Data can be unprocessed text or numbers, images, etc.</li>\n</ul>\n", "pos": 0, "neg": 0}, {"n": 71, "si": 0, "text": "When was India&#39;s hundredth space mission lauched?", "comp": "", "opts": ["September,2010", "September,2012", "September,2014", "September,2009"], "cidx": 1, "sol": "<p>The correct answer is&nbsp;<u><strong>September,2012</strong></u>.</p>\n\n<p><span style=\"display: flex; gap: 6px; align-items: center;\"><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/key-point-image.png\" width=\"26px\" /><strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Key Points</u></span></strong></span></span></p>\n\n<ul>\n\t<li><strong>India successfully launched its 100th space mission on 9th September 2012&nbsp;using its Polar Satellite Launch Vehicle to send two new satellites into orbit.</strong></li>\n\t<li>The PSLV rocket carried the Astrium Services&rsquo; Spot 6 commercial Earth observation satellite into low Earth orbit in a launch that represented a milestone in the gradual privatization of commercial remote sensing.</li>\n\t<li>Operating from the Satish Dhawan Space Centre, the PSLV also carried the 15-kilogram Proiteres amateur radio satellite, built by the Osaka I.</li>\n\t<li>The 1,569-pound (712-kilogram) Spot 6 satellite will be joined in its 435-mile (700-kilometer) polar low-Earth orbit by the identical Spot 7 in 2014.</li>\n\t<li>Astrium Services financed the Spot 6 and Spot 7 project without government support, and with no guarantee from French authorities of imagery purchases.</li>\n</ul>\n\n<p><span style=\"display: flex; gap: 6px; align-items: center;\"><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/additional-information-image.png\" width=\"26px\" /><strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Additional Information</u></span></strong></span></span></p>\n\n<ul>\n\t<li><strong>Chandrayaan-II:</strong>\n\n\t<ul>\n\t\t<li>Chandrayaan-2 is India&rsquo;s 2nd moon mission which was successfully launched by GSLV-MkIII-M1 from Second Launch Pad at&nbsp;<span style=\"font-weight: 700;\">Satish Dhawan Space Centre, Sriharikota in Andhra Pradesh</span>.</li>\n\t\t<li>In 2019, Chandrayaan-2 was launched with an orbiter and&nbsp;a&nbsp;<span style=\"font-weight: 700;\">lander&nbsp;</span>named&nbsp;<span style=\"font-weight: 700;\">Vikram</span>, and a<span style=\"font-weight: 700;\">&nbsp;six-wheeled rover</span>&nbsp;named&nbsp;<span style=\"font-weight: 700;\">Pragyaan&nbsp;</span>by ISRO. The orbiter is still functional and the lander crashed before its induction in any research operation.&nbsp;</li>\n\t\t<li><span style=\"font-weight: 700;\">Lander- Vikram</span>:\n\t\t<ul>\n\t\t\t<li>It is named after the&nbsp;<span style=\"font-weight: 700;\">father of the Indian space research program, Dr. Vikram A. Sarabhai.</span></li>\n\t\t</ul>\n\t\t</li>\n\t\t<li><span style=\"font-weight: 700;\">Rover- Pragyan</span>:\n\t\t<ul>\n\t\t\t<li>Pragyan in Sanskrit means&nbsp;<em><span style=\"font-weight: 700;\">wisdom</span></em>.</li>\n\t\t\t<li>It is a 6-wheeled robotic vehicle, weighing 27-kg. It will set out on its job of collecting information on the lunar surface.</li>\n\t\t</ul>\n\t\t</li>\n\t</ul>\n\t</li>\n</ul>\n", "pos": 0, "neg": 0}, {"n": 72, "si": 0, "text": "In a row of students, one student is tenth from either end of the row. How many students are there in the row?", "comp": "", "opts": ["22", "19", "20", "16"], "cidx": 1, "sol": "<p>Total number of students = No of students from left + No of students from right - 1</p>\n\n<p>The total number of student = 10 + 10 - 1 = 20 - 1 \u21d2\u00a019.\u00a0</p>\n", "pos": 0, "neg": 0}, {"n": 73, "si": 0, "text": "<p>A statement is given followed by two arguments. Decide which of the arguments is/are strong with respect to the statement.</p>\n\n<p><strong>Statement:</strong></p>\n\n<p>Life expectancy of Indians is increasing</p>\n\n<p><strong>Arguments:</strong></p>\n\n<p>I. Yes, People are getting better medical facilities.</p>\n\n<p>Ii. Yes,&nbsp;People are doing more physical exercises now.</p>\n", "comp": "", "opts": ["Only argument II is strong", "Both arguments I and II are strong", "Neither I nor II is strong", "Only argument I i s Strong."], "cidx": 1, "sol": "<p>The logic followed is:</p>\n\n<p><strong>Arguments:</strong></p>\n\n<p>I. Yes People are getting better medical facilities. True (According to statement&nbsp;Life expectancy of Indians increasing. This is fit for this statement.)</p>\n\n<p>Ii. Yes, People are doing more physical exercises now.&nbsp;True (According to statement&nbsp;Life expectancy of Indians increasing. This is fit for this statement.)</p>\n\n<p>Thus, both arguments are strong.</p>\n\n<p>Hence, the correct answer is <strong>&quot;Both arguments I and II are strong&quot;.</strong></p>\n\n<p><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/additional-information-image.png\" width=\"26px\" /><strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Additional Information</u></span></strong></span></p>\n\n<ol>\n\t<li>The agreement which is the reconstruing part of the statement is a strong agreement.</li>\n\t<li><strong>The argument should not be imagined.</strong></li>\n\t<li>The relationship of the agreement should be direct from the statement.</li>\n\t<li>The argument should be simple and clear.</li>\n\t<li><strong>The agreement should be based on scientific facts.</strong></li>\n\t<li>The statement in the argument should receive a logical answer.&nbsp;</li>\n</ol>\n", "pos": 0, "neg": 0}, {"n": 74, "si": 0, "text": "Which is Satyajit Ray&#39;s famous film about the decline of the aristocratic zamindari style of living?", "comp": "", "opts": ["Pather Panchali", "Jalsaghar", "Charulata", "Apur Sansar"], "cidx": 1, "sol": "<p>The correct answer is&nbsp;<u><span style=\"font-weight: 700;\">Jalsaghar</span></u>.</p>\n\n<p><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/key-point-image.png\" width=\"26px\" /><strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Key Points</u></span></strong></span></p>\n\n<ul>\n\t<li><strong>Jalsaghar</strong> (aka &quot;The Music Room&quot;) is a 1958 drama film directed by master Indian filmmaker Satyajit Ray.</li>\n\t<li>Based on a short story of the same name by Bangla writer Tarashankar Bandopadhyay, Jalsaghar presents the tale of the <strong>decline of a feudal lord in pre-independence India.</strong></li>\n\t<li>Film series: The Apu Series</li>\n\t<li>Actor: Chhabi Biswas</li>\n\t<li>Story by: Tarasankar Bandyopadhyay</li>\n</ul>\n\n<p><span style=\"display: flex; gap: 6px; align-items: center;\"><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/additional-information-image.png\" width=\"26px\" /><strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Additional Information</u></span></strong></span></span></p>\n\n<ul>\n\t<li><b>Padmashri Award in the year 2020</b></li>\n</ul>\n\n<table border=\"1\" cellpadding=\"1\" cellspacing=\"1\" style=\"width:330px;\">\n\t<tbody>\n\t\t<tr>\n\t\t\t<td style=\"text-align: center;\"><span style=\"font-weight: 700;\">Recipient</span></td>\n\t\t\t<td style=\"text-align: center;\"><span style=\"font-weight: 700;\">Field</span></td>\n\t\t\t<td style=\"text-align: center;\"><span style=\"font-weight: 700;\">State</span></td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>Kangana Ranaut</td>\n\t\t\t<td>Arts</td>\n\t\t\t<td>Maharashtra</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>Rani Rampal</td>\n\t\t\t<td>Sports</td>\n\t\t\t<td>Haryana</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>S. Ramakrishnan</td>\n\t\t\t<td>Social Work<span style=\"white-space: pre;\"> </span></td>\n\t\t\t<td>Tamil Nadu</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>Jitu Rai</td>\n\t\t\t<td>Sports</td>\n\t\t\t<td>Uttar Pradesh</td>\n\t\t</tr>\n\t</tbody>\n</table>\n", "pos": 0, "neg": 0}, {"n": 75, "si": 0, "text": "Who was the first Indian to win the Nobel Prize for literature in 1913?", "comp": "", "opts": ["Rabindranath Tagore", "Annnadashankar Roy", "Humayun Kabir", "Bishnu Dey"], "cidx": 0, "sol": "<p>The correct answer is&nbsp;<u><strong>Rabindranath Tagore</strong></u>.</p>\n\n<p><span style=\"display: flex; gap: 6px; align-items: center;\"><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/key-point-image.png\" width=\"26px\" /><strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Key Points</u></span></strong></span></span></p>\n\n<ul>\n\t<li>The <strong>Nobel Prize in Literature 1913</strong> was awarded to <strong>Rabindranath Tagore</strong> &quot;because of his profoundly sensitive, fresh and beautiful verse, by which, with consummate skill, he has made his poetic thought, expressed in his own English words, a part of the literature of the West.&quot;</li>\n\t<li>Rabindranath Tagore FRAS was a Bengali polymath &ndash; poet, writer, playwright, composer, philosopher, social reformer, and painter.\n\t<ul>\n\t\t<li>He was a fellow of the Royal Asiatic Society.</li>\n\t\t<li>He reshaped Bengali literature and music as well as Indian art with Contextual Modernism in the late 19th and early 20th centuries.</li>\n\t</ul>\n\t</li>\n</ul>\n\n<p><span style=\"display: flex; gap: 6px; align-items: center;\"><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/additional-information-image.png\" width=\"26px\" /><strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Additional Information</u></span></strong></span></span></p>\n\n<ul>\n\t<li><span style=\"font-weight: 700;\">Nobel Prize:</span>\n\n\t<ul>\n\t\t<li>It is a prestigious prize awarded separately in six different fields &ldquo;to those who, during the preceding year, have conferred the greatest benefit to humankind&rdquo;.\n\t\t<ul>\n\t\t\t<li>The prize was awarded in the fields of Physics, Chemistry, Physiology or Medicine, Literature, and Peace.&nbsp;</li>\n\t\t</ul>\n\t\t</li>\n\t</ul>\n\t</li>\n\t<li><span style=\"font-weight: 700;\">&nbsp;Amartya Sen:</span>&nbsp;\n\t<ul>\n\t\t<li>Economist Amartya Sen was the winner of the 1998 Sveriges Riksbank Prize in Economic Sciences.</li>\n\t\t<li>The award was introduced by the Nobel Prize Committee in memory of Alfred Nobel, &ldquo;for his contributions to welfare economics&quot;.</li>\n\t\t<li>Sen has made contributions to welfare economics, social choice theory, economic and social justice, economic theories of famines, decision theory, development economics, public health, and measures of well-being of countries.</li>\n\t\t<li>He was best known for his work on the causes of famine, which led to the development of practical solutions for preventing or limiting the effects of real or perceived shortages of food.</li>\n\t</ul>\n\t</li>\n\t<li><span style=\"font-weight: 700;\">Hargovind Khorana:&nbsp;</span>\n\t<ul>\n\t\t<li>Har Gobind Khorana )was an Indian American biochemist.</li>\n\t\t<li>The Nobel Prize in Physiology or Medicine 1968 was awarded&nbsp;to Har Gobind Khorana &quot;for their interpretation of the genetic code and its function in protein synthesis.&quot;</li>\n\t\t<li>In 2009, Khorana was hosted by the Khorana Program and honored at the 33rd Steenbock Symposium in Madison, Wisconsin.</li>\n\t\t<li>On 9 January 2018, a Google Doodle celebrated the achievements&nbsp;of Har Gobind Khorana on what would have been his 96th birthday.</li>\n\t</ul>\n\t</li>\n\t<li><span style=\"font-weight: 700;\">Subramanian Chandrashekhar :</span>\n\t<ul>\n\t\t<li>He was awarded the 1983 Nobel Prize for Physics with William A. Fowler for &quot; theoretical studies of the physical processes of importance to the structure and evolution of the stars&quot;.</li>\n\t\t<li>&nbsp;In 1930, 19-year-old Subrahmanyan Chandrasekhar discovered that stars were destined to collapse into nothingness and become black holes</li>\n\t</ul>\n\t</li>\n</ul>\n", "pos": 0, "neg": 0}, {"n": 76, "si": 0, "text": "<p>Which point on the given number line represents 6/5?</p>\n\n<p><img alt=\"\" src=\"https://storage.googleapis.com/tb-img/production/25/03/IMG-1086%20%20%2020-03-25%203.png\" /></p>\n", "comp": "", "opts": ["K", "R", "S", "W"], "cidx": 1, "sol": "<p><strong>Calculation:</strong></p>\n\n<p>Point R is at 1.2&nbsp;on the number line</p>\n\n<p>And 6/5 corresponds to 1.2</p>\n\n<p><strong>&there4; The given number line represents 6/5 is R</strong></p>\n", "pos": 0, "neg": 0}, {"n": 77, "si": 0, "text": "Which port is one of the oldest artificial ports on the eastern coast?", "comp": "", "opts": ["Chennai port", "Kandla port", "Visakhapatnam Port", "Paradip Port"], "cidx": 0, "sol": "Chennai Port, formerly known as Madras Port, is the second-largest container port of India, behind Mumbai's Nhava Sheva. It is one of the oldest artificial ports on the eastern coast.", "pos": 0, "neg": 0}, {"n": 78, "si": 0, "text": "<p>The given pie diagram shows the number of students admitted in different faculties of a college. What part of the total students is admitted in the arts faculty?</p>\n\n<p><img alt=\"\" src=\"https://storage.googleapis.com/tb-img/production/21/11/DI_08-11-2021_Arun%20kushwaha_umesh_D%201.PNG\" style=\"width: 299px; height: 303px;\" /></p>\n", "comp": "", "opts": ["5/8", "1/12", "1/3", "1/8"], "cidx": 2, "sol": "<p style=\"color: rgb(33, 37, 41);\">Total students\u00a0 (300 + 1200 + 1000 + 650 + 450) \u21d2 3600</p>\n\n<p style=\"color: rgb(33, 37, 41);\">Total students admitted in the arts faculty = 1200/3600 \u21d2 1/3</p>\n", "pos": 0, "neg": 0}, {"n": 79, "si": 0, "text": "Four options have been given, out of which three are alike in some manner and one is different. Select the odd one.", "comp": "", "opts": ["(51, 24)", "(71, 44)", "(42, 15)", "(32, 13)"], "cidx": 3, "sol": "<p style=\"color: rgb(33, 37, 41);\"><span style=\"font-weight: bolder;\">The sum\u00a0of the digit of the number on\u00a0both the side are equal.</span></p>\n\n<div>(32, 13), 3 + 2\u00a0= 1 + 3, 5 \u2248 4 (odd among all)</div>\n", "pos": 0, "neg": 0}, {"n": 80, "si": 0, "text": "<p>In the given figure,&nbsp;&ang;ABD = 55&deg;&nbsp;and&nbsp;&ang;ACD = 30&deg;, If&nbsp;&ang;BAC = y&deg;&nbsp;and non-<span style=\"\">reflex&nbsp;</span>&ang;BDC = x&deg;, then what is the value of (x - y)?</p>\n\n<p><img alt=\"\" src=\"https://storage.googleapis.com/tb-img/production/21/11/F2_Arun%20Kushwaha_8.11.21_D1.png\" style=\"width: 124px; height: 110px;\" /></p>\n", "comp": "", "opts": ["85", "15", "95", "105"], "cidx": 0, "sol": "<p><span style=\"\">\u2220BAD\u00a0= \u03b1\u00a0and\u00a0\u2220CAD = \u03b2\u00a0 \u00a0</span></p>\n\n<p><span style=\"\">Referring to\u00a0the triangle\u00a0\u0394ABD\u00a0and\u00a0\u0394ACD,</span></p>\n\n<p><span style=\"\">\u2220ADB =\u00a0\u00a0180\u00b0-\u00a0\u00a0\u03b1 -\u00a055\u00b0 and \u2220ADC\u00a0=\u00a0\u00a0180\u00b0</span><span style=\"\">-</span><span style=\"\">\u00a0\u00a0\u00a0\u03b2\u00a0 \u00a0-\u00a030\u00b0</span></p>\n\n<p><span style=\"\">For point D, \u2220ADB +\u2220ADC\u00a0+ x = 360\u00b0 \u21d2 80\u00b0-</span><span style=\"\">\u00a0</span><span style=\"\">\u00a0\u03b1 -\u00a055\u00b0 +\u00a0\u00a0180</span><span style=\"\">\u00b0-\u00a0\u00a0\u00a0\u03b2\u00a0\u00a0\u00a0-\u00a030\u00b0 + x =\u00a0\u00a0360</span><span style=\"\">\u00b0 \u21d2\u00a0 x -y = 85\u00b0.</span></p>\n", "pos": 0, "neg": 0}, {"n": 81, "si": 0, "text": "<p>Select the Venn diagram that best represents the relationship between the given set of classes.</p>\n\n<p>Apple, Mango, Fruits</p>\n", "comp": "", "opts": ["<img alt=\"\" src=\"https://storage.googleapis.com/tb-img/production/21/06/F_Shubham_Madhuri_24.06.2021_D6.png\" style=\"width: 81px; height: 81px;\" />", "<img alt=\"\" src=\"https://storage.googleapis.com/tb-img/production/21/11/F2_Ven%20Diagram_Shraddha_Jan_2021_D1%20%2812%29.png\" style=\"width: 81px; height: 81px;\" />", "<img alt=\"\" src=\"https://storage.googleapis.com/tb-img/production/21/04/F2_Ven%20Diagram_Shraddha_Jan_2021_D1%20%2820%29.png\" style=\"width: 81px; height: 81px;\" />", "<img alt=\"\" src=\"https://storage.googleapis.com/tb-img/production/21/06/F_Shubham_Madhuri_24.06.2021_D5.png\" style=\"width: 81px; height: 81px;\" />"], "cidx": 3, "sol": "<p style=\"color: rgb(33, 37, 41);\">All apple and mango\u00a0are fruits but no mango is an apple.</p>\n\n<p style=\"color: rgb(33, 37, 41);\"><img alt=\"\" src=\"https://storage.googleapis.com/tb-img/production/21/11/F1_Puja%20T_03-11-21_Savita_D12.png\" style=\"color: rgb(33, 37, 41); width: 228px; height: 120px;\" /></p>\n", "pos": 0, "neg": 0}, {"n": 82, "si": 0, "text": "<p>The&nbsp; given shows the number of students in a hostel speaking different languages:</p>\n\n<table border=\"1\" cellpadding=\"1\" cellspacing=\"1\" style=\"width:444px;\">\n\t<tbody>\n\t\t<tr>\n\t\t\t<td style=\"text-align: center;\">Languages</td>\n\t\t\t<td style=\"text-align: center;\">Hindi</td>\n\t\t\t<td style=\"text-align: center;\">English</td>\n\t\t\t<td style=\"text-align: center;\">Marathi</td>\n\t\t\t<td style=\"text-align: center;\">Tamil</td>\n\t\t\t<td style=\"text-align: center;\">Bengali</td>\n\t\t\t<td style=\"text-align: center;\">Total</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td style=\"text-align: center;\">Number of Students</td>\n\t\t\t<td style=\"text-align: center;\">25</td>\n\t\t\t<td style=\"text-align: center;\">22</td>\n\t\t\t<td style=\"text-align: center;\">12</td>\n\t\t\t<td style=\"text-align: center;\">9</td>\n\t\t\t<td style=\"text-align: center;\">4</td>\n\t\t\t<td style=\"text-align: center;\">72</td>\n\t\t</tr>\n\t</tbody>\n</table>\n\n<p><br />\nWhich language is spoken by atleast 1 out of 3 students residing in the hostel?</p>\n", "comp": "", "opts": ["Tamil", "Marathi", "Hindi", "English"], "cidx": 2, "sol": "<p style=\"\">Total number of students = 72</p>\n\n<p style=\"\">1 out of 3 students = 1/3 = 33.33% (Approx)</p>\n\n<p style=\"\">Language which is spoken at least 1 out of 3 students = 72/3 = 24</p>\n", "pos": 0, "neg": 0}, {"n": 83, "si": 0, "text": "Small bead-like structures inside the ovary of flowers is called?", "comp": "", "opts": ["sepals", "petals", "stamen", "ovules"], "cidx": 3, "sol": "<p>The correct answer is<b>&nbsp;<u>Ovules</u></b>.</p>\n\n<p><span style=\"display: flex; gap: 6px; align-items: center;\"><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/key-point-image.png\" width=\"26px\" /><strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Key Points</u></span></strong></span></span></p>\n\n<ul>\n\t<li>Small bead-like structures inside the ovary of flowers is called <strong>ovules</strong>.</li>\n\t<li>In seed plants, the ovule is the structure that gives rise to and contains the female reproductive cells.</li>\n\t<li>It consists of three parts: the integument, forming its outer layer, the nucellus, and the female gametophyte in its center.</li>\n\t<li>A floral style is a stalk that supports the stigma and connects it to the ovary</li>\n\t<li><span style=\"font-weight: 700;\">Ovary&nbsp;</span>- It is the enlarged basal portion of the pistil, where ovules are produced.</li>\n\t<li><span style=\"font-weight: 700;\">Pistil&nbsp;</span>- It is the female reproductive part of the flower.</li>\n\t<li><span style=\"font-weight: 700;\">Stigma</span>&nbsp;- It is the part of the pistil where pollen germinates.\n\t<ul>\n\t\t<li><img alt=\"\" src=\"https:https://storage.googleapis.com/tb-img/production/21/01/flower.PNG\" style=\"width: 370px; height: 229px;\" /></li>\n\t</ul>\n\t</li>\n</ul>\n\n<p><span style=\"display: flex; gap: 6px; align-items: center;\"><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/additional-information-image.png\" width=\"26px\" /><strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Additional Information</u></span></strong></span></span></p>\n\n<ul>\n\t<li>The male reproductive organ of the flower is known as the<span style=\"font-weight: 700;\">&nbsp;stamen</span>.</li>\n\t<li>This produces pollen. Pollen is a powder produced from pollen grains, containing seed plant sperm cells.</li>\n\t<li>It is having two parts:\n\t<ul>\n\t\t<li><span style=\"font-weight: 700;\">Anthers&nbsp;</span>- The part of the stamen where pollen is produced.</li>\n\t\t<li><span style=\"font-weight: 700;\">Filaments</span>&nbsp;- It is a stalk-like structure that connects the base of the flower with anther.</li>\n\t</ul>\n\t</li>\n\t<li>The anther is composed of microsporangia.</li>\n\t<li>Th<span style=\"font-weight: 700;\">e Pistil is the female reproductive part of a flower</span>.</li>\n</ul>\n", "pos": 0, "neg": 0}, {"n": 84, "si": 0, "text": "Who represented the Congress in the second round table conference held in London?", "comp": "", "opts": ["Mahatma Gandhi", "Lal Bahadur Shastri", "Vallabhbhai Patel", "Jawaharlal Nehru"], "cidx": 0, "sol": "Mahatma Gandhi represented the Congress in the second Round Table Conference held in London. This conference, held in 1931, was a significant political event where Gandhi, as the sole representative of the Indian National Congress, advocated for India's independence and self-rule while discussing constitutional reforms with British officials.", "pos": 0, "neg": 0}, {"n": 85, "si": 0, "text": "If x<sup>2</sup> - 4x + 1 = 0, then what is the value of&nbsp;<span class=\"math-tex\">\\({x^2} + \\frac{1}{{{x^2}}}?\\)</span>", "comp": "", "opts": ["18", "14", "15", "16"], "cidx": 1, "sol": "<p><strong>Given:</strong></p>\n\n<p>&nbsp;x<span style=\"position: relative;  line-height: 0; vertical-align: baseline; top: -0.5em;font-size:10.5px;\">2</span>&nbsp;- 4x + 1 = 0</p>\n\n<p><strong>Formula used:</strong></p>\n\n<p>(a + b)<sup>2</sup>&nbsp;= a<sup>2</sup>&nbsp;+ b<sup>2</sup>&nbsp;+ 2ab</p>\n\n<p><strong>Calculation:</strong></p>\n\n<p>x<sup>2</sup>&nbsp;+ 1 = 4x</p>\n\n<p>Dividing both sides by x</p>\n\n<p>&rArr; x + 1/x = 4</p>\n\n<p>Squaring both sides</p>\n\n<p>(x + 1/x)<sup>2</sup>&nbsp;= (4)<sup>2</sup></p>\n\n<p>&rArr; x<sup>2</sup>&nbsp;+ 1/x<sup>2</sup>&nbsp;+ (2 &times; 1/x&nbsp;&times; x) = 16</p>\n\n<p>&rArr; x<sup>2</sup>&nbsp;+ 1/x<sup>2</sup>&nbsp;+ 2 = 16</p>\n\n<p>&rArr; x<sup>2</sup>&nbsp;+ 1/x<sup>2</sup>&nbsp;= 16&nbsp;<span style=\" line-height: 115%;  background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial;\">&ndash;&nbsp;</span>2</p>\n\n<p>&rArr; x<sup>2</sup>&nbsp;+ 1/x<sup>2</sup>&nbsp;= 14</p>\n\n<p><strong>&there4; The value of&nbsp;<span class=\"math-tex\">\\({x^2} + \\frac{1}{{{x^2}}}\\)</span>&nbsp;is 14</strong></p>\n", "pos": 0, "neg": 0}, {"n": 86, "si": 0, "text": "The addition to capital stock in an economy is measured by net investment or new capital formation, which is expressed as:", "comp": "", "opts": ["Net investment = Gross investment + depreciation", "Net investment = Gross investment - depreciation", "Depreciation =&nbsp;Net investment + Gross investment", "Gross investment&nbsp;\u200b= Net investment -depreciation"], "cidx": 1, "sol": "<p>The correct answer is&nbsp;<u><strong>Net investment = Gross investment - depreciation</strong></u>.</p>\n\n<p><span style=\"display: flex; gap: 6px; align-items: center;\"><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/key-point-image.png\" width=\"26px\" /><strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Key Points</u></span></strong></span></span></p>\n\n<ul>\n\t<li>The addition to the capital stock in an economy is measured by net investment or new capital formation, which is expressed as<strong>&nbsp;Net investment = Gross investment - depreciation.</strong></li>\n\t<li><strong>Gross Investment</strong> is referred to as the total expenditure that is made for buying capital goods over a time period, without accounting for depreciation.\n\t<ul>\n\t\t<li>In other words, gross investment is the amount that a company has invested in particular assets or the business as a whole without considering depreciation for the same.</li>\n\t</ul>\n\t</li>\n\t<li><strong>Net Investment, </strong>on other hand, is the actual addition that is made to the capital stock in a given period.\n\t<ul>\n\t\t<li>Net Investment takes into account<strong> the depreciation and is calculated by subtracting the depreciation from the gross investment.</strong></li>\n\t</ul>\n\t</li>\n</ul>\n\n<p><span style=\"display: flex; gap: 6px; align-items: center;\"><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/additional-information-image.png\" width=\"26px\" /><strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Additional Information</u></span></strong></span></span></p>\n\n<ul>\n\t<li><span style=\"font-weight: 700;\">Estimates of National Income for 2020-21</span>\n\n\t<ul>\n\t\t<li><span style=\"font-weight: 700;\">Real GDP:</span>\n\n\t\t<ul>\n\t\t\t<li>Real GDP at Constant (2011-12) Prices in the year 2020-21 is now estimated to be at Rs. 135 lakh crores in comparison to Rs. 145 lakh crores in 2019-20.</li>\n\t\t\t<li>The GDP growth rate is -7.3% in the year 2020-21 in comparison to the 4% growth rate registered in the year 2019-20.</li>\n\t\t</ul>\n\t\t</li>\n\t\t<li><span style=\"font-weight: 700;\">Nominal GDP:</span>\n\t\t<ul>\n\t\t\t<li>GDP at Current Prices in the year 2020-21 is now estimated to be at Rs. 197 lakh crores in comparison to Rs. 203 lakh crores in 2019-20.</li>\n\t\t\t<li>The GDP growth rate is -3% in the year 2020-21 in comparison to the 7.8% growth rate registered in the year 2019-20.</li>\n\t\t</ul>\n\t\t</li>\n\t</ul>\n\t</li>\n\t<li>The&nbsp;<span style=\"font-weight: 700;\">Gross Domestic Product (GDP)</span>&nbsp;refers to the market value of all final goods and services produced within an economy.\n\t<ul>\n\t\t<li><span style=\"font-weight: 700;\">It can be calculated into two ways:</span>\n\t\t<ul>\n\t\t\t<li><span style=\"font-weight: 700;\">Nominal GDP:</span>\n\t\t\t<ul>\n\t\t\t\t<li>It refers to the GDP at the current market prices i.e., the GDP is calculated as per the market prices for the year for which the GDP is calculated.</li>\n\t\t\t</ul>\n\t\t\t</li>\n\t\t\t<li><span style=\"font-weight: 700;\">Real GDP:</span>\n\t\t\t<ul>\n\t\t\t\t<li>It refers to the GDP at base year prices i.e., the GDP is calculated as per the market prices in the base year. Thus, the Real GDP negates the inflation in goods and services.</li>\n\t\t\t</ul>\n\t\t\t</li>\n\t\t\t<li>In case of a high rate of inflation, the nominal GDP would be higher than the real GDP.</li>\n\t\t\t<li><span style=\"font-weight: 700;\">However, in the case of deflation, the real GDP would be higher than the nominal GDP.</span></li>\n\t\t</ul>\n\t\t</li>\n\t</ul>\n\t</li>\n</ul>\n", "pos": 0, "neg": 0}, {"n": 87, "si": 0, "text": "<p>Read the given statements and conclusions carefully. Assuming that the information given in the statements is true, even if it appears to be at variance with commonly known facts, decide which of the given conclusions logically follows(s) from the statements.</p>\n\n<p>Statements:</p>\n\n<p>1. All the case are four-wheelers.</p>\n\n<p>2. All the four-wheelers are vehicles.</p>\n\n<p>Conclusions:</p>\n\n<p>I. All the vehicle are four-wheelers</p>\n\n<p>II. All the case are vehicles.</p>\n", "comp": "", "opts": ["Only II", "Either I or II", "Only I", "Both I and II"], "cidx": 0, "sol": "<p><img alt=\"\" src=\"https://storage.googleapis.com/tb-img/production/24/02/F1_SSC_Arbaz_8-2-24_D28.png\" /></p>\n\n<p>All the vehicle are four-wheelers. False (All the four-wheelers are vehicles implies that some vehicles are four-wheelers).</p>\n\n<p>All the case are vehicles. True (All the case are four-wheelers,\u00a0All the four-wheelers are vehicles. So all the case are vehicles).</p>\n", "pos": 0, "neg": 0}, {"n": 88, "si": 0, "text": "What protects the inner of the stomach from the action of acid normal conditions?", "comp": "", "opts": ["Villi", "Gastric Glands", "Mucus&nbsp;", "Enzymes"], "cidx": 2, "sol": "Mucus is crucial for protecting the stomach's inner walls from its highly acidic environment, being secreted by epithelial and glandular cells. It forms a barrier against the acid and digestive enzymes. Additional information highlights the role of villi in nutrient absorption due to their increased surface area and connection to blood vessels, the presence of gastric glands in the stomach, and the importance of enzymes in speeding up metabolic reactions.", "pos": 0, "neg": 0}, {"n": 89, "si": 0, "text": "Indicating to a woman, a man said, &quot;Her father is the only son of my father, &quot;How is the man related to the woman?", "comp": "", "opts": ["Father", "Grandfather", "Brother", "Son"], "cidx": 0, "sol": "<p>Indicating to a women, a man said, &quot;Her father is the only son my father,</p>\n\n<p><img alt=\"\" src=\"https://storage.googleapis.com/tb-img/production/21/10/blood%20relation.png\" style=\"width: 220px; height: 289px;\" /></p>\n\n<p><img alt=\"\" src=\"https://storage.googleapis.com/tb-img/production/21/10/Q25_13.png\" style=\"width: 100px; height: 213px;\" /></p>\n\n<p>Man is the father of woman.</p>\n\n<p>Hence, <strong>&quot;Father&quot;</strong> is the correct answer.</p>\n", "pos": 0, "neg": 0}, {"n": 90, "si": 0, "text": "<p>The given table shows the height (in cm) of 90 plants in a garden:</p>\n\n<table border=\"1\" cellpadding=\"1\" cellspacing=\"1\" style=\"width:280px;\">\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>Height (in cm)</td>\n\t\t\t<td style=\"text-align: center; width: 25px;\">58</td>\n\t\t\t<td style=\"text-align: center; width: 25px;\">61</td>\n\t\t\t<td style=\"text-align: center; width: 25px;\">62</td>\n\t\t\t<td style=\"text-align: center; width: 25px;\">64</td>\n\t\t\t<td style=\"text-align: center; width: 25px;\">65</td>\n\t\t\t<td style=\"text-align: center; width: 25px;\">70</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>Number of plants</td>\n\t\t\t<td style=\"text-align: center;\">20</td>\n\t\t\t<td style=\"text-align: center;\">25</td>\n\t\t\t<td style=\"text-align: center;\">14</td>\n\t\t\t<td style=\"text-align: center;\">9</td>\n\t\t\t<td style=\"text-align: center;\">12</td>\n\t\t\t<td style=\"text-align: center;\">10</td>\n\t\t</tr>\n\t</tbody>\n</table>\n\n<p><br />\nHow many plants have heights 61 cm or more, but less than 70 cm?</p>\n", "comp": "", "opts": ["62", "65", "59", "60"], "cidx": 3, "sol": "<p style=\"\">Total number of plants whose heights are 61 cm or more = 25 + 14 + 9 + 12 = 60</p>\n", "pos": 0, "neg": 0}, {"n": 91, "si": 0, "text": "Five persons A,B,C,D and E are sitting one above the other on a ladder (not necessarily in the same order) B is sitting above A with one person between them. Only two persons are sitting between A and C. If C is not sitting top, then who is sitting in the middle?", "comp": "", "opts": ["C", "D", "E", "B"], "cidx": 3, "sol": "<p>Five persons A,B,C,D and E are sitting one above the other on a ladder (not necessarily in the same order).</p>\n\n<p>1) B is sitting above A with one person between them.</p>\n\n<p>2) Only two persons are sitting between A and C. If C is not sitting top, the figure are given below -</p>\n\n<p>In which there is two case in which first one is -</p>\n\n<p><img alt=\"\" src=\"https://storage.googleapis.com/tb-img/production/21/10/Q25_14.1.png\" style=\"width: 83px; height: 187px;\" /></p>\n\n<p>Second case&nbsp;are given below -</p>\n\n<p><img alt=\"\" src=\"https://storage.googleapis.com/tb-img/production/21/10/Q25_14.2.png\" style=\"width: 84px; height: 188px;\" /></p>\n\n<p>After observation of both cases, B is the sitting in the middle.</p>\n\n<p>Hence, <strong>&quot;B&quot;</strong> is the correct answer.</p>\n", "pos": 0, "neg": 0}, {"n": 92, "si": 0, "text": "A team is to be selected from 13 players P1, P2, P3, P4, P5, P6, P7, P8, P9, P10, P11, P12 and P13. There will be seven players in the team. P2 cannot be selected with P1, P6 or P4. P7 cannot be selected with P2, P10, P11 or P13. If P8 and P13 both are selected, then P5 must be selected. P4 cannot be selected with P2, P10, P12 or P11. Which of the following is a correct selection of the team?&nbsp; &nbsp;", "comp": "", "opts": ["P1, P3, P4, P5, P6, P8, P9", "P1, P6, P11, P12, P13, P3, P4", "P1, P3, P4, P5, P8, P9, P13", "P2, P3, P5, P7, P8, P9, P13&nbsp;"], "cidx": 2, "sol": "<p><span style=\"\">P1, P3, P4, P5, P6, P8, P9 \u2192 False (P13 not present with P8 and P5).\u00a0</span></p>\n\n<p><span style=\"\">P1, P6, P11, P12, P13, P3, P4\u00a0\u2192 False\u00a0(P5 and P8 not present and P4 cannot be selected with P11 and P12).</span></p>\n\n<p>P1, P3, P4, P5, P8, P9, P13. follow all the condition. So it is correct combination.\u00a0</p>\n\n<p><span style=\"\">P2, P3, P5, P7, P8, P9, P13\u00a0\u2192 False (P2 and P7 never with same combination).</span></p>\n", "pos": 0, "neg": 0}, {"n": 93, "si": 0, "text": "If&nbsp;&times; stands for addition,&nbsp;&divide; stands for subtraction, + stands for multiplication and - stands for division, then 10 &times;&nbsp; 4&nbsp;&divide; 4 - 2 + 1 = ?", "comp": "", "opts": ["12", "1.5", "40", "5"], "cidx": 0, "sol": "<p>&nbsp;10 &times;&nbsp; 4&nbsp;&divide; 4 - 2 + 1 = ?</p>\n\n<p>If&nbsp;&times; stands for addition,&nbsp;&divide; stands for subtraction, + stands for multiplication and - stands for division,</p>\n\n<p>Then-</p>\n\n<p>10 + 4 - 4&nbsp;&divide; 2&nbsp;&times; 1 = ?</p>\n\n<p>Applying BODMAS rule -</p>\n\n<p><img alt=\"\" src=\"https://storage.googleapis.com/tb-img/production/21/07/Reported_29.7.21_Sunny_D4.png\" style=\"width: 431px; height: 237px;\" /></p>\n\n<p>&nbsp;10 + 4 - 2&nbsp;&times; 1 = ?</p>\n\n<p>10 + 4 - 2&nbsp;= ?</p>\n\n<p>14 - 2&nbsp;= ?</p>\n\n<p><strong>12 = ?</strong></p>\n\n<p>Hence, <strong>&quot;12&quot;</strong> is the correct answer.</p>\n", "pos": 0, "neg": 0}, {"n": 94, "si": 0, "text": "<p>Select the number from among the given options that can replace the question mark ? in the following series.</p>\n\n<p>22, 23, 26, 27, 30, 31, ?</p>\n", "comp": "", "opts": ["35", "31", "34", "33"], "cidx": 2, "sol": "<img alt=\"\" src=\"https://storage.googleapis.com/tb-img/production/21/10/Q25_16.png\" style=\"width: 335px; height: 92px;\" />", "pos": 0, "neg": 0}, {"n": 95, "si": 0, "text": "<p>Arrange the given words in alphabetical order:</p>\n\n<p>A) mild, B) moderate, C) severe, D) profound</p>\n", "comp": "", "opts": ["A, B, C, D", "A, C, B, D", "A, B, D, C", "A, D, B, C"], "cidx": 2, "sol": "<p style=\"color: rgb(33, 37, 41);\">A)\u00a0<span style=\"font-weight: bolder;\">mi</span>ld,\u00a0B)\u00a0<span style=\"font-weight: bolder;\">mo</span>derate, D)\u00a0<span style=\"font-weight: bolder;\">p</span>rofound, C)\u00a0<span style=\"font-weight: bolder;\">s</span>evere</p>\n", "pos": 0, "neg": 0}, {"n": 96, "si": 0, "text": "<p>The given table shows the number of electric bulbs sold in a shop during a week:</p>\n\n<table border=\"1\" cellpadding=\"1\" cellspacing=\"1\" style=\"width: 300px;\">\n\t<tbody>\n\t\t<tr>\n\t\t\t<td style=\"text-align: center;\">Days</td>\n\t\t\t<td style=\"text-align: center;\">Monday</td>\n\t\t\t<td style=\"text-align: center;\">Tuesday</td>\n\t\t\t<td style=\"text-align: center;\">Wednesday</td>\n\t\t\t<td style=\"text-align: center;\">Thursday</td>\n\t\t\t<td style=\"text-align: center;\">Friday</td>\n\t\t\t<td style=\"text-align: center;\">Saturday</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td style=\"text-align: center; width: 80px;\">Number of bulbs sold</td>\n\t\t\t<td style=\"text-align: center;\">25</td>\n\t\t\t<td style=\"text-align: center;\">100</td>\n\t\t\t<td style=\"text-align: center;\">150</td>\n\t\t\t<td style=\"text-align: center;\">200</td>\n\t\t\t<td style=\"text-align: center;\">75</td>\n\t\t\t<td>\n\t\t\t<p style=\"text-align: center;\">90</p>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n\n<p><br />\non which day was the daily sale closest to the average sale for the week?</p>\n", "comp": "", "opts": ["Friday", "Saturday", "Thursday", "Tuesday"], "cidx": 3, "sol": "<p style=\"color: rgb(33, 37, 41);\">Average sale of the week = 640/6 \u21d2 106.66\u00a0\u2248 100</p>\n\n<p>\u2234 The daily sale closest to the average sale for the week is Tuesday.</p>\n", "pos": 0, "neg": 0}, {"n": 97, "si": 0, "text": "<p>Select the most appropriate option to fill in the blank.</p>\n\n<p>W S O K____</p>\n", "comp": "", "opts": ["L", "G", "T", "H"], "cidx": 1, "sol": "<img alt=\"\" src=\"https://storage.googleapis.com/tb-img/production/21/10/Q25_18.png\" style=\"color: rgb(33, 37, 41); width: 229px; height: 108px;\" />", "pos": 0, "neg": 0}, {"n": 98, "si": 0, "text": "Cariappa, Kargil, Katari, Manekshaw and subrto are five different sadans in sanik school. Kargil is to the right of Subrto and Katari is the left of Cariappa and right of Kargil. Subrto is to the right of Manekshaw. Which sadan is in the middle?", "comp": "", "opts": ["Subrto", "Kargil", "katari", "Cariappa"], "cidx": 1, "sol": "<p>Carippa, Kargil, Katari, Manekshaw and subrto are five sadans in sanik school.</p>\n\n<p>1) Kargil is to the right of Subrto and Katari is the left of Cariappa and right of Kargil.</p>\n\n<p>2) Subrto is to the right of Manekshaw,</p>\n\n<p>The arrangement are given below-&nbsp;</p>\n\n<p><img alt=\"\" src=\"https://storage.googleapis.com/tb-img/production/21/10/6156bb14119cd2257c75276d_16356087555391.png\" /></p>\n\n<p>Kargil sadan is in the middle.</p>\n\n<p>Hence, <strong>&quot;Kargil&quot;</strong> is the correct answer.</p>\n", "pos": 0, "neg": 0}, {"n": 99, "si": 0, "text": "D has a brother A. D is the son of C. B is C&#39;s father. In terms of relationship, what is A of B?", "comp": "", "opts": ["Son", "Grandson", "Grandfather", "Brother"], "cidx": 1, "sol": "<p>D has a brother A. D is the son of C. B is C&#39;s father.</p>\n\n<p>Family tree are given below -</p>\n\n<p><img alt=\"\" src=\"https://storage.googleapis.com/tb-img/production/21/10/blood%20relation.png\" style=\"width: 186px; height: 244px;\" /></p>\n\n<p><img alt=\"\" src=\"https://storage.googleapis.com/tb-img/production/21/10/Q25_20.png\" style=\"width: 189px; height: 199px;\" /></p>\n\n<p>A is the grandson of B.</p>\n\n<p>Hence,<strong> </strong><strong>&quot;Grandson&quot; i</strong>s the correct answer.</p>\n", "pos": 0, "neg": 0}, {"n": 100, "si": 0, "text": "<p>Select the word from the options, which is similar to the given words in a certain manner:</p>\n\n<p>Stable, Burrow, Nest</p>\n", "comp": "", "opts": ["Slim", "Herd", "City", "Den"], "cidx": 3, "sol": "<p style=\"color: rgb(33, 37, 41);\">Stable, Burrow, Nest, and Den are all types of shelters where animals live.</p>\n\n<p style=\"color: rgb(33, 37, 41);\">Den is a shelter or hiding place for wild animals, typically consisting of a hole in the ground or a hollow in a tree.</p>\n", "pos": 0, "neg": 0}];
+var SEC_NAMES  = ["Test"];
+var SEC_QNUMS  = [[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100]];
+var ANALYSIS   = {};   // attempt/rank stats from Testbook (may be empty)
+var TOTAL      = 100;
+var NUM_SECS   = SEC_NAMES.length;
+
+// State
+var answers   = {};  // qnum(str) -> optIdx or -1
+var marked    = {};  // qnum(str) -> bool
+var qTimes    = {};  // qnum(str) -> seconds spent
+var qVisited  = {};  // qnum(str) -> bool
+var submitted = false;
+var reattempt = true;
+
+var curQ   = 1;       // 1-based
+var curSec = 0;
+var curMode = 'attempt'; // 'attempt' | 'view'
+var solFilter = -1;   // -1 = all sections, else section index
+
+// timer
+var timerSecs = 324000;
+var timerInterval = null;
+var paused = false;
+var qStartTime = Date.now();
+
+// init
+Object.keys(Q_MAP).forEach(function(k){
+  answers[k] = -1;
+  marked[k]  = false;
+  qTimes[k]  = 0;
+  qVisited[k] = false;
+});
+
+// ══════════════════════════════════════════
+// BUILD DOM
+// ══════════════════════════════════════════
+function buildAll() {
+  buildSecTabs();
+  buildAttemptCards();
+  buildSidePanel();
+  buildSolQRow();
+  buildSolSecCircles();
+  buildViewCards();
+  goToQ(1);
+  startTimer();
+}
+
+function buildSecTabs() {
+  var t = document.getElementById('sec-tabs');
+  t.innerHTML = '';
+  SEC_NAMES.forEach(function(name, i) {
+    var b = document.createElement('button');
+    b.className = 'stab' + (i===0?' active':'');
+    b.textContent = name;
+    b.onclick = function(){ secTabClick(i); };
+    t.appendChild(b);
+  });
+}
+
+function buildAttemptCards() {
+  var body = document.getElementById('attempt-body');
+  body.innerHTML = '';
+  Q_DATA.forEach(function(q) {
+    var div = document.createElement('div');
+    div.className = 'qcard-attempt';
+    div.id = 'acard' + q.n;
+    div.innerHTML = buildAttemptCard(q);
+    body.appendChild(div);
+  });
+}
+
+function buildAttemptCard(q) {
+  var pos = q.pos || ''; var neg = q.neg || '';
+  var badges = '';
+  if(pos) badges += '<span class="badge-pos">+ ' + pos + '</span>';
+  if(neg) badges += '<span class="badge-neg">- ' + neg + '</span>';
+
+  var comp = q.comp ? '<div class="passage">' + q.comp + '</div>' : '';
+
+  var opts = '';
+  q.opts.forEach(function(ot, oi) {
+    opts += '<div class="opt-a" id="opta_' + q.n + '_' + oi + '" onclick="selectOpt(' + q.n + ',' + oi + ')">' +
+      '<span class="opt-num">' + (oi+1) + '.</span>' +
+      '<span class="opt-body-a">' + ot + '</span>' +
+      '<span class="opt-icon" id="oicon_' + q.n + '_' + oi + '"></span>' +
+      '</div>';
+  });
+
+  return '<div class="qrow-hdr">' +
+    '<div class="qnum-circle" id="qnc' + q.n + '">' + q.n + '</div>' +
+    '<div class="qtimer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span id="qt' + q.n + '">00:00</span></div>' +
+    badges +
+    '<div class="qicons">' +
+      '<button class="qicon-btn" id="qibookmark' + q.n + '" onclick="toggleBookmark(' + q.n + ',event)" title="Bookmark">🔖</button>' +
+      '<button class="qicon-btn" id="qistar' + q.n + '" onclick="toggleStar(' + q.n + ',event)" title="Mark">☆</button>' +
+    '</div>' +
+    '</div>' +
+    '<div class="qcard-body-a">' +
+    comp +
+    '<div class="qtext">' + q.text + '</div>' +
+    '<div class="opts-wrap">' + opts + '</div>' +
+    '</div>';
+}
+
+function buildSidePanel() {
+  var sp = document.getElementById('sp-sections');
+  sp.innerHTML = '';
+  SEC_NAMES.forEach(function(name, si) {
+    var block = document.createElement('div');
+    block.className = 'sp-sec-block';
+    block.id = 'spblock' + si;
+    block.innerHTML =
+      '<div class="sp-sec-hdr" onclick="toggleSpSec(' + si + ')">' +
+        '<span>' + name + '</span>' +
+        '<span id="sp-arrow' + si + '">∧</span>' +
+      '</div>' +
+      '<div class="sp-sec-stats" id="spstats' + si + '"></div>' +
+      '<div class="sp-pal" id="sppal' + si + '"></div>';
+    sp.appendChild(block);
+  });
+  // Build palette buttons
+  Q_DATA.forEach(function(q) {
+    var btn = document.createElement('button');
+    btn.className = 'pal-btn';
+    btn.id = 'palbtn' + q.n;
+    btn.textContent = q.n;
+    btn.onclick = function(){ goToQ(q.n); closePanel(); };
+    document.getElementById('sppal' + q.si).appendChild(btn);
+  });
+  refreshPalette();
+}
+
+function buildSolQRow() {
+  var row = document.getElementById('sol-qrow');
+  row.innerHTML = '';
+  Q_DATA.forEach(function(q) {
+    var btn = document.createElement('button');
+    btn.className = 'sol-qbtn';
+    btn.id = 'sqbtn' + q.n;
+    btn.textContent = q.n;
+    btn.onclick = function(){ solScrollToQ(q.n); };
+    row.appendChild(btn);
+  });
+}
+
+function buildViewCards() {
+  var body = document.getElementById('view-body');
+  body.innerHTML = '';
+  Q_DATA.forEach(function(q) {
+    var div = document.createElement('div');
+    div.className = 'sol-card';
+    div.id = 'vcard' + q.n;
+    div.innerHTML = buildViewCard(q);
+    body.appendChild(div);
+  });
+}
+
+function buildViewCard(q) {
+  var pos = q.pos||''; var neg = q.neg||'';
+  var badges = '';
+
+  var myAns   = answers[String(q.n)];
+  var correct = q.cidx;
+
+  // Status badge — show whether the user skipped / got it right / got it wrong
+  if(myAns === -1 || myAns === undefined) {
+    badges += '<span class="status-badge status-skip">⏭ Skipped</span>';
+  } else if(myAns === correct) {
+    badges += '<span class="status-badge status-ok">✓ Correct</span>';
+  } else {
+    badges += '<span class="status-badge status-err">✗ Incorrect</span>';
+  }
+
+  if(pos) badges += '<span class="badge-pos">+ '+pos+'</span>';
+  if(neg) badges += '<span class="badge-neg">- '+neg+'</span>';
+
+  var comp = q.comp ? '<div class="passage">'+q.comp+'</div>' : '';
+
+  var opts = '';
+  q.opts.forEach(function(ot, oi) {
+    var cls = 'opt-sol';
+    var icon = '';
+    var youLabel = '';
+    var isCorrect = (oi === correct);
+    var isMine    = (myAns !== -1 && myAns !== undefined && oi === myAns);
+
+    if(isCorrect) {
+      cls += ' sol-correct';
+      icon = '<span class="opt-sol-icon" style="color:#4caf50;font-size:18px">✓</span>';
+    }
+    if(isMine && !isCorrect) {
+      cls += ' sol-wrong-sel';
+      icon = '<span class="opt-sol-icon" style="color:#f44336;font-size:18px">✗</span>';
+    }
+    if(isMine) {
+      youLabel = '<span class="your-answer-badge">Your Answer</span>';
+    }
+
+    opts += '<div class="' + cls + '">' +
+      '<span class="opt-sol-num">' + (oi+1) + '.</span>' +
+      '<span class="opt-sol-body">' + ot + '</span>' +
+      youLabel +
+      icon +
+      '</div>';
+  });
+
+  var correctAns = correct + 1;
+  var pctHtml = '<span class="correct-pct">-- got this right</span>';
+
+  var solHtml = '';
+  if(q.sol) {
+    solHtml = '<div class="solution-section">' +
+      '<div class="sol-heading">Solution</div>' +
+      '<div class="sol-text">' + q.sol + '</div>' +
+      '</div>';
+  }
+
+  var timeSpent = qTimes[String(q.n)] || 0;
+  var ts = timeSpent < 3 ? timeSpent + 'sec' : Math.floor(timeSpent/60) ? Math.floor(timeSpent/60)+'min '+( timeSpent%60)+'sec' : timeSpent+'sec';
+
+  return '<div class="sol-card-hdr">' +
+    '<div class="qnum-circle ' + stateClass(q.n) + '" style="width:28px;height:28px;font-size:12px">' + q.n + '</div>' +
+    '<div class="qtimer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>' + ts + '</div>' +
+    badges +
+    '</div>' +
+    '<div class="sol-card-body">' +
+    comp +
+    '<div class="qtext">' + q.text + '</div>' +
+    '<div class="opts-wrap" style="margin-top:14px">' + opts + '</div>' +
+    '<div class="correct-bar"><span>Correct Answers Is: ' + correctAns + '</span>' + pctHtml + '</div>' +
+    solHtml +
+    '</div>';
+}
+
+// ══════════════════════════════════════════
+// NAVIGATION
+// ══════════════════════════════════════════
+function goToQ(n) {
+  // save time for previous question
+  if(curQ && curMode === 'attempt') {
+    qTimes[String(curQ)] += Math.round((Date.now() - qStartTime) / 1000);
+    qVisited[String(curQ)] = true;
+    // update per-question timer display
+    var ts = qTimes[String(curQ)];
+    var el = document.getElementById('qt' + curQ);
+    if(el) el.textContent = (ts >= 60 ? Math.floor(ts/60)+':'+pad(ts%60) : '00:'+pad(ts));
+  }
+  // hide previous card
+  var prevCard = document.getElementById('acard' + curQ);
+  if(prevCard) prevCard.classList.remove('active-card');
+
+  qStartTime = Date.now();
+  curQ = n;
+  qVisited[String(n)] = true;
+
+  var q = Q_DATA[n-1];
+  curSec = q.si;
+  // update sec tabs
+  document.querySelectorAll('.stab').forEach(function(b,i){
+    b.classList.toggle('active', i === curSec);
+  });
+  // show current card only
+  var card = document.getElementById('acard' + n);
+  if(card) {
+    card.classList.add('active-card');
+    window.scrollTo(0, 0);
+  }
+  refreshPalette();
+}
+
+function secTabClick(si) {
+  curSec = si;
+  document.querySelectorAll('.stab').forEach(function(b,i){
+    b.classList.toggle('active', i===si);
+  });
+  // go to first q of this section
+  if(SEC_QNUMS[si] && SEC_QNUMS[si].length) goToQ(SEC_QNUMS[si][0]);
+}
+
+function saveAndNext() {
+  // just advance
+  nextQ();
+}
+
+function markAndNext() {
+  marked[String(curQ)] = true;
+  refreshPalette();
+  updateQCircle(curQ);
+  nextQ();
+}
+
+function clearCurrent() {
+  answers[String(curQ)] = -1;
+  marked[String(curQ)] = false;
+  renderOpts(curQ);
+  updateQCircle(curQ);
+  refreshPalette();
+}
+
+function nextQ() {
+  if(curQ < TOTAL) goToQ(curQ + 1);
+}
+
+function prevQ() {
+  if(curQ > 1) goToQ(curQ - 1);
+}
+
+// ══════════════════════════════════════════
+// OPTION SELECT
+// ══════════════════════════════════════════
+function selectOpt(qn, oi) {
+  if(submitted && !reattempt) return;
+  if(submitted && reattempt) {
+    // reattempt mode: allow re-selection
+    answers[String(qn)] = oi;
+    renderOpts(qn);
+    return;
+  }
+  // toggle
+  if(answers[String(qn)] === oi) {
+    answers[String(qn)] = -1;
+  } else {
+    answers[String(qn)] = oi;
+  }
+  renderOpts(qn);
+  updateQCircle(qn);
+  refreshPalette();
+}
+
+function renderOpts(qn) {
+  var q = Q_DATA[qn-1];
+  q.opts.forEach(function(_, oi) {
+    var el = document.getElementById('opta_' + qn + '_' + oi);
+    if(!el) return;
+    el.classList.remove('sel','reveal-correct','reveal-wrong');
+    var icon = document.getElementById('oicon_' + qn + '_' + oi);
+    if(icon) icon.innerHTML = '';
+
+    if(submitted && !reattempt) {
+      if(oi === q.cidx) {
+        el.classList.add('reveal-correct');
+        if(icon) icon.innerHTML = '<span style="color:#4caf50;font-size:18px">✓</span>';
+      } else if(oi === answers[String(qn)] && answers[String(qn)] !== q.cidx) {
+        el.classList.add('reveal-wrong');
+        if(icon) icon.innerHTML = '<span style="color:#f44336">✗ <span style="color:#aaa;font-size:12px">○</span> <span style="color:#4caf50">↺</span></span>';
+      }
+    } else if(answers[String(qn)] === oi) {
+      el.classList.add('sel');
+    }
+  });
+}
+
+// ══════════════════════════════════════════
+// Q CIRCLE / PALETTE
+// ══════════════════════════════════════════
+function stateClass(qn) {
+  if(submitted) {
+    var ans = answers[String(qn)];
+    var correct = Q_MAP[String(qn)].correct;
+    if(ans === -1) return '';
+    return ans === correct ? 'correct' : 'wrong';
+  }
+  if(marked[String(qn)]) return 'marked';
+  if(answers[String(qn)] !== -1) return 'attempted';
+  return '';
+}
+
+function updateQCircle(qn) {
+  var el = document.getElementById('qnc' + qn);
+  if(!el) return;
+  el.className = 'qnum-circle ' + stateClass(qn);
+}
+
+function refreshPalette() {
+  // update palette buttons
+  Q_DATA.forEach(function(q) {
+    var btn = document.getElementById('palbtn' + q.n);
+    if(!btn) return;
+    btn.className = 'pal-btn';
+    var sc = stateClass(q.n);
+    if(sc === 'attempted') btn.classList.add('p-attempted');
+    else if(sc === 'marked') btn.classList.add('p-marked');
+    else if(sc === 'correct') btn.classList.add('p-correct');
+    else if(sc === 'wrong') btn.classList.add('p-wrong');
+    if(q.n === curQ) btn.classList.add('p-current');
+  });
+  // update section stats
+  SEC_NAMES.forEach(function(_, si) {
+    var qns = SEC_QNUMS[si];
+    var att=0, mrk=0, unatt=0, unseen=0;
+    qns.forEach(function(qn) {
+      if(marked[String(qn)]) mrk++;
+      else if(answers[String(qn)] !== -1) att++;
+      else if(!qVisited[String(qn)]) unseen++;
+      else unatt++;
+    });
+    var el = document.getElementById('spstats' + si);
+    if(el) el.innerHTML =
+      '<div class="sp-stat"><div class="dot" style="background:#f44336"></div><span style="color:#f44336">★ '+mrk+'</span></div>' +
+      '<div class="sp-stat"><div class="dot" style="background:#2196f3"></div><span>'+att+'</span></div>' +
+      '<div class="sp-stat"><div class="dot" style="background:#bbb"></div><span>'+unatt+'</span></div>' +
+      '<div class="sp-stat"><div class="dot" style="border:1.5px solid #ccc;background:#fff"></div><span>'+unseen+'</span></div>';
+  });
+  // update q circles for all
+  Q_DATA.forEach(function(q) { updateQCircle(q.n); });
+}
+
+function toggleSpSec(si) {
+  var pal = document.getElementById('sppal'+si);
+  var arrow = document.getElementById('sp-arrow'+si);
+  if(!pal) return;
+  if(pal.style.display === 'none') {
+    pal.style.display = '';
+    if(arrow) arrow.textContent = '∧';
+  } else {
+    pal.style.display = 'none';
+    if(arrow) arrow.textContent = '∨';
+  }
+}
+
+// ══════════════════════════════════════════
+// BOOKMARK / STAR
+// ══════════════════════════════════════════
+function toggleBookmark(qn, e) {
+  e.stopPropagation();
+  var btn = document.getElementById('qibookmark'+qn);
+  if(!btn) return;
+  btn.classList.toggle('bookmark-on');
+}
+function toggleStar(qn, e) {
+  e.stopPropagation();
+  marked[String(qn)] = !marked[String(qn)];
+  var btn = document.getElementById('qistar'+qn);
+  if(btn) { btn.classList.toggle('star-on', marked[String(qn)]); btn.textContent = marked[String(qn)] ? '★' : '☆'; }
+  updateQCircle(qn);
+  refreshPalette();
+}
+
+// ══════════════════════════════════════════
+// PANEL
+// ══════════════════════════════════════════
+function openPanel() {
+  document.getElementById('side-overlay').style.display = 'block';
+  document.getElementById('side-panel').classList.add('open');
+  refreshPalette();
+}
+function closePanel() {
+  document.getElementById('side-overlay').style.display = 'none';
+  document.getElementById('side-panel').classList.remove('open');
+}
+function spTab(i) {
+  document.querySelectorAll('.sp-tab').forEach(function(b,idx){ b.classList.toggle('active',idx===i); });
+}
+
+// ══════════════════════════════════════════
+// SUBMIT
+// ══════════════════════════════════════════
+function openSubmitModal() {
+  var att=0, mrk=0;
+  Object.keys(answers).forEach(function(k){ if(answers[k]!==-1) att++; if(marked[k]) mrk++; });
+  document.getElementById('modal-attempted').textContent    = att;
+  document.getElementById('modal-unattempted').textContent  = TOTAL - att;
+  document.getElementById('modal-marked').textContent       = mrk;
+  document.getElementById('modal-timer').textContent        = document.getElementById('hdr-timer').textContent;
+  document.getElementById('submit-modal').classList.add('show');
+  closePanel();
+}
+function closeSubmitModal() {
+  document.getElementById('submit-modal').classList.remove('show');
+}
+function confirmSubmit() {
+  closeSubmitModal();
+  submitted = true;
+  clearInterval(timerInterval);
+  // reveal all opts in attempt mode
+  Q_DATA.forEach(function(q) { renderOpts(q.n); });
+  refreshPalette();
+  // show analysis page
+  showAnalysis();
+}
+
+function normCdf(z) {
+  // Abramowitz-Stegun approximation of the standard normal CDF.
+  var t = 1/(1+0.2316419*Math.abs(z));
+  var d = 0.3989423*Math.exp(-z*z/2);
+  var p = d*t*(0.3193815+t*(-0.3565638+t*(1.781478+t*(-1.821256+t*1.330274))));
+  return z>0 ? 1-p : p;
+}
+
+function renderRank(score, maxScore) {
+  var card = document.getElementById('ana-rank-card');
+  var A = ANALYSIS || {};
+  var attempts = A.attempts || 0;
+  var maxMarks = A.maxMarks || maxScore || 0;
+  var topper   = A.topperMarks || 0;
+  var avg      = A.avgMarks;
+  // Nothing useful to estimate from → hide the card entirely.
+  if(!attempts && (avg===undefined||avg===null) && !topper) { card.style.display='none'; return; }
+  // Approximate the score distribution as a normal curve.
+  if(avg===undefined||avg===null) avg = topper ? topper*0.45 : maxMarks*0.35;
+  var std = (topper && topper>avg) ? (topper-avg)/3 : Math.max(1,(maxMarks||1)*0.15);
+  if(std<=0) std = Math.max(1,(maxMarks||1)*0.15);
+  var z = (score-avg)/std;
+  var pct = normCdf(z)*100;
+  if(topper && score>=topper) pct = 99.9;
+  pct = Math.max(0.1, Math.min(99.9, pct));
+  document.getElementById('ana-percentile').textContent = pct.toFixed(1) + ' %ile';
+  if(attempts) {
+    var rank = Math.max(1, Math.round((1-pct/100)*attempts));
+    if(topper && score>=topper) rank = 1;
+    document.getElementById('ana-rank').textContent = '#' + rank.toLocaleString();
+    document.getElementById('ana-attempts').textContent = attempts.toLocaleString();
+  } else {
+    document.getElementById('ana-rank').textContent = '-';
+    document.getElementById('ana-attempts').textContent = '-';
+  }
+  var meta = [];
+  if(topper) meta.push('Topper: ' + (topper%1===0?topper:topper.toFixed(1)) + ' / ' + maxMarks);
+  if(A.avgMarks!==undefined && A.avgMarks!==null) meta.push('Avg: ' + (A.avgMarks%1===0?A.avgMarks:A.avgMarks.toFixed(1)));
+  if(A.cutoff) meta.push('Cutoff: ' + A.cutoff);
+  meta.push('Estimated from Testbook attempt data — actual rank may vary.');
+  document.getElementById('ana-rank-meta').innerHTML = meta.join(' &nbsp;•&nbsp; ');
+  card.style.display = 'block';
+}
+
+function showAnalysis() {
+  var totalCorrect=0, totalWrong=0, totalSkip=0;
+  var totalScore=0, maxScore=0;
+  Q_DATA.forEach(function(q) {
+    var ans = answers[String(q.n)];
+    var pos = Q_MAP[String(q.n)].pos || 1;
+    var neg = Q_MAP[String(q.n)].neg || 0;
+    maxScore += pos;
+    if(ans === -1) { totalSkip++; }
+    else if(ans === q.cidx) { totalCorrect++; totalScore += pos; }
+    else { totalWrong++; totalScore -= neg; }
+  });
+  var attempted = totalCorrect + totalWrong;
+  var accuracy = attempted > 0 ? Math.round((totalCorrect / attempted) * 100) : 0;
+
+  document.getElementById('ana-score').textContent = totalScore % 1 === 0 ? totalScore : totalScore.toFixed(2);
+  document.getElementById('ana-max').textContent = maxScore % 1 === 0 ? maxScore : maxScore.toFixed(2);
+  document.getElementById('ana-accuracy').textContent = accuracy + ' %';
+  document.getElementById('ana-attempted').textContent = attempted + '/' + TOTAL;
+  document.getElementById('ana-correct-count').textContent = totalCorrect;
+  document.getElementById('ana-wrong-count').textContent = totalWrong;
+
+  // Estimated rank & percentile (only when Testbook attempt stats exist)
+  renderRank(totalScore, maxScore);
+
+  // Question analysis grid
+  document.getElementById('ana-grid').innerHTML =
+    '<div class="analysis-grid-item ag-correct"><div class="analysis-grid-val">' + totalCorrect + '</div><div class="analysis-grid-label">Correct</div></div>' +
+    '<div class="analysis-grid-item ag-wrong"><div class="analysis-grid-val">' + totalWrong + '</div><div class="analysis-grid-label">Incorrect</div></div>' +
+    '<div class="analysis-grid-item ag-skip"><div class="analysis-grid-val">' + totalSkip + '</div><div class="analysis-grid-label">Unattempted</div></div>' +
+    '<div class="analysis-grid-item ag-total"><div class="analysis-grid-val">' + TOTAL + '</div><div class="analysis-grid-label">Total Questions</div></div>';
+
+  // Section-wise breakdown
+  var secHtml = '';
+  SEC_NAMES.forEach(function(name, si) {
+    var qns = SEC_QNUMS[si];
+    var sc=0, wc=0, sk=0, secScore=0, secMax=0;
+    qns.forEach(function(qn) {
+      var ans = answers[String(qn)];
+      var pos = Q_MAP[String(qn)].pos || 1;
+      var neg = Q_MAP[String(qn)].neg || 0;
+      secMax += pos;
+      if(ans === -1) sk++;
+      else if(ans === Q_MAP[String(qn)].correct) { sc++; secScore += pos; }
+      else { wc++; secScore -= neg; }
+    });
+    var pct = secMax > 0 ? Math.round(Math.max(0, secScore) / secMax * 100) : 0;
+    secHtml += '<div class="analysis-bar-row">' +
+      '<span class="analysis-bar-label">' + name + '</span>' +
+      '<div class="analysis-bar-track"><div class="analysis-bar-fill" style="width:' + pct + '%;background:' + (pct >= 50 ? '#4caf50' : '#f44336') + '"></div></div>' +
+      '<span class="analysis-bar-val">' + (secScore % 1 === 0 ? secScore : secScore.toFixed(1)) + '/' + secMax + '</span>' +
+      '</div>';
+  });
+  document.getElementById('ana-sections').innerHTML = secHtml;
+
+  switchMode('analysis');
+}
+
+// ══════════════════════════════════════════
+// MODE SWITCH
+// ══════════════════════════════════════════
+function switchMode(mode) {
+  curMode = mode;
+  var isAttempt = mode === 'attempt';
+  var isView = mode === 'view';
+  var isAnalysis = mode === 'analysis';
+  document.getElementById('hdr-attempt').style.display = isAttempt ? 'flex' : 'none';
+  document.getElementById('hdr-view').style.display    = isView ? 'flex' : 'none';
+  document.getElementById('mode-attempt').style.display = isAttempt ? 'block' : 'none';
+  document.getElementById('mode-view').style.display    = isView ? 'block' : 'none';
+  document.getElementById('mode-analysis').style.display = isAnalysis ? 'block' : 'none';
+  document.getElementById('attempt-bar').style.display  = isAttempt ? 'flex' : 'none';
+  document.getElementById('sol-bar').style.display      = isView ? 'flex' : 'none';
+  document.getElementById('sec-tabs').style.display     = isAnalysis ? 'none' : 'flex';
+  if(isView) {
+    // rebuild view cards with current answer state
+    buildViewCards();
+    refreshSolQRow();
+    solScrollToQ(1);
+  }
+}
+
+function refreshSolQRow() {
+  Q_DATA.forEach(function(q) {
+    var btn = document.getElementById('sqbtn' + q.n);
+    if(!btn) return;
+    btn.className = 'sol-qbtn';
+    var ans = answers[String(q.n)];
+    if(ans === -1) btn.classList.add('sq-skip');
+    else if(ans === q.cidx) btn.classList.add('sq-correct');
+    else btn.classList.add('sq-wrong');
+  });
+}
+
+function solScrollToQ(n) {
+  curQ = n;
+  var card = document.getElementById('vcard' + n);
+  if(card) card.scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+function solNav(dir) {
+  var newQ = curQ + dir;
+  if(newQ < 1) newQ = 1;
+  if(newQ > TOTAL) newQ = TOTAL;
+  solScrollToQ(newQ);
+  document.getElementById('btn-prev').disabled = (newQ <= 1);
+  document.getElementById('btn-next').disabled = (newQ >= TOTAL);
+}
+
+function buildSolSecCircles() {
+  var container = document.getElementById('sol-sec-circles');
+  if(!container) return;
+  container.innerHTML = '';
+  var allBtn = document.createElement('button');
+  allBtn.className = 'sol-sec-circle sec-all sec-active';
+  allBtn.textContent = 'All';
+  allBtn.onclick = function() { filterSolSec(-1); };
+  allBtn.id = 'sol-sec-all';
+  container.appendChild(allBtn);
+  SEC_NAMES.forEach(function(name, i) {
+    var btn = document.createElement('button');
+    btn.className = 'sol-sec-circle';
+    btn.textContent = (i + 1);
+    btn.title = name;
+    btn.id = 'sol-sec-btn' + i;
+    btn.onclick = function() { filterSolSec(i); };
+    container.appendChild(btn);
+  });
+}
+
+function filterSolSec(si) {
+  solFilter = si;
+  var allBtn = document.getElementById('sol-sec-all');
+  if(allBtn) allBtn.classList.toggle('sec-active', si === -1);
+  SEC_NAMES.forEach(function(_, i) {
+    var btn = document.getElementById('sol-sec-btn' + i);
+    if(btn) btn.classList.toggle('sec-active', i === si);
+  });
+  Q_DATA.forEach(function(q) {
+    var card = document.getElementById('vcard' + q.n);
+    var qbtn = document.getElementById('sqbtn' + q.n);
+    var show = (si === -1 || q.si === si);
+    if(card) card.style.display = show ? 'block' : 'none';
+    if(qbtn) qbtn.style.display = show ? 'flex' : 'none';
+  });
+}
+
+// ══════════════════════════════════════════
+// REATTEMPT TOGGLE
+// ══════════════════════════════════════════
+function toggleReattempt() {
+  reattempt = !reattempt;
+  var track = document.getElementById('rt-track');
+  var thumb = document.getElementById('rt-thumb');
+  track.classList.toggle('off', !reattempt);
+  thumb.classList.toggle('on', reattempt);
+}
+
+// ══════════════════════════════════════════
+// TIMER
+// ══════════════════════════════════════════
+function startTimer() {
+  timerInterval = setInterval(function() {
+    if(paused) return;
+    timerSecs--;
+    if(timerSecs <= 0) { timerSecs = 0; clearInterval(timerInterval); confirmSubmit(); }
+    var h = Math.floor(timerSecs/3600);
+    var m = Math.floor((timerSecs%3600)/60);
+    var s = timerSecs%60;
+    var str = pad(h)+':'+pad(m)+':'+pad(s);
+    document.getElementById('hdr-timer').textContent = str;
+    document.getElementById('modal-timer').textContent = str;
+  }, 1000);
+}
+function pad(n){ return n<10?'0'+n:n; }
+function togglePause() {
+  paused = !paused;
+  document.getElementById('btn-pause').textContent = paused ? '▶' : '⏸';
+}
+
+// ══════════════════════════════════════════
+// OFFLINE SUPPORT
+// ══════════════════════════════════════════
+if(!navigator.onLine) {
+  document.getElementById('offline-notice').style.display = 'block';
+}
+window.addEventListener('offline', function() {
+  document.getElementById('offline-notice').style.display = 'block';
+});
+window.addEventListener('online', function() {
+  document.getElementById('offline-notice').style.display = 'none';
+});
+document.addEventListener('error', function(e) {
+  if(e.target.tagName === 'IMG' && !e.target.dataset.fixed) {
+    e.target.dataset.fixed = '1';
+    var src = e.target.getAttribute('src') || '';
+    // Fix protocol-relative URL
+    if(src.indexOf('//') === 0) {
+      e.target.src = 'https:' + src;
+      return;
+    }
+    // Show small placeholder only after fixing attempt
+    e.target.style.cssText = 'max-width:100%;min-height:40px;background:#f5f5f5;border:1px dashed #ddd;border-radius:4px';
+    e.target.alt = navigator.onLine ? 'Image failed to load' : 'Offline - image unavailable';
+  }
+}, true);
+
+// ══════════════════════════════════════════
+// INIT
+// ══════════════════════════════════════════
+buildAll();
+</script>
+</body>
+</html>
