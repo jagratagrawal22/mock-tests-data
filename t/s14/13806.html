@@ -1,0 +1,1483 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script>MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},options:{skipHtmlTags:['script','noscript','style','textarea','pre']}};</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<title>PYST 22: RRB NTPC (Graduate) CBT-I - Mathematics - (Held On: 27 Mar, 2026 Shift 1)</title>
+<style>
+/* ── RESET ── */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Sans',sans-serif;
+  background:#f5f5f5;color:#1a1a1a;font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+
+/* ════════════════════════════════════
+   ATTEMPT MODE — BLACK HEADER (exact)
+   ════════════════════════════════════ */
+#hdr-attempt{
+  display:flex;align-items:center;justify-content:space-between;
+  background:#1a1a2e;color:#fff;
+  height:56px;padding:0 14px;
+  position:sticky;top:0;z-index:600;
+  box-shadow:0 2px 6px rgba(0,0,0,.4)
+}
+.hdr-left{display:flex;align-items:center;gap:10px}
+.hdr-pause{
+  width:34px;height:34px;border-radius:50%;
+  border:2px solid #fff;background:transparent;
+  color:#fff;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  font-size:14px;flex-shrink:0
+}
+.hdr-timer{font-size:20px;font-weight:700;letter-spacing:.5px;color:#fff}
+.hdr-testname{font-size:13px;color:#ccc;max-width:200px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hdr-hamburger{
+  width:34px;height:34px;background:transparent;
+  border:none;color:#fff;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px
+}
+.hdr-hamburger span{width:22px;height:2px;background:#fff;border-radius:2px;display:block}
+
+/* ════════════════════════════════════
+   VIEW MODE — WHITE HEADER
+   ════════════════════════════════════ */
+#hdr-view{
+  display:none;
+  align-items:center;
+  background:#1a1a2e;color:#fff;
+  height:56px;padding:0 14px;gap:12px;
+  position:sticky;top:0;z-index:600;
+  box-shadow:0 2px 6px rgba(0,0,0,.3)
+}
+.hdr-back{background:transparent;border:none;color:#fff;
+  font-size:22px;cursor:pointer;padding:4px 6px}
+.hdr-vtitle{font-size:15px;font-weight:600;color:#fff;flex:1;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hdr-lang-icon{
+  width:34px;height:34px;border-radius:4px;
+  background:rgba(255,255,255,.15);
+  display:flex;align-items:center;justify-content:center;
+  font-size:12px;font-weight:700;color:#fff;cursor:pointer
+}
+.hdr-hamburger2{
+  width:34px;height:34px;background:transparent;
+  border:none;color:#fff;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px
+}
+.hdr-hamburger2 span{width:22px;height:2px;background:#fff;border-radius:2px;display:block}
+
+/* ════════════════════════════════════
+   SECTION TABS (both modes)
+   ════════════════════════════════════ */
+.sec-tabs{
+  background:#fff;
+  border-bottom:1px solid #e0e0e0;
+  display:flex;overflow-x:auto;
+  position:sticky;top:56px;z-index:500;
+  scrollbar-width:none
+}
+.sec-tabs::-webkit-scrollbar{display:none}
+.stab{
+  padding:0 18px;height:48px;
+  border:none;background:transparent;
+  font-size:14px;font-weight:500;color:#666;
+  cursor:pointer;white-space:nowrap;
+  border-bottom:3px solid transparent;
+  margin-bottom:-1px;transition:color .15s
+}
+.stab.active{color:#1a1a2e;border-bottom-color:#1a1a2e;font-weight:700}
+.stab:hover{color:#1a1a2e}
+
+/* ════════════════════════════════════
+   ATTEMPT MODE LAYOUT — single column
+   ════════════════════════════════════ */
+#mode-attempt{display:block}
+#mode-view{display:none}
+.attempt-body{max-width:780px;margin:0 auto;padding:12px 12px 80px}
+
+/* ── per-question header row (Q number + time + marks + icons) ── */
+.qrow-hdr{
+  display:flex;align-items:center;gap:8px;
+  padding:10px 0 6px;
+  border-bottom:1px solid #ebebeb;
+  margin-bottom:0
+}
+.qnum-circle{
+  width:32px;height:32px;border-radius:50%;
+  background:#bbb;color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  font-size:13px;font-weight:700;flex-shrink:0;
+  transition:background .2s
+}
+.qnum-circle.attempted{background:#2196f3}
+.qnum-circle.marked{background:#ff9800}
+.qnum-circle.correct{background:#4caf50}
+.qnum-circle.wrong{background:#f44336}
+.qtimer{display:flex;align-items:center;gap:4px;font-size:12px;color:#888}
+.qtimer svg{opacity:.6}
+.badge-pos{
+  background:#e8f5e9;color:#388e3c;
+  font-size:12px;font-weight:700;
+  padding:2px 8px;border-radius:4px;border:1px solid #c8e6c9
+}
+.badge-neg{
+  background:#fce4ec;color:#c62828;
+  font-size:12px;font-weight:700;
+  padding:2px 8px;border-radius:4px;border:1px solid #f8bbd0
+}
+.qicons{margin-left:auto;display:flex;align-items:center;gap:14px}
+.qicon-btn{background:none;border:none;cursor:pointer;color:#aaa;
+  display:flex;align-items:center;font-size:18px;padding:2px}
+.qicon-btn.star-on{color:#f59e0b}
+.qicon-btn.bookmark-on{color:#2196f3}
+
+/* ── question card (attempt) ── */
+.qcard-attempt{
+  background:#fff;
+  border-radius:0;
+  margin-bottom:0;
+  padding-bottom:14px;
+  border-bottom:6px solid #f5f5f5;
+  display:none
+}
+.qcard-attempt.active-card{
+  display:block
+}
+.qcard-body-a{padding:14px 0 0}
+.qtext{font-size:15px;line-height:1.9;word-break:break-word;color:#1a1a1a}
+.qtext img{max-width:100%;height:auto;display:block;margin:8px 0;border-radius:4px}
+.passage{
+  background:#fff8e1;border-left:3px solid #fbc02d;
+  padding:10px 12px;margin-bottom:12px;
+  border-radius:0 4px 4px 0;font-size:14px;line-height:1.8
+}
+.passage img{max-width:100%;height:auto}
+
+/* ── options (attempt) ── */
+.opts-wrap{margin-top:14px;display:flex;flex-direction:column;gap:0}
+.opt-a{
+  display:flex;align-items:center;
+  padding:13px 14px;
+  border:1px solid #e0e0e0;
+  border-radius:6px;
+  margin-bottom:8px;
+  cursor:pointer;
+  background:#fff;
+  transition:border-color .12s,background .12s;
+  position:relative
+}
+.opt-a:hover{border-color:#aaa}
+.opt-num{
+  font-size:13px;color:#888;font-style:italic;
+  margin-right:12px;min-width:18px;flex-shrink:0
+}
+.opt-body-a{flex:1;font-size:15px;line-height:1.7;word-break:break-word}
+.opt-body-a img{max-width:100%;height:auto}
+
+/* selected (blue border + light blue bg) */
+.opt-a.sel{
+  border-color:#2196f3;
+  background:#e3f2fd
+}
+/* after submit — correct */
+.opt-a.reveal-correct{
+  border-color:#4caf50;background:#e8f5e9
+}
+/* after submit — user wrong */
+.opt-a.reveal-wrong{
+  border-color:#f44336;background:#fce4ec
+}
+.opt-a .opt-icon{
+  margin-left:10px;flex-shrink:0;
+  font-size:18px
+}
+
+/* ── bottom 3-button bar (attempt) ── */
+.bottom-bar{
+  position:fixed;bottom:0;left:0;right:0;
+  background:#fff;
+  border-top:1px solid #e0e0e0;
+  display:flex;align-items:center;gap:0;
+  padding:8px 12px;z-index:550;
+  box-shadow:0 -2px 8px rgba(0,0,0,.07)
+}
+.btn-mark-next{
+  flex:1;padding:11px 4px;
+  border:1.5px solid #888;border-radius:6px;
+  background:#fff;color:#333;
+  font-size:13px;font-weight:600;cursor:pointer;
+  margin-right:8px
+}
+.btn-clear{
+  flex:1;padding:11px 4px;
+  border:1.5px solid #888;border-radius:6px;
+  background:#fff;color:#333;
+  font-size:13px;font-weight:600;cursor:pointer;
+  margin-right:8px
+}
+.btn-save-next{
+  flex:1;padding:11px 4px;
+  border:none;border-radius:6px;
+  background:#4a6cf7;color:#fff;
+  font-size:13px;font-weight:600;cursor:pointer
+}
+
+/* ════════════════════════════════════
+   SIDE PANEL (hamburger drawer)
+   ════════════════════════════════════ */
+#side-overlay{
+  display:none;position:fixed;inset:0;
+  background:rgba(0,0,0,.45);z-index:700
+}
+#side-panel{
+  position:fixed;top:0;right:0;bottom:0;width:320px;
+  background:#fff;z-index:800;
+  transform:translateX(100%);transition:transform .25s ease;
+  display:flex;flex-direction:column;overflow:hidden
+}
+#side-panel.open{transform:translateX(0)}
+.sp-tabs{
+  display:flex;border-bottom:2px solid #f0f0f0;flex-shrink:0
+}
+.sp-tab{
+  flex:1;padding:14px;border:none;background:transparent;
+  font-size:14px;font-weight:600;cursor:pointer;color:#888;
+  border-bottom:3px solid transparent;margin-bottom:-2px
+}
+.sp-tab.active{color:#1a1a2e;border-bottom-color:#1a1a2e}
+.sp-body{flex:1;overflow-y:auto;padding:0}
+.sp-body::-webkit-scrollbar{width:4px}
+.sp-body::-webkit-scrollbar-thumb{background:#ddd}
+.sp-instructions{
+  display:flex;align-items:center;gap:8px;
+  padding:12px 16px;border-bottom:1px solid #f0f0f0;
+  cursor:pointer;font-size:14px;color:#555
+}
+/* legend */
+.sp-legend{
+  display:flex;flex-wrap:wrap;gap:12px;
+  padding:12px 16px;border-bottom:1px solid #f0f0f0
+}
+.leg-item{display:flex;align-items:center;gap:7px;font-size:12px;color:#555}
+.leg-dot{
+  width:20px;height:20px;border-radius:50%;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  font-size:10px
+}
+.leg-star{background:transparent;font-size:18px;color:#f44336}
+.leg-grey{background:#bbb}
+.leg-blue{background:#2196f3}
+.leg-white{background:#fff;border:1.5px solid #ccc}
+/* section block */
+.sp-sec-block{border-bottom:1px solid #f0f0f0}
+.sp-sec-hdr{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:12px 16px;cursor:pointer;font-weight:700;font-size:14px
+}
+.sp-sec-stats{
+  display:flex;align-items:center;gap:12px;
+  padding:4px 16px 10px;font-size:13px
+}
+.sp-stat{display:flex;align-items:center;gap:5px}
+.sp-stat .dot{width:14px;height:14px;border-radius:50%;flex-shrink:0}
+.sp-pal{
+  display:flex;flex-wrap:wrap;gap:8px;
+  padding:4px 16px 14px
+}
+.pal-btn{
+  width:38px;height:38px;border-radius:50%;
+  border:1.5px solid #ccc;background:#fff;
+  font-size:13px;font-weight:600;color:#555;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;
+  transition:all .15s;flex-shrink:0
+}
+.pal-btn:hover{border-color:#2196f3;color:#2196f3}
+.pal-btn.p-attempted{background:#2196f3;border-color:#2196f3;color:#fff}
+.pal-btn.p-marked{background:#ff9800;border-color:#ff9800;color:#fff}
+.pal-btn.p-correct{background:#4caf50;border-color:#4caf50;color:#fff}
+.pal-btn.p-wrong{background:#f44336;border-color:#f44336;color:#fff}
+.pal-btn.p-current{box-shadow:0 0 0 3px rgba(33,150,243,.4)}
+/* submit btn */
+.sp-submit{
+  flex-shrink:0;padding:14px 16px;
+  border-top:1px solid #e0e0e0
+}
+.sp-submit-btn{
+  width:100%;padding:13px;
+  background:#78909c;color:#fff;
+  border:none;border-radius:6px;
+  font-size:15px;font-weight:700;letter-spacing:.5px;
+  cursor:pointer;text-transform:uppercase
+}
+.sp-submit-btn:hover{background:#546e7a}
+
+/* submit confirm modal */
+#submit-modal{
+  display:none;position:fixed;inset:0;
+  background:rgba(0,0,0,.5);z-index:900;
+  align-items:center;justify-content:center
+}
+#submit-modal.show{display:flex}
+.modal-box{
+  background:#fff;border-radius:12px;
+  padding:24px;width:320px;max-width:90vw
+}
+.modal-row{display:flex;justify-content:space-between;
+  padding:10px 0;border-bottom:1px solid #f0f0f0;font-size:14px}
+.modal-row:last-of-type{border-bottom:none}
+.modal-label{color:#555}
+.modal-val{font-weight:700;color:#333}
+.modal-timer{color:#2196f3;font-weight:700}
+.modal-q{font-weight:700;font-size:15px;margin:16px 0 14px;text-align:center}
+.modal-btns{display:flex;gap:10px;margin-top:4px}
+.modal-yes{
+  flex:1;padding:12px;border:none;border-radius:6px;
+  background:#4a6cf7;color:#fff;font-size:14px;font-weight:700;cursor:pointer
+}
+.modal-no{
+  flex:1;padding:12px;border:none;border-radius:6px;
+  background:#90a4ae;color:#fff;font-size:14px;font-weight:700;cursor:pointer
+}
+
+/* ════════════════════════════════════
+   VIEW / SOLUTIONS MODE
+   ════════════════════════════════════ */
+.view-body{padding:0}
+/* top Q-number filter row */
+.sol-qrow{
+  background:#fff;
+  border-bottom:1px solid #e0e0e0;
+  display:flex;overflow-x:auto;gap:8px;
+  padding:10px 12px;
+  position:sticky;top:104px;z-index:490;
+  scrollbar-width:none
+}
+.sol-qrow::-webkit-scrollbar{display:none}
+.sol-qbtn{
+  width:34px;height:34px;border-radius:50%;flex-shrink:0;
+  border:1.5px solid #ccc;background:#f5f5f5;
+  font-size:12px;font-weight:600;color:#555;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  transition:all .15s
+}
+.sol-qbtn.sq-correct{background:#4caf50;border-color:#4caf50;color:#fff}
+.sol-qbtn.sq-wrong{background:#f44336;border-color:#f44336;color:#fff}
+.sol-qbtn.sq-skip{background:#bbb;border-color:#bbb;color:#fff}
+/* solution question card */
+.sol-card{
+  background:#fff;
+  border-bottom:6px solid #f5f5f5
+}
+.sol-card-hdr{
+  display:flex;align-items:center;gap:8px;
+  padding:12px 14px 8px;border-bottom:1px solid #f0f0f0
+}
+.sol-card-body{padding:12px 14px}
+/* option in solution view */
+.opt-sol{
+  display:flex;align-items:center;
+  padding:12px 14px;
+  border:1px solid #e8e8e8;border-radius:6px;
+  margin-bottom:8px;background:#fff;position:relative
+}
+.opt-sol.sol-correct{
+  border-color:#4caf50;background:#f1f8e9
+}
+.opt-sol.sol-wrong-sel{
+  border-color:#f44336;background:#fce4ec
+}
+.your-answer-badge{
+  display:inline-block;
+  background:#2196f3;color:#fff;
+  font-size:10px;font-weight:700;letter-spacing:.3px;
+  padding:3px 8px;border-radius:10px;
+  margin-left:8px;text-transform:uppercase;flex-shrink:0
+}
+.status-badge{
+  display:inline-block;font-size:12px;font-weight:700;
+  padding:3px 10px;border-radius:4px;border:1px solid transparent;
+  margin-right:6px
+}
+.status-skip{background:#eceff1;color:#546e7a;border-color:#cfd8dc}
+.status-ok{background:#e8f5e9;color:#388e3c;border-color:#c8e6c9}
+.status-err{background:#fce4ec;color:#c62828;border-color:#f8bbd0}
+.opt-sol-num{font-size:13px;color:#888;font-style:italic;
+  margin-right:12px;min-width:18px;flex-shrink:0}
+.opt-sol-body{flex:1;font-size:15px;line-height:1.7;word-break:break-word}
+.opt-sol-body img{max-width:100%;height:auto}
+.opt-sol-icon{
+  margin-left:10px;flex-shrink:0;
+  display:flex;align-items:center;gap:4px
+}
+/* "Correct Answers Is: X" bar */
+.correct-bar{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:10px 14px;font-size:13px;font-weight:600;color:#333;
+  border-top:1px solid #e8e8e8
+}
+.correct-pct{color:#888;font-weight:400}
+/* SOLUTION section */
+.solution-section{padding:12px 14px 4px}
+.sol-heading{
+  font-size:13px;font-weight:700;
+  letter-spacing:.5px;color:#333;
+  text-transform:uppercase;margin-bottom:10px
+}
+.sol-text{font-size:14px;line-height:1.9;word-break:break-word}
+.sol-text img{max-width:100%;height:auto;display:block;margin:8px 0}
+/* bottom bar solutions */
+.sol-bottom-bar{
+  position:fixed;bottom:0;left:0;right:0;
+  background:#fff;border-top:1px solid #e0e0e0;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:8px 14px;z-index:550;gap:10px;
+  box-shadow:0 -2px 6px rgba(0,0,0,.07)
+}
+.sol-reattempt{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:500;color:#333}
+.toggle-wrap{position:relative;width:44px;height:24px;cursor:pointer}
+.toggle-track{
+  width:44px;height:24px;border-radius:12px;
+  background:#4a6cf7;transition:background .2s
+}
+.toggle-track.off{background:#ccc}
+.toggle-thumb{
+  position:absolute;top:3px;left:3px;
+  width:18px;height:18px;border-radius:50%;
+  background:#fff;transition:left .2s;
+  box-shadow:0 1px 3px rgba(0,0,0,.3)
+}
+.toggle-track:not(.off) + .toggle-thumb,
+.toggle-thumb.on{left:23px}
+.sol-nav{display:flex;gap:8px}
+.sol-nav-btn{
+  width:42px;height:42px;border-radius:50%;
+  background:#4a6cf7;border:none;color:#fff;
+  font-size:18px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center
+}
+.sol-nav-btn:disabled{background:#ccc;cursor:default}
+
+/* ── section filter in solutions header ── */
+.sol-sec-dropdown{
+  font-size:13px;color:#4a6cf7;font-weight:600;
+  display:flex;align-items:center;gap:4px;cursor:pointer;
+  padding:4px 0
+}
+
+/* ════════════════════════════════════
+   ANALYSIS / RESULTS PAGE
+   ════════════════════════════════════ */
+#mode-analysis{display:none}
+.analysis-body{max-width:600px;margin:0 auto;padding:16px 14px 80px}
+.analysis-header{
+  background:linear-gradient(135deg,#1a1a2e 0%,#16213e 100%);
+  color:#fff;border-radius:12px;padding:20px;margin-bottom:16px;
+  text-align:center
+}
+.analysis-title{font-size:18px;font-weight:700;margin-bottom:4px}
+.analysis-subtitle{font-size:13px;color:#aaa;margin-bottom:16px}
+.analysis-score-big{font-size:42px;font-weight:800;color:#4a6cf7}
+.analysis-score-max{font-size:16px;color:#aaa;font-weight:400}
+.analysis-stats-row{
+  display:flex;justify-content:space-around;
+  margin-top:18px;padding-top:16px;
+  border-top:1px solid rgba(255,255,255,.15)
+}
+.analysis-stat{text-align:center}
+.analysis-stat-val{font-size:22px;font-weight:700}
+.analysis-stat-label{font-size:11px;color:#aaa;margin-top:2px}
+.analysis-card{
+  background:#fff;border-radius:10px;
+  padding:16px;margin-bottom:12px;
+  box-shadow:0 1px 4px rgba(0,0,0,.08)
+}
+.analysis-card-title{font-size:14px;font-weight:700;color:#333;margin-bottom:12px}
+.rank-row{display:flex;justify-content:space-around;gap:10px}
+.rank-box{flex:1;text-align:center;background:#f4f6ff;border:1px solid #e2e8ff;
+  border-radius:10px;padding:12px 6px}
+.rank-val{font-size:22px;font-weight:800;color:#4a6cf7}
+.rank-label{font-size:11px;color:#888;margin-top:3px}
+.rank-meta{font-size:11.5px;color:#999;margin-top:10px;line-height:1.5}
+.analysis-bar-row{
+  display:flex;align-items:center;gap:10px;margin-bottom:10px
+}
+.analysis-bar-label{font-size:13px;color:#555;min-width:80px}
+.analysis-bar-track{flex:1;height:8px;background:#eee;border-radius:4px;overflow:hidden}
+.analysis-bar-fill{height:100%;border-radius:4px;transition:width .5s}
+.analysis-bar-val{font-size:13px;font-weight:600;min-width:30px;text-align:right}
+.analysis-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.analysis-grid-item{
+  background:#f8f9fa;border-radius:8px;padding:12px;text-align:center
+}
+.analysis-grid-val{font-size:20px;font-weight:700}
+.analysis-grid-label{font-size:11px;color:#888;margin-top:2px}
+.analysis-grid-item.ag-correct .analysis-grid-val{color:#4caf50}
+.analysis-grid-item.ag-wrong .analysis-grid-val{color:#f44336}
+.analysis-grid-item.ag-skip .analysis-grid-val{color:#ff9800}
+.analysis-grid-item.ag-total .analysis-grid-val{color:#2196f3}
+.btn-view-solutions{
+  width:100%;padding:14px;border:none;border-radius:8px;
+  background:#4a6cf7;color:#fff;font-size:15px;font-weight:700;
+  cursor:pointer;margin-top:16px;letter-spacing:.3px
+}
+.btn-view-solutions:hover{background:#3d5ce0}
+
+/* section filter circles (solutions view) */
+.sol-sec-circles{
+  display:flex;gap:6px;align-items:center;padding:2px 0
+}
+.sol-sec-circle{
+  width:28px;height:28px;border-radius:50%;
+  border:2px solid #ccc;background:transparent;
+  font-size:11px;font-weight:700;color:#aaa;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;
+  transition:all .15s
+}
+.sol-sec-circle.sec-active{border-color:#4a6cf7;color:#4a6cf7;background:rgba(74,108,247,.1)}
+.sol-sec-circle.sec-all{font-size:9px;min-width:32px;border-radius:12px;padding:0 6px}
+
+/* offline notice */
+.offline-notice{
+  background:#fff3cd;color:#856404;border-bottom:1px solid #ffc107;
+  padding:6px 14px;font-size:12px;text-align:center;
+  display:none
+}
+
+/* ── responsive ── */
+@media(min-width:780px){
+  .attempt-body{padding:12px 20px 80px}
+  .bottom-bar{padding:8px 20px}
+}
+</style>
+</head>
+<body>
+
+<div class="offline-notice" id="offline-notice">
+  ⚠ Offline Mode — Images won't load. Everything else works normally.
+</div>
+
+<!-- ════════ ATTEMPT MODE HEADER ════════ -->
+<header id="hdr-attempt">
+  <div class="hdr-left">
+    <button class="hdr-pause" id="btn-pause" onclick="togglePause()">⏸</button>
+    <div>
+      <div class="hdr-timer" id="hdr-timer">35:00:00</div>
+      <div class="hdr-testname">PYST 22: RRB NTPC (Graduate) CBT-I - Mathematics - (Held On: 27 Mar, 2026 Shift 1)</div>
+    </div>
+  </div>
+  <button class="hdr-hamburger" onclick="openPanel()">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<!-- ════════ VIEW MODE HEADER ════════ -->
+<header id="hdr-view">
+  <button class="hdr-back" onclick="switchMode('attempt')">‹</button>
+  <div>
+    <div class="hdr-vtitle">PYST 22: RRB NTPC (Graduate) CBT-I - Mathematics - (Held On: 27 Mar, 2026 Shift 1)</div>
+    <div class="sol-sec-circles" id="sol-sec-circles"></div>
+  </div>
+  <div class="hdr-lang-icon">E अ</div>
+  <button class="hdr-hamburger2" onclick="openPanel()">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<!-- ════════ SECTION TABS ════════ -->
+<nav class="sec-tabs" id="sec-tabs"></nav>
+
+<!-- ════════ ATTEMPT MODE ════════ -->
+<div id="mode-attempt">
+  <div class="attempt-body" id="attempt-body"></div>
+</div>
+
+<!-- ════════ VIEW / SOLUTIONS MODE ════════ -->
+<div id="mode-view">
+  <div class="sol-qrow" id="sol-qrow"></div>
+  <div class="view-body" id="view-body"></div>
+</div>
+
+<!-- ════════ ANALYSIS / RESULTS PAGE ════════ -->
+<div id="mode-analysis">
+  <header id="hdr-analysis" style="display:flex;align-items:center;background:#1a1a2e;color:#fff;height:56px;padding:0 14px;gap:12px;box-shadow:0 2px 6px rgba(0,0,0,.3)">
+    <button class="hdr-back" onclick="switchMode('attempt')">&#8249;</button>
+    <div class="hdr-vtitle">PYST 22: RRB NTPC (Graduate) CBT-I - Mathematics - (Held On: 27 Mar, 2026 Shift 1)</div>
+  </header>
+  <div class="analysis-body">
+    <div class="analysis-header">
+      <div class="analysis-title">PYST 22: RRB NTPC (Graduate) CBT-I - Mathematics - (Held On: 27 Mar, 2026 Shift 1)</div>
+      <div class="analysis-subtitle">QUICK SUMMARY</div>
+      <div class="analysis-score-big"><span id="ana-score">0</span><span class="analysis-score-max"> / <span id="ana-max">0</span></span></div>
+      <div class="analysis-stats-row">
+        <div class="analysis-stat">
+          <div class="analysis-stat-val" id="ana-accuracy">0%</div>
+          <div class="analysis-stat-label">Accuracy</div>
+        </div>
+        <div class="analysis-stat">
+          <div class="analysis-stat-val" id="ana-attempted">0</div>
+          <div class="analysis-stat-label">Qs. Attempted</div>
+        </div>
+        <div class="analysis-stat">
+          <div class="analysis-stat-val" style="color:#4caf50" id="ana-correct-count">0</div>
+          <div class="analysis-stat-label">Correct</div>
+        </div>
+        <div class="analysis-stat">
+          <div class="analysis-stat-val" style="color:#f44336" id="ana-wrong-count">0</div>
+          <div class="analysis-stat-label">Incorrect</div>
+        </div>
+      </div>
+    </div>
+    <!-- Rank / percentile — shown only when Testbook attempt stats are present -->
+    <div class="analysis-card" id="ana-rank-card" style="display:none">
+      <div class="analysis-card-title">Rank &amp; Percentile <span style="font-size:11px;color:#999;font-weight:400">(estimated)</span></div>
+      <div class="rank-row">
+        <div class="rank-box">
+          <div class="rank-val" id="ana-rank">-</div>
+          <div class="rank-label">Est. Rank</div>
+        </div>
+        <div class="rank-box">
+          <div class="rank-val" id="ana-percentile">-</div>
+          <div class="rank-label">Percentile</div>
+        </div>
+        <div class="rank-box">
+          <div class="rank-val" id="ana-attempts">-</div>
+          <div class="rank-label">Total Attempts</div>
+        </div>
+      </div>
+      <div class="rank-meta" id="ana-rank-meta"></div>
+    </div>
+    <div class="analysis-card">
+      <div class="analysis-card-title">Question Analysis</div>
+      <div class="analysis-grid" id="ana-grid"></div>
+    </div>
+    <div class="analysis-card">
+      <div class="analysis-card-title">Section-wise Performance</div>
+      <div id="ana-sections"></div>
+    </div>
+    <button class="btn-view-solutions" onclick="switchMode('view')">Solutions &#8594;</button>
+  </div>
+</div>
+
+<!-- ════════ ATTEMPT BOTTOM BAR ════════ -->
+<div class="bottom-bar" id="attempt-bar">
+  <button class="btn-mark-next" onclick="prevQ()" id="btn-prevq" style="flex:0.6">&#8592; Prev</button>
+  <button class="btn-mark-next" onclick="markAndNext()">Mark &amp; Next</button>
+  <button class="btn-clear" onclick="clearCurrent()">Clear</button>
+  <button class="btn-save-next" onclick="saveAndNext()">Save &amp; Next</button>
+</div>
+
+<!-- ════════ SOLUTIONS BOTTOM BAR ════════ -->
+<div class="sol-bottom-bar" id="sol-bar" style="display:none">
+  <div class="sol-reattempt">
+    <div class="toggle-wrap" onclick="toggleReattempt()">
+      <div class="toggle-track" id="rt-track"></div>
+      <div class="toggle-thumb" id="rt-thumb"></div>
+    </div>
+    Reattempt Mode
+  </div>
+  <div class="sol-nav">
+    <button class="sol-nav-btn" id="btn-prev" onclick="solNav(-1)">←</button>
+    <button class="sol-nav-btn" id="btn-next" onclick="solNav(1)">→</button>
+  </div>
+</div>
+
+<!-- ════════ SIDE PANEL ════════ -->
+<div id="side-overlay" onclick="closePanel()"></div>
+<div id="side-panel">
+  <div class="sp-tabs">
+    <button class="sp-tab active" onclick="spTab(0)">Grid View</button>
+    <button class="sp-tab" onclick="spTab(1)">List View</button>
+  </div>
+  <div class="sp-body" id="sp-body">
+    <div class="sp-instructions">
+      <span style="font-size:18px;color:#555">ℹ</span>
+      <span>View Instructions</span>
+    </div>
+    <div class="sp-legend">
+      <div class="leg-item"><span class="leg-dot leg-star">★</span> Marked for Review</div>
+      <div class="leg-item"><div class="leg-dot leg-grey"></div> Unattempted</div>
+      <div class="leg-item"><div class="leg-dot leg-blue"></div> Attempted</div>
+      <div class="leg-item"><div class="leg-dot leg-white"></div> Unseen</div>
+    </div>
+    <div id="sp-sections"></div>
+  </div>
+  <div class="sp-submit">
+    <button class="sp-submit-btn" onclick="openSubmitModal()">Submit Test</button>
+  </div>
+</div>
+
+<!-- ════════ SUBMIT CONFIRM MODAL ════════ -->
+<div id="submit-modal">
+  <div class="modal-box">
+    <div class="modal-row">
+      <span class="modal-label">Time Left</span>
+      <span class="modal-val modal-timer" id="modal-timer">35:00:00</span>
+    </div>
+    <div class="modal-row">
+      <span class="modal-label">Attempted</span>
+      <span class="modal-val" id="modal-attempted">0</span>
+    </div>
+    <div class="modal-row">
+      <span class="modal-label">Unattempted</span>
+      <span class="modal-val" id="modal-unattempted">30</span>
+    </div>
+    <div class="modal-row">
+      <span class="modal-label">Marked</span>
+      <span class="modal-val" id="modal-marked">0</span>
+    </div>
+    <div class="modal-q">Are you sure you want to submit the test?</div>
+    <div class="modal-btns">
+      <button class="modal-yes" onclick="confirmSubmit()">Yes</button>
+      <button class="modal-no" onclick="closeSubmitModal()">No</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════════════════
+// DATA
+// ══════════════════════════════════════════
+var Q_MAP      = {"1": {"correct": 1, "pos": 1, "neg": 0, "si": 0}, "2": {"correct": 2, "pos": 1, "neg": 0, "si": 0}, "3": {"correct": 2, "pos": 1, "neg": 0, "si": 0}, "4": {"correct": 1, "pos": 1, "neg": 0, "si": 0}, "5": {"correct": 2, "pos": 1, "neg": 0, "si": 0}, "6": {"correct": 2, "pos": 1, "neg": 0, "si": 0}, "7": {"correct": 2, "pos": 1, "neg": 0, "si": 0}, "8": {"correct": 2, "pos": 1, "neg": 0, "si": 0}, "9": {"correct": 3, "pos": 1, "neg": 0, "si": 0}, "10": {"correct": 3, "pos": 1, "neg": 0, "si": 0}, "11": {"correct": 2, "pos": 1, "neg": 0, "si": 0}, "12": {"correct": 3, "pos": 1, "neg": 0, "si": 0}, "13": {"correct": 0, "pos": 1, "neg": 0, "si": 0}, "14": {"correct": 2, "pos": 1, "neg": 0, "si": 0}, "15": {"correct": 1, "pos": 1, "neg": 0, "si": 0}, "16": {"correct": 2, "pos": 1, "neg": 0, "si": 0}, "17": {"correct": 2, "pos": 1, "neg": 0, "si": 0}, "18": {"correct": 0, "pos": 1, "neg": 0, "si": 0}, "19": {"correct": 1, "pos": 1, "neg": 0, "si": 0}, "20": {"correct": 2, "pos": 1, "neg": 0, "si": 0}, "21": {"correct": 2, "pos": 1, "neg": 0, "si": 0}, "22": {"correct": 0, "pos": 1, "neg": 0, "si": 0}, "23": {"correct": 3, "pos": 1, "neg": 0, "si": 0}, "24": {"correct": 3, "pos": 1, "neg": 0, "si": 0}, "25": {"correct": 1, "pos": 1, "neg": 0, "si": 0}, "26": {"correct": 1, "pos": 1, "neg": 0, "si": 0}, "27": {"correct": 0, "pos": 1, "neg": 0, "si": 0}, "28": {"correct": 2, "pos": 1, "neg": 0, "si": 0}, "29": {"correct": 3, "pos": 1, "neg": 0, "si": 0}, "30": {"correct": 3, "pos": 1, "neg": 0, "si": 0}};
+var Q_DATA     = [{"n": 1, "si": 0, "text": "A, B, and C run a 1200 m race. A gives to B a headstart of 300 m, and to C a headstart of 600 m. A finishes the race 30 seconds before B and 60 seconds before C. If A&rsquo;s speed is 10 m/s, then find the respective speeds of B and C. [Give your answer in m/s, and round off, wherever necessary, to one place after decimal.]", "comp": "", "opts": ["7.5 m/s, 2.5 m/s", "6 m/s, 3.3 m/s", "8.5 m/s, 5 m/s", "5.5 m/s, 3 m/s"], "cidx": 1, "sol": "<span style=\"display:flex;gap:6px;align-items:center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/shortcut-trick-image.png\" width=\"26px\" /> <u style=\"font-size:21px;font-weight:700;\">Shortcut Trick</u> </span>\n\n<p>A runs 1200 m at 10 m/s &rArr; time = 120 s</p>\n\n<p>B runs 900 m and finishes 30 s later &rArr; time = 150 s</p>\n\n<p>Speed of B = 900 / 150 = 6 m/s</p>\n\n<p>C runs 600 m and finishes 60 s later &rArr; time = 180 s</p>\n\n<p>Speed of C = 600 / 180 = 3.3 m/s</p>\n\n<p><strong>&there4; Answer: B = 6 m/s, C = 3.3 m/s</strong></p>\n<span style=\"display:flex;gap:6px;align-items:center;\"> <img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/alternate-methord-image.png\" width=\"26px\" /> <strong><u style=\"font-size:21px;\">Alternate Method</u></strong> </span>\n\n<p><strong>Given:</strong></p>\n\n<p>Total race = 1200 m</p>\n\n<p>A&rsquo;s speed = 10 m/s</p>\n\n<p>B headstart = 300 m &rArr; B runs 900 m</p>\n\n<p>C headstart = 600 m &rArr; C runs 600 m</p>\n\n<p><strong>Calculation:</strong></p>\n\n<p>&rArr; Time taken by A = 1200 / 10 = 120 s</p>\n\n<p>&rArr; B finishes 30 s after A</p>\n\n<p>&rArr; Time of B = 120 + 30 = 150 s</p>\n\n<p>&rArr; Speed of B = 900 / 150 = 6 m/s</p>\n\n<p>&rArr; C finishes 60 s after A</p>\n\n<p>&rArr; Time of C = 120 + 60 = 180 s</p>\n\n<p>&rArr; Speed of C = 600 / 180 = 3.33 &asymp; 3.3 m/s</p>\n\n<p><strong>&there4; Speeds are B = 6 m/s and C = 3.3 m/s.</strong></p>\n\n<p><span style=\"display:flex;gap:6px;align-items:center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/additional-information-image.png\" width=\"26px\" /> <strong><u style=\"font-size:21px;\">Additional Information</u></strong> </span></p>\n\n<p style=\"margin:8px 0 2px 0;font-weight:700;\">Headstart Concept</p>\n\n<p style=\"margin:0 0 8px 0;\">Subtract headstart from total distance</p>\n\n<p style=\"margin:8px 0 2px 0;font-weight:700;\">Time Difference</p>\n\n<p style=\"margin:0 0 8px 0;\">Add delay to A&rsquo;s time</p>\n\n<p style=\"margin:8px 0 2px 0;font-weight:700;\">Formula</p>\n\n<p style=\"margin:0 0 8px 0;\">Speed = Distance / Time</p>\n", "pos": 0, "neg": 0}, {"n": 2, "si": 0, "text": "A shopkeeper sold two items for \u20b910,000 each. He suffered a loss of 20% on one item and earned 20% profit on the other item. What is his profit or loss percentage in the whole transaction?", "comp": "", "opts": ["3% loss", "4% gain", "4% loss", "3% gain"], "cidx": 2, "sol": "<span style=\"display:flex;gap:6px;align-items:center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/shortcut-trick-image.png\" width=\"26px\" /> <u style=\"font-size:21px;font-weight:700;\">Shortcut Trick</u> </span>\n\n<p>Loss 20% &rArr; SP = 80% of CP &rArr; CP\u2081 = 10000 / 0.8 = 12500</p>\n\n<p>Profit 20% &rArr; SP = 120% of CP &rArr; CP\u2082 = 10000 / 1.2 = 8333.33</p>\n\n<p>Total CP = 12500 + 8333.33 = 20833.33</p>\n\n<p>Total SP = 20000</p>\n\n<p>Loss = 833.33</p>\n\n<p>Loss % = (833.33 / 20833.33) &times; 100 = 4%</p>\n\n<p><strong>&there4; Answer = 4% Loss</strong></p>\n<span style=\"display:flex;gap:6px;align-items:center;\"> <img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/alternate-methord-image.png\" width=\"26px\" /> <strong><u style=\"font-size:21px;\">Alternate Method</u></strong> </span>\n\n<p><strong>Given:</strong></p>\n\n<p>SP of each item = \u20b910000</p>\n\n<p>Loss on one = 20%, Profit on other = 20%</p>\n\n<p><strong>Formula used:</strong></p>\n\n<p>SP = CP &times; (1 &plusmn; percentage/100)</p>\n\n<p><strong>Calculation:</strong></p>\n\n<p>&rArr; For loss item:</p>\n\n<p>SP = 0.8 &times; CP &rArr; CP = 10000 / 0.8 = 12500</p>\n\n<p>&rArr; For profit item:</p>\n\n<p>SP = 1.2 &times; CP &rArr; CP = 10000 / 1.2 = 8333.33</p>\n\n<p>&rArr; Total CP = 12500 + 8333.33 = 20833.33</p>\n\n<p>&rArr; Total SP = 20000</p>\n\n<p>&rArr; Loss = 20833.33 &minus; 20000 = 833.33</p>\n\n<p>&rArr; Loss % = (833.33 / 20833.33) &times; 100 = 4%</p>\n\n<p><strong>&there4; The correct answer is 4% loss.</strong></p>\n\n<p><span style=\"display:flex;gap:6px;align-items:center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/additional-information-image.png\" width=\"26px\" /> <strong><u style=\"font-size:21px;\">Additional Information</u></strong> </span></p>\n\n<p style=\"margin:8px 0 2px 0;font-weight:700;\">Key Insight</p>\n\n<p style=\"margin:0 0 8px 0;\">Equal % gain and loss on same SP &rArr; always overall loss</p>\n\n<p style=\"margin:8px 0 2px 0;font-weight:700;\">Shortcut Formula</p>\n\n<p style=\"margin:0 0 8px 0;\">Net loss % = (x&sup2; / 100) when same SP &rArr; here = 20&sup2;/100 = 4%</p>\n", "pos": 0, "neg": 0}, {"n": 3, "si": 0, "text": "There are 85 members in group A, 23 members in group B and 42 members in group C. All the members of these groups went to a restaurant. The average amounts spent on each member of groups A, B and C are \u20b9407, \u20b9365 and \u20b9280, respectively. The overall average amount (in \u20b9) spent per member is:", "comp": "", "opts": ["362", "368", "365", "363"], "cidx": 2, "sol": "<span style=\"display:flex;gap:6px;align-items:center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/shortcut-trick-image.png\" width=\"26px\" /> <u style=\"font-size:21px;font-weight:700;\">Shortcut Trick</u> </span>\n\n<p>Total = (85&times;407 + 23&times;365 + 42&times;280)</p>\n\n<p>= 34595 + 8395 + 11760 = 54750</p>\n\n<p>Total members = 85 + 23 + 42 = 150</p>\n\n<p>Average = 54750 &divide; 150 = 365</p>\n\n<p><strong>&there4; Answer = 365</strong></p>\n<span style=\"display:flex;gap:6px;align-items:center;\"> <img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/alternate-methord-image.png\" width=\"26px\" /> <strong><u style=\"font-size:21px;\">Alternate Method</u></strong> </span>\n\n<p><strong>Given:</strong></p>\n\n<p>Group A: 85 members, avg = 407</p>\n\n<p>Group B: 23 members, avg = 365</p>\n\n<p>Group C: 42 members, avg = 280</p>\n\n<p><strong>Formula used:</strong></p>\n\n<p>Overall average = (&Sigma; (number &times; average)) &divide; total members</p>\n\n<p><strong>Calculation:</strong></p>\n\n<p>&rArr; Total A = 85 &times; 407 = 34595</p>\n\n<p>&rArr; Total B = 23 &times; 365 = 8395</p>\n\n<p>&rArr; Total C = 42 &times; 280 = 11760</p>\n\n<p>&rArr; Total amount = 34595 + 8395 + 11760 = 54750</p>\n\n<p>&rArr; Total members = 150</p>\n\n<p>&rArr; Average = 54750 &divide; 150 = 365</p>\n\n<p><strong>&there4; The correct answer is 365.</strong></p>\n\n<p><span style=\"display:flex;gap:6px;align-items:center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/additional-information-image.png\" width=\"26px\" /> <strong><u style=\"font-size:21px;\">Additional Information</u></strong> </span></p>\n\n<p style=\"margin:8px 0 2px 0;font-weight:700;\">Weighted Average</p>\n\n<p style=\"margin:0 0 8px 0;\">Used when group sizes differ</p>\n\n<p style=\"margin:8px 0 2px 0;font-weight:700;\">Formula</p>\n\n<p style=\"margin:0 0 8px 0;\">Average = (&Sigma; wx) &divide; &Sigma; w</p>\n\n<p style=\"margin:8px 0 2px 0;font-weight:700;\">Shortcut Tip</p>\n\n<p style=\"margin:0 0 8px 0;\">Multiply first, then divide</p>\n", "pos": 0, "neg": 0}, {"n": 4, "si": 0, "text": "A person runs a concession stand at a basketball game and sells burgers and soft drinks. Each burger costs \u20b915 and each soft drink costs \u20b95. At the end, a total of \u20b9785 is earned by selling a total of 87 burgers and soft drinks combined. How many soft drinks are sold?", "comp": "", "opts": ["60", "52", "27", "35"], "cidx": 1, "sol": "<span style=\"display:flex;gap:6px;align-items:center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/shortcut-trick-image.png\" width=\"26px\" /> <u style=\"font-size:21px;font-weight:700;\">Shortcut Trick</u> </span>\n\n<p>Let burgers = x, drinks = y</p>\n\n<p>x + y = 87</p>\n\n<p>15x + 5y = 785</p>\n\n<p>Divide second eqn by 5:</p>\n\n<p>3x + y = 157</p>\n\n<p>Subtract:</p>\n\n<p>(3x + y) &minus; (x + y) = 157 &minus; 87</p>\n\n<p>2x = 70 &rArr; x = 35</p>\n\n<p>y = 87 &minus; 35 = 52</p>\n\n<p><strong>&there4; Answer = 52 soft drinks</strong></p>\n<span style=\"display:flex;gap:6px;align-items:center;\"> <img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/alternate-methord-image.png\" width=\"26px\" /> <strong><u style=\"font-size:21px;\">Alternate Method</u></strong> </span>\n\n<p><strong>Given:</strong></p>\n\n<p>Total items = 87, total money = \u20b9785</p>\n\n<p><strong>Let:</strong></p>\n\n<p>Burgers = x, Drinks = y</p>\n\n<p><strong>Equations:</strong></p>\n\n<p>x + y = 87 ...(1)</p>\n\n<p>15x + 5y = 785 ...(2)</p>\n\n<p><strong>Calculation:</strong></p>\n\n<p>&rArr; Divide (2) by 5:</p>\n\n<p>3x + y = 157 ...(3)</p>\n\n<p>&rArr; Subtract (1) from (3):</p>\n\n<p>2x = 70 &rArr; x = 35</p>\n\n<p>&rArr; Substitute in (1):</p>\n\n<p>y = 87 &minus; 35 = 52</p>\n\n<p><strong>&there4; Number of soft drinks = 52.</strong></p>\n\n<p><span style=\"display:flex;gap:6px;align-items:center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/additional-information-image.png\" width=\"26px\" /> <strong><u style=\"font-size:21px;\">Additional Information</u></strong> </span></p>\n\n<p style=\"margin:8px 0 2px 0;font-weight:700;\">Linear Equations</p>\n\n<p style=\"margin:0 0 8px 0;\">Used when two variables and two conditions are given</p>\n\n<p style=\"margin:8px 0 2px 0;font-weight:700;\">Elimination Method</p>\n\n<p style=\"margin:0 0 8px 0;\">Subtract equations to remove one variable quickly</p>\n\n<p style=\"margin:8px 0 2px 0;font-weight:700;\">Tip</p>\n\n<p style=\"margin:0 0 8px 0;\">Simplify coefficients first (divide by 5 here)</p>\n", "pos": 0, "neg": 0}, {"n": 5, "si": 0, "text": "Find the value of y, satisfying 26 &times; 5 &times; 715 &divide; <span class=\"math-tex\">\\(\\sqrt{3025}\\)</span> = y + 913", "comp": "", "opts": ["771", "780", "777", "772"], "cidx": 2, "sol": "<span style=\"display:flex;gap:6px;align-items:center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/shortcut-trick-image.png\" width=\"26px\" /> <u style=\"font-size:21px;font-weight:700;\">Shortcut Trick</u> </span>\n\n<p>&radic;3025 = 55</p>\n\n<p>&rArr; 26 &times; 5 &times; 715 &divide; 55</p>\n\n<p>715 &divide; 55 = 13</p>\n\n<p>&rArr; 26 &times; 5 &times; 13 = 1690</p>\n\n<p>1690 = y + 913</p>\n\n<p>&rArr; y = 1690 &minus; 913 = 777</p>\n\n<p><strong>&there4; Answer = 777</strong></p>\n<span style=\"display:flex;gap:6px;align-items:center;\"> <img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/alternate-methord-image.png\" width=\"26px\" /> <strong><u style=\"font-size:21px;\">Alternate Method</u></strong> </span>\n\n<p><strong>Given:</strong></p>\n\n<p>26 &times; 5 &times; 715 &divide; &radic;3025 = y + 913</p>\n\n<p><strong>Calculation:</strong></p>\n\n<p>&rArr; &radic;3025 = 55</p>\n\n<p>&rArr; Substitute:</p>\n\n<p>26 &times; 5 &times; 715 &divide; 55 = y + 913</p>\n\n<p>&rArr; Simplify:</p>\n\n<p>715 &divide; 55 = 13</p>\n\n<p>&rArr; 26 &times; 5 &times; 13 = 1690</p>\n\n<p>&rArr; 1690 = y + 913</p>\n\n<p>&rArr; y = 1690 &minus; 913 = 777</p>\n\n<p><strong>&there4; The correct answer is 777.</strong></p>\n\n<p><span style=\"display:flex;gap:6px;align-items:center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/additional-information-image.png\" width=\"26px\" /> <strong><u style=\"font-size:21px;\">Additional Information</u></strong> </span></p>\n\n<p style=\"margin:8px 0 2px 0;font-weight:700;\">Square Root Tip</p>\n\n<p style=\"margin:0 0 8px 0;\">3025 = 55&sup2;</p>\n\n<p style=\"margin:8px 0 2px 0;font-weight:700;\">Simplification Trick</p>\n\n<p style=\"margin:0 0 8px 0;\">Divide early to reduce calculations</p>\n\n<p style=\"margin:8px 0 2px 0;font-weight:700;\">Order of Operations</p>\n\n<p style=\"margin:0 0 8px 0;\">Follow multiplication and division left to right</p>\n", "pos": 0, "neg": 0}, {"n": 6, "si": 0, "text": "In an isosceles triangle ABC, the equal sides AB and AC are each 10 cm, and the base BC is 12 cm. Find the area of the triangle.", "comp": "", "opts": ["36 cm<sup>2</sup>", "40 cm<sup>2</sup>", "48 cm<sup>2</sup>", "45 cm<sup>2</sup>"], "cidx": 2, "sol": "<span style=\"display:flex;gap:6px;align-items:center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/shortcut-trick-image.png\" width=\"26px\" /> <u style=\"font-size:21px;font-weight:700;\">Shortcut Trick</u> </span>\n\n<p>Height splits base &rArr; 12/2 = 6</p>\n\n<p>Use Pythagoras:</p>\n\n<p>h = &radic;(10&sup2; &minus; 6&sup2;) = &radic;(100 &minus; 36) = &radic;64 = 8</p>\n\n<p>Area = (1/2) &times; base &times; height</p>\n\n<p>= (1/2) &times; 12 &times; 8 = 48</p>\n\n<p><strong>&there4; Answer = 48 cm&sup2;</strong></p>\n<span style=\"display:flex;gap:6px;align-items:center;\"> <img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/alternate-methord-image.png\" width=\"26px\" /> <strong><u style=\"font-size:21px;\">Alternate Method</u></strong> </span>\n\n<p><strong>Given:</strong></p>\n\n<p>AB = AC = 10 cm, BC = 12 cm</p>\n\n<p><strong>Concept used:</strong></p>\n\n<p>In an isosceles triangle, altitude bisects the base</p>\n\n<p><strong>Calculation:</strong></p>\n\n<p>&rArr; Half base = 12/2 = 6</p>\n\n<p>&rArr; Using Pythagoras:</p>\n\n<p>h&sup2; = 10&sup2; &minus; 6&sup2;</p>\n\n<p>h&sup2; = 100 &minus; 36 = 64</p>\n\n<p>h = 8 cm</p>\n\n<p>&rArr; Area = (1/2) &times; base &times; height</p>\n\n<p>&rArr; = (1/2) &times; 12 &times; 8 = 48 cm&sup2;</p>\n\n<p><strong>&there4; The correct answer is 48 cm&sup2;.</strong></p>\n\n<p><span style=\"display:flex;gap:6px;align-items:center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/additional-information-image.png\" width=\"26px\" /> <strong><u style=\"font-size:21px;\">Additional Information</u></strong> </span></p>\n\n<p style=\"margin:8px 0 2px 0;font-weight:700;\">Isosceles Property</p>\n\n<p style=\"margin:0 0 8px 0;\">Altitude divides base into two equal parts</p>\n\n<p style=\"margin:8px 0 2px 0;font-weight:700;\">Pythagoras Theorem</p>\n\n<p style=\"margin:0 0 8px 0;\">h&sup2; = hypotenuse&sup2; &minus; base&sup2;</p>\n\n<p style=\"margin:8px 0 2px 0;font-weight:700;\">Area Formula</p>\n\n<p style=\"margin:0 0 8px 0;\">Area = (1/2) &times; base &times; height</p>\n", "pos": 0, "neg": 0}, {"n": 7, "si": 0, "text": "By selling an article at <span class=\"math-tex\">\\(\\frac{4}{13}\\)</span> of its marked price, Hitesh incurs a loss of 30%. If he sells it at 60% of its marked price, then the profit percentage is", "comp": "", "opts": ["37.8%", "39.8%", "36.5%", "36.3%"], "cidx": 2, "sol": "<span style=\"display:flex;gap:6px;align-items:center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/shortcut-trick-image.png\" width=\"26px\" /> <u style=\"font-size:21px;font-weight:700;\">Shortcut Trick</u> </span>\n\n<p>Let Marked Price (MP) = 130</p>\n\n<p>SP\u2081 = (4/13) &times; 130 = 40</p>\n\n<p>Loss 30% &rArr; SP\u2081 = 70% of CP</p>\n\n<p>&rArr; CP = 40 / 0.7 = 400/7</p>\n\n<p>SP\u2082 = 60% of MP = 0.6 &times; 130 = 78</p>\n\n<p>Profit = 78 &minus; (400/7) = 146/7</p>\n\n<p>Profit % = [(146/7) &divide; (400/7)] &times; 100</p>\n\n<p>= (146 / 400) &times; 100 = 36.5%</p>\n\n<p><strong>&there4; Answer = 36.5%</strong></p>\n<span style=\"display:flex;gap:6px;align-items:center;\"> <img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/alternate-methord-image.png\" width=\"26px\" /> <strong><u style=\"font-size:21px;\">Alternate Method</u></strong> </span>\n\n<p><strong>Given:</strong></p>\n\n<p>Selling at (4/13) of MP gives 30% loss</p>\n\n<p>Selling at 60% of MP &rarr; find profit %</p>\n\n<p><strong>Formula used:</strong></p>\n\n<p>SP = CP &times; (1 &minus; loss/100), Profit % = (Profit/CP) &times; 100</p>\n\n<p><strong>Calculation:</strong></p>\n\n<p>&rArr; Let MP = 130</p>\n\n<p>&rArr; First SP = (4/13) &times; 130 = 40</p>\n\n<p>&rArr; 40 = 70% of CP &rArr; 40 = 0.7CP</p>\n\n<p>&rArr; CP = 400/7</p>\n\n<p>&rArr; Second SP = 60% of 130 = 78</p>\n\n<p>&rArr; Profit = 78 &minus; 400/7 = 146/7</p>\n\n<p>&rArr; Profit % = (146/7 &divide; 400/7) &times; 100</p>\n\n<p>&rArr; = (146/400) &times; 100 = 36.5%</p>\n\n<p><strong>&there4; The correct answer is 36.5%.</strong></p>\n\n<p><span style=\"display:flex;gap:6px;align-items:center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/additional-information-image.png\" width=\"26px\" /> <strong><u style=\"font-size:21px;\">Additional Information</u></strong> </span></p>\n\n<p style=\"margin:8px 0 2px 0;font-weight:700;\">LCM Trick</p>\n\n<p style=\"margin:0 0 8px 0;\">Take MP as multiple of denominator (13)</p>\n\n<p style=\"margin:8px 0 2px 0;font-weight:700;\">Loss Relation</p>\n\n<p style=\"margin:0 0 8px 0;\">SP = 70% of CP for 30% loss</p>\n\n<p style=\"margin:8px 0 2px 0;font-weight:700;\">Key Insight</p>\n\n<p style=\"margin:0 0 8px 0;\">Find CP first, then compute new profit</p>\n", "pos": 0, "neg": 0}, {"n": 8, "si": 0, "text": "The mean proportional of 18 and 128 is:", "comp": "", "opts": ["49", "51", "48", "50"], "cidx": 2, "sol": "<p style=\"color: rgb(33, 37, 41);\">Mean Proportional (MP) of a and b = \u221a(a \u00d7 b)</p>\n\n<p style=\"color: rgb(33, 37, 41);\">MP = \u221a(18 \u00d7 128)</p>\n\n<p style=\"color: rgb(33, 37, 41);\">MP = \u221a(2 \u00d7 9 \u00d7 2 \u00d7 64) = \u221a(4 \u00d7 9 \u00d7 64)</p>\n\n<p style=\"color: rgb(33, 37, 41);\">MP = 2 \u00d7 3 \u00d7 8 = 48</p>\n", "pos": 0, "neg": 0}, {"n": 9, "si": 0, "text": "Three positive integers, A, B, and C, satisfy the following conditions: HCF(A,B) = 12, HCF(B,C) = 18, HCF(A,C) = 6 and LCM(A,B,C) = 1080. If A = 12x, B = 36y, and C = 18z, where x, y, and z are pairwise coprime positive integers, then the minimum possible value of A + B + C is:", "comp": "", "opts": ["220", "216", "224", "222"], "cidx": 3, "sol": "<span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/shortcut-trick-image.png\" width=\"26px\" /> <u style=\"font-size: 21px; font-weight: 700; display: inline !important;\">Shortcut Trick</u></span>\n\n<p>LCM(A, B, C) = 1080 = 2<sup>3</sup> &times; 3<sup>3</sup> &times; 5.</p>\n\n<p>Since HCF(A, B) = 12, HCF(B, C) = 18, and HCF(A, C) = 6, the prime factors must be distributed such that x, y, and z are pairwise coprime.</p>\n\n<p>Testing x = 2, y = 3, z = 5 (all pairwise coprime):</p>\n\n<p>A = 12 &times; 2 = 24, B = 36 &times; 3 = 108, C = 18 &times; 5 = 90.</p>\n\n<p>Check: LCM(24, 108, 90) = 1080 and HCFs are correct. Sum = 24 + 108 + 90 = 222.</p>\n\n<p><strong>&there4; The correct answer is 222.</strong></p>\n\n<p><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/alternate-methord-image.png\" width=\"26px\" /><strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Alternate Method</u></span></strong></span></p>\n\n<p>Given:</p>\n\n<p>A = 12x, B = 36y, C = 18z</p>\n\n<p>HCF(A, B) = 12, HCF(B, C) = 18, HCF(A, C) = 6</p>\n\n<p>LCM(A, B, C) = 1080 = 2<sup>3</sup> &times; 3<sup>3</sup> &times; 5</p>\n\n<p>Formula used: LCM of numbers is the product of the highest powers of all prime factors involved.</p>\n<svg height=\"200\" style=\"display:block;margin:12px 0;background:#ffffff;border-radius:10px;border:1px solid #cccccc;\" viewbox=\"0 0 420 200\" width=\"420\" xmlns=\"http://www.w3.org/2000/svg\"> <rect fill=\"#ddeeff\" height=\"30\" stroke=\"#2255cc\" stroke-width=\"1.5\" width=\"100\" x=\"50\" y=\"40\"></rect> <text fill=\"#222222\" x=\"65\" y=\"60\">A = 12 &times; x</text> <rect fill=\"#ddeeff\" height=\"30\" stroke=\"#2255cc\" stroke-width=\"1.5\" width=\"100\" x=\"50\" y=\"80\"></rect> <text fill=\"#222222\" x=\"65\" y=\"100\">B = 36 &times; y</text> <rect fill=\"#ddeeff\" height=\"30\" stroke=\"#2255cc\" stroke-width=\"1.5\" width=\"100\" x=\"50\" y=\"120\"></rect> <text fill=\"#222222\" x=\"65\" y=\"140\">C = 18 &times; z</text> <text fill=\"#cc5500\" x=\"180\" y=\"60\">LCM Factor 2&sup3;</text> <path d=\"M 150 55 L 175 55\" fill=\"none\" marker-end=\"url(#arrow)\" stroke=\"#cc5500\" stroke-width=\"1\"></path> <text fill=\"#cc5500\" x=\"180\" y=\"100\">LCM Factor 3&sup3;</text> <path d=\"M 150 95 L 175 95\" fill=\"none\" marker-end=\"url(#arrow)\" stroke=\"#cc5500\" stroke-width=\"1\"></path> <text fill=\"#cc5500\" x=\"180\" y=\"140\">LCM Factor 5</text> <path d=\"M 150 135 L 175 135\" fill=\"none\" marker-end=\"url(#arrow)\" stroke=\"#cc5500\" stroke-width=\"1\"></path> <rect fill=\"#fff0cc\" height=\"60\" stroke=\"#cc5500\" stroke-width=\"1.5\" width=\"100\" x=\"300\" y=\"70\"></rect> <text fill=\"#222222\" x=\"308\" y=\"95\">Min Sum</text> <text fill=\"#2255cc\" font-weight=\"bold\" x=\"312\" y=\"115\">A+B+C = 222</text> </svg>\n\n<p>Prime factorization of constants:</p>\n\n<p>A = 2<sup>2</sup> &times; 3<sup>1</sup> &times; x</p>\n\n<p>B = 2<sup>2</sup> &times; 3<sup>2</sup> &times; y</p>\n\n<p>C = 2<sup>1</sup> &times; 3<sup>2</sup> &times; z</p>\n\n<p>To satisfy LCM = 2<sup>3</sup> &times; 3<sup>3</sup> &times; 5<sup>1</sup>:</p>\n\n<p>&rArr; max(2, 2, 1, v<sub>2</sub>(x), v<sub>2</sub>(y), v<sub>2</sub>(z)) = 3</p>\n\n<p>&rArr; max(1, 2, 2, v<sub>3</sub>(x), v<sub>3</sub>(y), v<sub>3</sub>(z)) = 3</p>\n\n<p>&rArr; max(v<sub>5</sub>(x), v<sub>5</sub>(y), v<sub>5</sub>(z)) = 1</p>\n\n<p>Using the pairwise coprime condition and HCF constraints:</p>\n\n<p>&rArr; For v<sub>2</sub> = 3, we can set x = 2 (since A already has 2<sup>2</sup>, 12 &times; 2 = 24 has 2<sup>3</sup>).</p>\n\n<p>&rArr; For v<sub>3</sub> = 3, we can set y = 3 (since B already has 3<sup>2</sup>, 36 &times; 3 = 108 has 3<sup>3</sup>).</p>\n\n<p>&rArr; For v<sub>5</sub> = 1, we can set z = 5 (since C is 18 &times; 5 = 90).</p>\n\n<p>&rArr; (x, y, z) = (2, 3, 5) are pairwise coprime.</p>\n\n<p>&rArr; A = 12 &times; 2 = 24</p>\n\n<p>&rArr; B = 36 &times; 3 = 108</p>\n\n<p>&rArr; C = 18 &times; 5 = 90</p>\n\n<p>&rArr; A + B + C = 24 + 108 + 90 = 222.</p>\n\n<p><strong>&there4; The correct answer is 222.</strong></p>\n\n<p><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/additional-information-image.png\" width=\"26px\" /><strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Additional Information</u></span></strong></span></p>\n\n<p style=\"margin:8px 0 2px 0;font-weight:700;color:#222222;\">LCM and HCF Relationship</p>\n\n<p style=\"margin:0 0 8px 0;color:#444444;\">For any three numbers A, B, and C, LCM(A, B, C) &times; HCF(A, B) &times; HCF(B, C) &times; HCF(A, C) is not necessarily equal to A &times; B &times; C &times; HCF(A, B, C), unlike the case for two numbers.</p>\n\n<p style=\"margin:8px 0 2px 0;font-weight:700;color:#222222;\">Pairwise Coprime Integers</p>\n\n<p style=\"margin:0 0 8px 0;color:#444444;\">A set of integers is pairwise coprime if the HCF of every possible pair in the set is 1. If HCF(x, y) = 1, HCF(y, z) = 1, and HCF(x, z) = 1, then LCM(x, y, z) = x &times; y &times; z.</p>\n\n<p style=\"margin:8px 0 2px 0;font-weight:700;color:#222222;\">Prime Power in LCM</p>\n\n<p style=\"margin:0 0 8px 0;color:#444444;\">The exponent of a prime p in the LCM of a set of numbers is the maximum of the exponents of p in the prime factorizations of those numbers.</p>\n", "pos": 0, "neg": 0}, {"n": 10, "si": 0, "text": "If a and b, b &gt; a, are the roots of the equation 6x<sup>2</sup>&nbsp;+ 1x - 2 = 0, then what is the value of (2a + 3b)?", "comp": "", "opts": ["<span class=\"math-tex\">\\(\\frac{3}{2}\\)</span>", "<span class=\"math-tex\">\\(\\frac{1}{8}\\)</span>", "<span class=\"math-tex\">\\(\\frac{4}{13}\\)</span>", "<span class=\"math-tex\">\\(\\frac{1}{6}\\)</span>"], "cidx": 3, "sol": "<span style=\"display:flex;gap:6px;align-items:center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/shortcut-trick-image.png\" width=\"26px\" /> <u style=\"font-size:21px;font-weight:700;\">Shortcut Trick</u> </span>\n\n<p>Equation: 6x&sup2; + x &minus; 2 = 0</p>\n\n<p>Factorize: (3x + 2)(2x &minus; 1) = 0</p>\n\n<p>Roots: x = -2/3, 1/2</p>\n\n<p>b &gt; a &rArr; a = -2/3, b = 1/2</p>\n\n<p>2a + 3b = 2(-2/3) + 3(1/2)</p>\n\n<p>= -4/3 + 3/2 = (-8 + 9)/6 = 1/6</p>\n\n<p><strong>&there4; Answer = 1/6</strong></p>\n<span style=\"display:flex;gap:6px;align-items:center;\"> <img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/alternate-methord-image.png\" width=\"26px\" /> <strong><u style=\"font-size:21px;\">Alternate Method</u></strong> </span>\n\n<p><strong>Given:</strong></p>\n\n<p>6x&sup2; + x &minus; 2 = 0</p>\n\n<p><strong>Formula used:</strong></p>\n\n<p>Quadratic formula: x = [-b &plusmn; &radic;(b&sup2; &minus; 4ac)] / 2a</p>\n\n<p><strong>Calculation:</strong></p>\n\n<p>&rArr; a = 6, b = 1, c = &minus;2</p>\n\n<p>&rArr; Discriminant = 1 + 48 = 49</p>\n\n<p>&rArr; Roots = [-1 &plusmn; 7] / 12</p>\n\n<p>&rArr; x = (6/12) = 1/2, x = (-8/12) = -2/3</p>\n\n<p>&rArr; a = -2/3, b = 1/2</p>\n\n<p>&rArr; 2a + 3b = 2(-2/3) + 3(1/2)</p>\n\n<p>&rArr; = -4/3 + 3/2 = 1/6</p>\n\n<p><strong>&there4; The correct answer is 1/6.</strong></p>\n\n<p><span style=\"display:flex;gap:6px;align-items:center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/additional-information-image.png\" width=\"26px\" /> <strong><u style=\"font-size:21px;\">Additional Information</u></strong> </span></p>\n\n<p style=\"margin:8px 0 2px 0;font-weight:700;\">Root Identification</p>\n\n<p style=\"margin:0 0 8px 0;\">Assign smaller root to a and larger to b</p>\n\n<p style=\"margin:8px 0 2px 0;font-weight:700;\">Factorization Tip</p>\n\n<p style=\"margin:0 0 8px 0;\">Split middle term for quick solving</p>\n\n<p style=\"margin:8px 0 2px 0;font-weight:700;\">Accuracy</p>\n\n<p style=\"margin:0 0 8px 0;\">Convert to common denominator carefully</p>\n", "pos": 0, "neg": 0}, {"n": 11, "si": 0, "text": "The radius of a right circular cone is increased by 8% and slant height is decreased by 15%. Find the percentage change in curved surface area of the cone.", "comp": "", "opts": ["decreases by 11.5%", "decreases by 7%", "decreases by 8.2%", "increases by 7%"], "cidx": 2, "sol": "<span style=\"display:flex;gap:6px;align-items:center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/shortcut-trick-image.png\" width=\"26px\" /> <u style=\"font-size:21px;font-weight:700;\">Shortcut Trick</u> </span>\n\n<p>CSA = &pi;rl</p>\n\n<p>r &uarr; 8% &rArr; &times;1.08</p>\n\n<p>l &darr; 15% &rArr; &times;0.85</p>\n\n<p>New CSA factor = 1.08 &times; 0.85 = 0.918</p>\n\n<p>Change = (0.918 &minus; 1) &times; 100 = &minus;8.2%</p>\n\n<p><strong>&there4; Answer = 8.2% decrease</strong></p>\n<span style=\"display:flex;gap:6px;align-items:center;\"> <img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/alternate-methord-image.png\" width=\"26px\" /> <strong><u style=\"font-size:21px;\">Alternate Method</u></strong> </span>\n\n<p><strong>Given:</strong></p>\n\n<p>Radius increases by 8%, slant height decreases by 15%</p>\n\n<p><strong>Formula used:</strong></p>\n\n<p>Curved Surface Area (CSA) = &pi;rl</p>\n\n<p><strong>Calculation:</strong></p>\n\n<p>&rArr; Let original CSA = &pi;rl</p>\n\n<p>&rArr; New radius = 1.08r</p>\n\n<p>&rArr; New slant height = 0.85l</p>\n\n<p>&rArr; New CSA = &pi; &times; (1.08r) &times; (0.85l)</p>\n\n<p>&rArr; = 0.918 &times; &pi;rl</p>\n\n<p>&rArr; Percentage change = (0.918 &minus; 1) &times; 100</p>\n\n<p>&rArr; = &minus;8.2%</p>\n\n<p><strong>&there4; The correct answer is 8.2% decrease.</strong></p>\n\n<p><span style=\"display:flex;gap:6px;align-items:center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/additional-information-image.png\" width=\"26px\" /> <strong><u style=\"font-size:21px;\">Additional Information</u></strong> </span></p>\n\n<p style=\"margin:8px 0 2px 0;font-weight:700;\">Product Rule</p>\n\n<p style=\"margin:0 0 8px 0;\">If two quantities change, multiply their factors</p>\n\n<p style=\"margin:8px 0 2px 0;font-weight:700;\">Quick Method</p>\n\n<p style=\"margin:0 0 8px 0;\">(1 + a)(1 &minus; b) &minus; 1</p>\n\n<p style=\"margin:8px 0 2px 0;font-weight:700;\">Tip</p>\n\n<p style=\"margin:0 0 8px 0;\">Convert % to decimals before multiplying</p>\n", "pos": 0, "neg": 0}, {"n": 12, "si": 0, "text": "A trader marks an article at a certain price and offers a 20% discount on it. Additionally, for every 120 articles purchased, he gives 3 more articles free of cost. If his overall profit on the transaction is 28%, find the percentage by which the marked price of an article exceeds its cost price. Assume the customer pays for only 120 articles.", "comp": "", "opts": ["68%", "72%", "60%", "64%"], "cidx": 3, "sol": "<span style=\"display:flex;gap:6px;align-items:center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/shortcut-trick-image.png\" width=\"26px\" /> <u style=\"font-size:21px;font-weight:700;\">Shortcut Trick</u> </span>\n\n<p>Let CP per article = 100</p>\n\n<p>Total CP for 123 articles = 12300</p>\n\n<p>Profit = 28% &rArr; Total SP = 12300 &times; 1.28 = 15744</p>\n\n<p>Customer pays for 120 articles after 20% discount</p>\n\n<p>&rArr; SP per article = 15744 &divide; 120 = 131.2</p>\n\n<p>Marked Price (MP) per article = 131.2 &divide; 0.8 = 164</p>\n\n<p>Increase over CP = 164 &minus; 100 = 64%</p>\n\n<p><strong>&there4; Answer = 64%</strong></p>\n<span style=\"display:flex;gap:6px;align-items:center;\"> <img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/alternate-methord-image.png\" width=\"26px\" /> <strong><u style=\"font-size:21px;\">Alternate Method</u></strong> </span>\n\n<p><strong>Given:</strong></p>\n\n<p>20% discount, 3 free on 120, profit = 28%</p>\n\n<p><strong>Assume:</strong></p>\n\n<p>CP per article = 100</p>\n\n<p><strong>Calculation:</strong></p>\n\n<p>&rArr; Total articles given = 120 + 3 = 123</p>\n\n<p>&rArr; Total CP = 123 &times; 100 = 12300</p>\n\n<p>&rArr; Profit = 28%</p>\n\n<p>&rArr; Total SP = 12300 &times; 1.28 = 15744</p>\n\n<p>&rArr; Customer pays for 120 articles</p>\n\n<p>&rArr; Effective SP per article = 15744 &divide; 120 = 131.2</p>\n\n<p>&rArr; After 20% discount:</p>\n\n<p>SP = 0.8 &times; MP</p>\n\n<p>&rArr; MP = 131.2 &divide; 0.8 = 164</p>\n\n<p>&rArr; CP = 100</p>\n\n<p>&rArr; Increase = (164 &minus; 100)% = 64%</p>\n\n<p><strong>&there4; The marked price exceeds cost price by 64%.</strong></p>\n\n<p><span style=\"display:flex;gap:6px;align-items:center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/additional-information-image.png\" width=\"26px\" /> <strong><u style=\"font-size:21px;\">Additional Information</u></strong> </span></p>\n\n<p style=\"margin:8px 0 2px 0;font-weight:700;\">Free Item Trick</p>\n\n<p style=\"margin:0 0 8px 0;\">Include free items in cost, not in selling count</p>\n\n<p style=\"margin:8px 0 2px 0;font-weight:700;\">Discount Relation</p>\n\n<p style=\"margin:0 0 8px 0;\">SP = MP &times; (1 &minus; discount)</p>\n\n<p style=\"margin:8px 0 2px 0;font-weight:700;\">Strategy</p>\n\n<p style=\"margin:0 0 8px 0;\">Assume CP = 100 for easy calculation</p>\n", "pos": 0, "neg": 0}, {"n": 13, "si": 0, "text": "P and Q can complete a piece of work in 14 days and 19 days, respectively. They work on alternate days, beginning with P. The whole work will be completed in:", "comp": "", "opts": ["<span class=\"math-tex\">\\(16\\frac{2}{19}\\)</span> days", "18<span class=\"math-tex\">\\(\\frac{3}{19}\\)</span> days", "14<span class=\"math-tex\">\\(\\frac{1}{19}\\)</span> days", "12<span class=\"math-tex\">\\(\\frac{4}{19}\\)</span> days"], "cidx": 0, "sol": "<span style=\"display:flex;gap:6px;align-items:center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/shortcut-trick-image.png\" width=\"26px\" /> <u style=\"font-size:21px;font-weight:700;\">Shortcut Trick</u> </span>\n\n<p>P&rsquo;s 1 day work = 1/14</p>\n\n<p>Q&rsquo;s 1 day work = 1/19</p>\n\n<p>In 2 days = 1/14 + 1/19 = 33/266</p>\n\n<p>In 16 days = 264/266</p>\n\n<p>Remaining = 2/266 = 1/133</p>\n\n<p>Extra time by P = 14/133 = 2/19</p>\n\n<p><strong>&there4; Answer = <span class=\"math-tex\">\\(16\\frac{2}{19}\\)</span> days</strong></p>\n<span style=\"display:flex;gap:6px;align-items:center;\"> <img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/alternate-methord-image.png\" width=\"26px\" /> <strong><u style=\"font-size:21px;\">Alternate Method</u></strong> </span>\n\n<p><strong>Given:</strong></p>\n\n<p>P = 14 days, Q = 19 days</p>\n<!-- TABLE ONLY FOR LCM WORK -->\n\n<table border=\"1\" cellpadding=\"6\" cellspacing=\"0\" style=\"border-collapse:collapse;text-align:center;margin-top:10px;\">\n\t<tbody>\n\t\t<tr>\n\t\t\t<th>Day</th>\n\t\t\t<th>Worker</th>\n\t\t\t<th>Work Done</th>\n\t\t\t<th>Total Work</th>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>P</td>\n\t\t\t<td>19</td>\n\t\t\t<td>19</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>Q</td>\n\t\t\t<td>14</td>\n\t\t\t<td>33</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>After 16 days</td>\n\t\t\t<td>8 cycles</td>\n\t\t\t<td>-</td>\n\t\t\t<td>264</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>Remaining</td>\n\t\t\t<td>-</td>\n\t\t\t<td>-</td>\n\t\t\t<td>2</td>\n\t\t</tr>\n\t</tbody>\n</table>\n\n<p><strong>Calculation:</strong></p>\n\n<p>Take LCM of 14 and 19 = 266 units.</p>\n\n<p>P does 19 units/day and Q does 14 units/day.</p>\n\n<p>In 2 days, total work done = 33 units.</p>\n\n<p>In 16 days (8 cycles), total work = 264 units.</p>\n\n<p>Remaining work = 2 units.</p>\n\n<p>Next turn is P, so time taken = 2/19 day.</p>\n\n<p><strong>Total Time = <span class=\"math-tex\">\\(16\\frac{2}{19}\\)</span> days</strong></p>\n\n<p><strong>&there4; The correct answer is <span class=\"math-tex\">\\(16\\frac{2}{19}\\)</span> days.</strong></p>\n\n<p><span style=\"display:flex;gap:6px;align-items:center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/additional-information-image.png\" width=\"26px\" /> <strong><u style=\"font-size:21px;\">Additional Information</u></strong> </span></p>\n\n<p style=\"margin:8px 0 2px 0;font-weight:700;\">Alternate Work Concept</p>\n\n<p style=\"margin:0 0 8px 0;\">Work is calculated in cycles (P + Q = 2 days)</p>\n\n<p style=\"margin:8px 0 2px 0;font-weight:700;\">LCM Method</p>\n\n<p style=\"margin:0 0 8px 0;\">Assume total work = LCM of individual times</p>\n\n<p style=\"margin:8px 0 2px 0;font-weight:700;\">Key Insight</p>\n\n<p style=\"margin:0 0 8px 0;\">After full cycles, check whose turn comes next</p>\n\n<p style=\"margin:8px 0 2px 0;font-weight:700;\">Exam Tip</p>\n\n<p style=\"margin:0 0 8px 0;\">Always convert final answer into mixed fraction if required</p>\n", "pos": 0, "neg": 0}, {"n": 14, "si": 0, "text": "At what rate per annum will a sum of money become five times itself in 6 years under simple interest?", "comp": "", "opts": ["<span class=\"math-tex\">\\(33\\frac{1}{3}\\%\\)</span>", "<span class=\"math-tex\">\\(64\\frac{2}{3}\\%\\)</span>", "<span class=\"math-tex\">\\(66\\frac{2}{3}\\%\\)</span>", "<span class=\"math-tex\">\\(68\\frac{1}{3}\\%\\)</span>"], "cidx": 2, "sol": "<span style=\"display:flex;gap:6px;align-items:center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/shortcut-trick-image.png\" width=\"26px\" /> <u style=\"font-size:21px;font-weight:700;\">Shortcut Trick</u> </span>\n\n<p>Amount = 5 &times; Principal &rArr; SI = 4P</p>\n\n<p>SI = (P &times; R &times; T) / 100</p>\n\n<p>&rArr; 4P = (P &times; R &times; 6) / 100</p>\n\n<p>&rArr; 4 = (6R) / 100</p>\n\n<p>&rArr; R = (4 &times; 100) / 6 = <span class=\"math-tex\">\\(66\\frac{2}{3}\\%\\)</span></p>\n\n<p><strong>&there4; Answer = <span class=\"math-tex\">\\(66\\frac{2}{3}\\%\\)</span></strong></p>\n<span style=\"display:flex;gap:6px;align-items:center;\"> <img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/alternate-methord-image.png\" width=\"26px\" /> <strong><u style=\"font-size:21px;\">Alternate Method</u></strong> </span>\n\n<p><strong>Given:</strong></p>\n\n<p>Amount becomes 5 times in 6 years</p>\n\n<p><strong>Formula used:</strong></p>\n\n<p>SI = (P &times; R &times; T) / 100</p>\n\n<p><strong>Calculation:</strong></p>\n\n<p>&rArr; Amount = P + SI = 5P</p>\n\n<p>&rArr; SI = 4P</p>\n\n<p>&rArr; Substitute:</p>\n\n<p>4P = (P &times; R &times; 6) / 100</p>\n\n<p>&rArr; Cancel P:</p>\n\n<p>4 = (6R) / 100</p>\n\n<p>&rArr; R = (4 &times; 100) / 6</p>\n\n<p>&rArr; = <span class=\"math-tex\">\\(66\\frac{2}{3}\\%\\)</span></p>\n\n<p><strong>&there4; The required rate is<span class=\"math-tex\">\\(66\\frac{2}{3}\\%\\)</span>&nbsp;per annum.</strong></p>\n\n<p><span style=\"display:flex;gap:6px;align-items:center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/additional-information-image.png\" width=\"26px\" /> <strong><u style=\"font-size:21px;\">Additional Information</u></strong> </span></p>\n\n<p style=\"margin:8px 0 2px 0;font-weight:700;\">Simple Interest Concept</p>\n\n<p style=\"margin:0 0 8px 0;\">SI = Amount &minus; Principal</p>\n\n<p style=\"margin:8px 0 2px 0;font-weight:700;\">Shortcut Insight</p>\n\n<p style=\"margin:0 0 8px 0;\">If amount = nP &rArr; SI = (n&minus;1)P</p>\n\n<p style=\"margin:8px 0 2px 0;font-weight:700;\">Tip</p>\n\n<p style=\"margin:0 0 8px 0;\">Cancel P early to simplify</p>\n", "pos": 0, "neg": 0}, {"n": 15, "si": 0, "text": "Simplify <span class=\"math-tex\">\\(\\left( 3.6 \\div \\frac{3}{5} \\right) + \\left( \\frac{7}{3} \\times \\frac{2.4}{1.4} \\right) - \\left( \\frac{5}{6} + \\frac{14}{12} \\right) \\)</span>.", "comp": "", "opts": ["7", "8", "9", "6"], "cidx": 1, "sol": "<span style=\"display:flex;gap:6px;align-items:center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/shortcut-trick-image.png\" width=\"26px\" /> <u style=\"font-size:21px;font-weight:700;\">Shortcut Trick</u> </span>\n\n<p>Convert decimals to fractions:</p>\n\n<p>3.6 = 18/5, 2.4 = 12/5, 1.4 = 7/5</p>\n\n<p>(18/5 &divide; 3/5) = (18/5 &times; 5/3) = 6</p>\n\n<p>(7/3 &times; (12/5 &divide; 7/5)) = (7/3 &times; 12/7) = 4</p>\n\n<p>(5/6 + 14/12) = (5/6 + 7/6) = 12/6 = 2</p>\n\n<p>Total = 6 + 4 &minus; 2 = 8</p>\n\n<p><strong>&there4; Answer = 8</strong></p>\n<span style=\"display:flex;gap:6px;align-items:center;\"> <img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/alternate-methord-image.png\" width=\"26px\" /> <strong><u style=\"font-size:21px;\">Alternate Method</u></strong> </span>\n\n<p><strong>Given:</strong></p>\n\n<p>(3.6 &divide; 3/5) + (7/3 &times; 2.4/1.4) &minus; (5/6 + 14/12)</p>\n\n<p><strong>Calculation:</strong></p>\n\n<p>Convert decimals into fractions:</p>\n\n<p>3.6 = 18/5, 2.4 = 12/5, 1.4 = 7/5</p>\n\n<p>&rArr; (18/5 &divide; 3/5) = 18/5 &times; 5/3 = 6</p>\n\n<p>&rArr; (7/3 &times; (12/5 &divide; 7/5))</p>\n\n<p>= 7/3 &times; (12/5 &times; 5/7) = 7/3 &times; 12/7 = 4</p>\n\n<p>&rArr; (5/6 + 14/12)</p>\n\n<p>= 5/6 + 7/6 = 12/6 = 2</p>\n\n<p>&rArr; Final value = 6 + 4 &minus; 2 = 8</p>\n\n<p><strong>&there4; The correct answer is 8.</strong></p>\n\n<p><span style=\"display:flex;gap:6px;align-items:center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/additional-information-image.png\" width=\"26px\" /> <strong><u style=\"font-size:21px;\">Additional Information</u></strong> </span></p>\n\n<p style=\"margin:8px 0 2px 0;font-weight:700;\">Decimal Conversion</p>\n\n<p style=\"margin:0 0 8px 0;\">Convert decimals to fractions for easier calculation</p>\n\n<p style=\"margin:8px 0 2px 0;font-weight:700;\">Division Rule</p>\n\n<p style=\"margin:0 0 8px 0;\">a &divide; b = a &times; (reciprocal of b)</p>\n\n<p style=\"margin:8px 0 2px 0;font-weight:700;\">Simplification Tip</p>\n\n<p style=\"margin:0 0 8px 0;\">Cancel common factors early</p>\n\n<p style=\"margin:8px 0 2px 0;font-weight:700;\">Order of Operations</p>\n\n<p style=\"margin:0 0 8px 0;\">Solve brackets first, then multiply/divide</p>\n", "pos": 0, "neg": 0}, {"n": 16, "si": 0, "text": "If the sum of all the external angles of a regular polygon is two-thirds of all its interior angles, then the number of sides of the polygon is equal to:", "comp": "", "opts": ["4", "6", "5", "7"], "cidx": 2, "sol": "<span style=\"display:flex;gap:6px;align-items:center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/shortcut-trick-image.png\" width=\"26px\" /> <u style=\"font-size:21px;font-weight:700;\">Shortcut Trick</u> </span>\n\n<p>Sum of exterior angles = 360&deg;</p>\n\n<p>Sum of interior angles = (n &minus; 2) &times; 180&deg;</p>\n\n<p>Given:</p>\n\n<p>360 = (2/3) &times; (n &minus; 2) &times; 180</p>\n\n<p>&rArr; 360 = 120(n &minus; 2)</p>\n\n<p>&rArr; 3 = n &minus; 2</p>\n\n<p>&rArr; n = 5</p>\n\n<p><strong>&there4; Answer = 5</strong></p>\n<span style=\"display:flex;gap:6px;align-items:center;\"> <img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/alternate-methord-image.png\" width=\"26px\" /> <strong><u style=\"font-size:21px;\">Alternate Method</u></strong> </span>\n\n<p><strong>Given:</strong></p>\n\n<p>Sum of exterior angles = (2/3) of sum of interior angles</p>\n\n<p><strong>Formula used:</strong></p>\n\n<p>Sum of exterior angles = 360&deg;</p>\n\n<p>Sum of interior angles = (n &minus; 2) &times; 180&deg;</p>\n\n<p><strong>Calculation:</strong></p>\n\n<p>&rArr; 360 = (2/3) &times; (n &minus; 2) &times; 180</p>\n\n<p>&rArr; 360 = 120(n &minus; 2)</p>\n\n<p>&rArr; Divide by 120:</p>\n\n<p>3 = n &minus; 2</p>\n\n<p>&rArr; n = 5</p>\n\n<p><strong>&there4; The number of sides = 5.</strong></p>\n\n<p><span style=\"display:flex;gap:6px;align-items:center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/additional-information-image.png\" width=\"26px\" /> <strong><u style=\"font-size:21px;\">Additional Information</u></strong> </span></p>\n\n<p style=\"margin:8px 0 2px 0;font-weight:700;\">Exterior Angle Sum</p>\n\n<p style=\"margin:0 0 8px 0;\">Always equals 360&deg; for any polygon</p>\n\n<p style=\"margin:8px 0 2px 0;font-weight:700;\">Interior Angle Sum</p>\n\n<p style=\"margin:0 0 8px 0;\">(n &minus; 2) &times; 180&deg;</p>\n\n<p style=\"margin:8px 0 2px 0;font-weight:700;\">Key Insight</p>\n\n<p style=\"margin:0 0 8px 0;\">Use given relation to form equation</p>\n\n<p style=\"margin:8px 0 2px 0;font-weight:700;\">Tip</p>\n\n<p style=\"margin:0 0 8px 0;\">Simplify constants first (360/120 = 3)</p>\n", "pos": 0, "neg": 0}, {"n": 17, "si": 0, "text": "Two trains running in opposite directions at 40 km/hr and 52 km/hr cross each other in 18 seconds . If one train is 250 m long, then find the length of the other train.", "comp": "", "opts": ["220 m", "200 m", "210 m", "190 m"], "cidx": 2, "sol": "<span style=\"display:flex;gap:6px;align-items:center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/shortcut-trick-image.png\" width=\"26px\" /> <u style=\"font-size:21px;font-weight:700;\">Shortcut Trick</u> </span>\n\n<p>Relative speed = 40 + 52 = 92 km/hr</p>\n\n<p>= 92 &times; (5/18) = 460/18 = 230/9 m/s</p>\n\n<p>Total distance = speed &times; time</p>\n\n<p>= (230/9) &times; 18 = 460 m</p>\n\n<p>Length of other train = 460 &minus; 250 = 210 m</p>\n\n<p><strong>&there4; Answer = 210 m</strong></p>\n<span style=\"display:flex;gap:6px;align-items:center;\"> <img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/alternate-methord-image.png\" width=\"26px\" /> <strong><u style=\"font-size:21px;\">Alternate Method</u></strong> </span>\n\n<p><strong>Given:</strong></p>\n\n<p>Speeds = 40 km/hr and 52 km/hr</p>\n\n<p>Time = 18 sec</p>\n\n<p>One train = 250 m</p>\n\n<p><strong>Formula used:</strong></p>\n\n<p>Distance = Relative speed &times; Time</p>\n\n<p><strong>Calculation:</strong></p>\n\n<p>&rArr; Relative speed = 40 + 52 = 92 km/hr</p>\n\n<p>&rArr; Convert to m/s:</p>\n\n<p>92 &times; (5/18) = 230/9 m/s</p>\n\n<p>&rArr; Total distance = (230/9) &times; 18</p>\n\n<p>&rArr; = 460 m</p>\n\n<p>&rArr; Total distance = sum of lengths</p>\n\n<p>&rArr; Length of other train = 460 &minus; 250 = 210 m</p>\n\n<p><strong>&there4; The correct answer is 210 m.</strong></p>\n\n<p><span style=\"display:flex;gap:6px;align-items:center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/additional-information-image.png\" width=\"26px\" /> <strong><u style=\"font-size:21px;\">Additional Information</u></strong> </span></p>\n\n<p style=\"margin:8px 0 2px 0;font-weight:700;\">Relative Speed</p>\n\n<p style=\"margin:0 0 8px 0;\">Opposite direction &rArr; speeds add</p>\n\n<p style=\"margin:8px 0 2px 0;font-weight:700;\">Unit Conversion</p>\n\n<p style=\"margin:0 0 8px 0;\">km/hr to m/s &rArr; multiply by 5/18</p>\n\n<p style=\"margin:8px 0 2px 0;font-weight:700;\">Train Concept</p>\n\n<p style=\"margin:0 0 8px 0;\">Crossing &rArr; total length = sum of both trains</p>\n", "pos": 0, "neg": 0}, {"n": 18, "si": 0, "text": "The average of first 13 multiples of 8 is:", "comp": "", "opts": ["56", "8", "13", "52"], "cidx": 0, "sol": "<span style=\"display:flex;gap:6px;align-items:center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/shortcut-trick-image.png\" width=\"26px\" /> <u style=\"font-size:21px;font-weight:700;\">Shortcut Trick</u> </span>\n\n<p>First 13 multiples of 8 form an AP</p>\n\n<p>First term = 8, Last term = 8 &times; 13 = 104</p>\n\n<p>Average = (First + Last) / 2</p>\n\n<p>= (8 + 104) / 2 = 112 / 2 = 56</p>\n\n<p><strong>&there4; Answer = 56</strong></p>\n<span style=\"display:flex;gap:6px;align-items:center;\"> <img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/alternate-methord-image.png\" width=\"26px\" /> <strong><u style=\"font-size:21px;\">Alternate Method</u></strong> </span>\n\n<p><strong>Given:</strong></p>\n\n<p>First 13 multiples of 8</p>\n\n<p><strong>Formula used:</strong></p>\n\n<p>Average of AP = (First term + Last term) / 2</p>\n\n<p><strong>Calculation:</strong></p>\n\n<p>&rArr; Sequence: 8, 16, 24, ..., 104</p>\n\n<p>&rArr; First term = 8</p>\n\n<p>&rArr; Last term = 8 &times; 13 = 104</p>\n\n<p>&rArr; Average = (8 + 104) / 2</p>\n\n<p>&rArr; = 112 / 2 = 56</p>\n\n<p><strong>&there4; The correct answer is 56.</strong></p>\n\n<p><span style=\"display:flex;gap:6px;align-items:center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/additional-information-image.png\" width=\"26px\" /> <strong><u style=\"font-size:21px;\">Additional Information</u></strong> </span></p>\n\n<p style=\"margin:8px 0 2px 0;font-weight:700;\">Arithmetic Progression</p>\n\n<p style=\"margin:0 0 8px 0;\">Multiples form an AP with common difference</p>\n\n<p style=\"margin:8px 0 2px 0;font-weight:700;\">Quick Formula</p>\n\n<p style=\"margin:0 0 8px 0;\">Average = (first + last) / 2</p>\n\n<p style=\"margin:8px 0 2px 0;font-weight:700;\">Tip</p>\n\n<p style=\"margin:0 0 8px 0;\">No need to list all terms</p>\n", "pos": 0, "neg": 0}, {"n": 19, "si": 0, "text": "Let ABC and DEF be two congruent triangles such that &ang;A = &ang;D. If AC = DF = 6 cm, and DE = 5 cm, then find the length (in cm) of AB.", "comp": "", "opts": ["8", "5", "10", "6"], "cidx": 1, "sol": "<span style=\"display:flex;gap:6px;align-items:center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/shortcut-trick-image.png\" width=\"26px\" /> <u style=\"font-size:21px;font-weight:700;\">Shortcut Trick</u> </span>\n\n<p>Triangles ABC and DEF are congruent</p>\n\n<p>Given &ang;A = &ang;D &rArr; Correspondence: A &harr; D</p>\n\n<p>So sides correspond as:</p>\n\n<p>AC &harr; DF, AB &harr; DE</p>\n\n<p>Given DE = 5 cm</p>\n\n<p>&rArr; AB = 5 cm</p>\n\n<p><strong>&there4; Answer = 5 cm</strong></p>\n<span style=\"display:flex;gap:6px;align-items:center;\"> <img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/alternate-methord-image.png\" width=\"26px\" /> <strong><u style=\"font-size:21px;\">Alternate Method</u></strong> </span>\n\n<p><strong>Given:</strong></p>\n\n<p>ABC &cong; DEF, &ang;A = &ang;D</p>\n\n<p>AC = DF = 6 cm, DE = 5 cm</p>\n\n<p><strong>Concept used:</strong></p>\n\n<p>In congruent triangles, corresponding sides are equal</p>\n\n<p><strong>Calculation:</strong></p>\n\n<p>&rArr; From &ang;A = &ang;D, match vertices:</p>\n\n<p>A &harr; D, B &harr; E, C &harr; F</p>\n\n<p>&rArr; Therefore, corresponding sides:</p>\n\n<p>AB &harr; DE</p>\n\n<p>AC &harr; DF (given)</p>\n\n<p>&rArr; Since DE = 5 cm</p>\n\n<p>&rArr; AB = 5 cm</p>\n\n<p><strong>&there4; The correct answer is 5 cm.</strong></p>\n\n<p><span style=\"display:flex;gap:6px;align-items:center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/additional-information-image.png\" width=\"26px\" /> <strong><u style=\"font-size:21px;\">Additional Information</u></strong> </span></p>\n\n<p style=\"margin:8px 0 2px 0;font-weight:700;\">Congruent Triangles</p>\n\n<p style=\"margin:0 0 8px 0;\">All corresponding sides and angles are equal</p>\n\n<p style=\"margin:8px 0 2px 0;font-weight:700;\">Vertex Matching</p>\n\n<p style=\"margin:0 0 8px 0;\">Order of naming gives correspondence</p>\n\n<p style=\"margin:8px 0 2px 0;font-weight:700;\">Key Insight</p>\n\n<p style=\"margin:0 0 8px 0;\">Once mapping is known, directly equate sides</p>\n", "pos": 0, "neg": 0}, {"n": 20, "si": 0, "text": "The ages (in years) of patients in a clinic are recorded as follows: 15 , 18 , 21 , 21 , 23 , 25 , 28 , 30 , 35 , 40 , 45 , 50 , 55. Calculate the difference between the median age now and after removing the oldest patient (55 years) from the data set.", "comp": "", "opts": ["2.5 years", "1.75 years", "1.5 years", "1.25 years"], "cidx": 2, "sol": "<span style=\"display:flex;gap:6px;align-items:center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/shortcut-trick-image.png\" width=\"26px\" /> <u style=\"font-size:21px;font-weight:700;\">Shortcut Trick</u> </span>\n\n<p>Total values = 13 &rArr; Median = 7th value = 28</p>\n\n<p>After removing 55:</p>\n\n<p>Total = 12 &rArr; Median = average of 6th and 7th values</p>\n\n<p>= (25 + 28)/2 = 26.5</p>\n\n<p>Difference = 28 &minus; 26.5 = 1.5</p>\n\n<p><strong>&there4; Answer = 1.5 years</strong></p>\n<span style=\"display:flex;gap:6px;align-items:center;\"> <img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/alternate-methord-image.png\" width=\"26px\" /> <strong><u style=\"font-size:21px;\">Alternate Method</u></strong> </span>\n\n<p><strong>Given data:</strong></p>\n\n<p>15, 18, 21, 21, 23, 25, 28, 30, 35, 40, 45, 50, 55</p>\n\n<p><strong>Calculation:</strong></p>\n\n<p>&rArr; Number of observations = 13 (odd)</p>\n\n<p>&rArr; Median position = (13 + 1)/2 = 7th value</p>\n\n<p>&rArr; Median = 28</p>\n\n<p>&rArr; After removing 55:</p>\n\n<p>New observations = 12 (even)</p>\n\n<p>Median = average of 6th and 7th values</p>\n\n<p>= (25 + 28)/2 = 26.5</p>\n\n<p>&rArr; Difference = 28 &minus; 26.5 = 1.5</p>\n\n<p><strong>&there4; The correct answer is 1.5 years.</strong></p>\n\n<p><span style=\"display:flex;gap:6px;align-items:center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/additional-information-image.png\" width=\"26px\" /> <strong><u style=\"font-size:21px;\">Additional Information</u></strong> </span></p>\n\n<p style=\"margin:8px 0 2px 0;font-weight:700;\">Median (Odd)</p>\n\n<p style=\"margin:0 0 8px 0;\">Middle value = (n+1)/2 position</p>\n\n<p style=\"margin:8px 0 2px 0;font-weight:700;\">Median (Even)</p>\n\n<p style=\"margin:0 0 8px 0;\">Average of two middle values</p>\n\n<p style=\"margin:8px 0 2px 0;font-weight:700;\">Tip</p>\n\n<p style=\"margin:0 0 8px 0;\">Data must be arranged in order</p>\n", "pos": 0, "neg": 0}, {"n": 21, "si": 0, "text": "Which of the following statements is correct about the distance of the foot of the ladder from the wall? A 24 m long ladder is leaning against a wall. If the ladder makes an angle of 30<sup>o</sup> with the wall, what is the distance (in m) of the foot of the ladder from the wall?", "comp": "", "opts": ["<span class=\"math-tex\">\\(12\\sqrt{2}\\)</span>", "<span class=\"math-tex\">\\(\\frac{12}{\\sqrt{3}}\\)</span>", "12", "<span class=\"math-tex\">\\(12\\sqrt{3}\\)</span>"], "cidx": 2, "sol": "<span style=\"display:flex;gap:6px;align-items:center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/shortcut-trick-image.png\" width=\"26px\" /> <u style=\"font-size:21px;font-weight:700;\">Shortcut Trick</u> </span>\n\n<p>Ladder = 24 m (hypotenuse)</p>\n\n<p>Angle with wall = 30&deg; &rArr; angle with ground = 60&deg;</p>\n\n<p>Distance from wall = base = 24 &times; cos60&deg;</p>\n\n<p>= 24 &times; (1/2) = 12</p>\n\n<p><strong>&there4; Answer = 12 m</strong></p>\n<span style=\"display:flex;gap:6px;align-items:center;\"> <img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/alternate-methord-image.png\" width=\"26px\" /> <strong><u style=\"font-size:21px;\">Alternate Method</u></strong> </span>\n\n<p><strong>Given:</strong></p>\n\n<p>Ladder length = 24 m</p>\n\n<p>Angle with wall = 30&deg;</p>\n\n<p><strong>Concept used:</strong></p>\n\n<p>Right triangle trigonometry</p>\n\n<p><strong>Calculation:</strong></p>\n\n<p><img alt=\"\" src=\"//cdn.testbook.com/images/production/quesImages/qImage69eb66cde97cf427f11a993b.png\" /></p>\n\n<p>&rArr; Angle with ground = 90&deg; &minus; 30&deg; = 60&deg;</p>\n\n<p>&rArr; Using cosine:</p>\n\n<p>cos60&deg; = base / hypotenuse</p>\n\n<p>&rArr; 1/2 = base / 24</p>\n\n<p>&rArr; base = 12 m</p>\n\n<p><strong>&there4; The distance from the wall is 12 m.</strong></p>\n\n<p><span style=\"display:flex;gap:6px;align-items:center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/additional-information-image.png\" width=\"26px\" /> <strong><u style=\"font-size:21px;\">Additional Information</u></strong> </span></p>\n\n<p style=\"margin:8px 0 2px 0;font-weight:700;\">Complementary Angles</p>\n\n<p style=\"margin:0 0 8px 0;\">Angle with ground = 90&deg; &minus; angle with wall</p>\n\n<p style=\"margin:8px 0 2px 0;font-weight:700;\">Cosine Formula</p>\n\n<p style=\"margin:0 0 8px 0;\">cos&theta; = base / hypotenuse</p>\n\n<p style=\"margin:8px 0 2px 0;font-weight:700;\">Standard Value</p>\n\n<p style=\"margin:0 0 8px 0;\">cos60&deg; = 1/2</p>\n", "pos": 0, "neg": 0}, {"n": 22, "si": 0, "text": "If x<sup>4</sup>&nbsp;= 322 -&nbsp;<span class=\"math-tex\">\\(\\frac{1}{x^4}\\)</span>&nbsp;and x <u>&gt;</u>&nbsp;1, then the value of x<sup>3</sup>-<span class=\"math-tex\">\\(\\frac{1}{x^3}\\)</span>&nbsp;is:", "comp": "", "opts": ["76", "62", "72", "64"], "cidx": 0, "sol": "<span style=\"display:flex;gap:6px;align-items:center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/shortcut-trick-image.png\" width=\"26px\" /> <u style=\"font-size:21px;font-weight:700;\">Shortcut Trick</u> </span>\n\n<p>x\u2074 + 1/x\u2074 = 322</p>\n\n<p>(x&sup2; + 1/x&sup2;)&sup2; = x\u2074 + 1/x\u2074 + 2</p>\n\n<p>&rArr; (x&sup2; + 1/x&sup2;)&sup2; = 322 + 2 = 324</p>\n\n<p>&rArr; x&sup2; + 1/x&sup2; = 18</p>\n\n<p>(x &minus; 1/x)&sup2; = x&sup2; + 1/x&sup2; &minus; 2 = 18 &minus; 2 = 16</p>\n\n<p>&rArr; x &minus; 1/x = 4 (since x &gt; 1)</p>\n\n<p>x&sup3; &minus; 1/x&sup3; = (x &minus; 1/x)&sup3; + 3(x &minus; 1/x)</p>\n\n<p>= 4&sup3; + 3&times;4 = 64 + 12 = 76</p>\n\n<p><strong>&there4; Answer = 76</strong></p>\n<span style=\"display:flex;gap:6px;align-items:center;\"> <img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/alternate-methord-image.png\" width=\"26px\" /> <strong><u style=\"font-size:21px;\">Alternate Method</u></strong> </span>\n\n<p><strong>Given:</strong></p>\n\n<p>x\u2074 = 322 &minus; 1/x\u2074 &rArr; x\u2074 + 1/x\u2074 = 322</p>\n\n<p><strong>Formula used:</strong></p>\n\n<p>(a + b)&sup2; = a&sup2; + b&sup2; + 2ab</p>\n\n<p>(x &minus; 1/x)&sup3; = x&sup3; &minus; 1/x&sup3; &minus; 3(x &minus; 1/x)</p>\n\n<p><strong>Calculation:</strong></p>\n\n<p>&rArr; x\u2074 + 1/x\u2074 = 322</p>\n\n<p>&rArr; (x&sup2; + 1/x&sup2;)&sup2; = 322 + 2</p>\n\n<p>&rArr; = 324 &rArr; x&sup2; + 1/x&sup2; = 18</p>\n\n<p>&rArr; (x &minus; 1/x)&sup2; = 18 &minus; 2 = 16</p>\n\n<p>&rArr; x &minus; 1/x = 4 (since x &gt; 1)</p>\n\n<p>&rArr; x&sup3; &minus; 1/x&sup3; = (x &minus; 1/x)&sup3; + 3(x &minus; 1/x)</p>\n\n<p>&rArr; = 64 + 12 = 76</p>\n\n<p><strong>&there4; The correct answer is 76.</strong></p>\n\n<p><span style=\"display:flex;gap:6px;align-items:center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/additional-information-image.png\" width=\"26px\" /> <strong><u style=\"font-size:21px;\">Additional Information</u></strong> </span></p>\n\n<p style=\"margin:8px 0 2px 0;font-weight:700;\">Identity</p>\n\n<p style=\"margin:0 0 8px 0;\">(x&sup2; + 1/x&sup2;)&sup2; = x\u2074 + 1/x\u2074 + 2</p>\n\n<p style=\"margin:8px 0 2px 0;font-weight:700;\">Cube Identity</p>\n\n<p style=\"margin:0 0 8px 0;\">x&sup3; &minus; 1/x&sup3; = (x &minus; 1/x)&sup3; + 3(x &minus; 1/x)</p>\n\n<p style=\"margin:8px 0 2px 0;font-weight:700;\">Sign Selection</p>\n\n<p style=\"margin:0 0 8px 0;\">x &gt; 1 &rArr; take positive root</p>\n", "pos": 0, "neg": 0}, {"n": 23, "si": 0, "text": "The present ages of Ayushi and Anmol are in the ratio of 2 : 3 respectively. After 6 years the ratio of their ages will be 8 : 9. What is the positive difference (in years) in their present ages?", "comp": "", "opts": ["12", "19", "11", "1"], "cidx": 3, "sol": "<span style=\"display:flex;gap:6px;align-items:center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/shortcut-trick-image.png\" width=\"26px\" /> <u style=\"font-size:21px;font-weight:700;\">Shortcut Trick</u> </span>\n\n<p>Let ages = 2x, 3x</p>\n\n<p>After 6 years:</p>\n\n<p>(2x + 6)/(3x + 6) = 8/9</p>\n\n<p>&rArr; 9(2x + 6) = 8(3x + 6)</p>\n\n<p>&rArr; 18x + 54 = 24x + 48</p>\n\n<p>&rArr; 6 = 6x &rArr; x = 1</p>\n\n<p>Present ages = 2 and 3</p>\n\n<p>Difference = 1</p>\n\n<p><strong>&there4; Answer = 1 year</strong></p>\n<span style=\"display:flex;gap:6px;align-items:center;\"> <img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/alternate-methord-image.png\" width=\"26px\" /> <strong><u style=\"font-size:21px;\">Alternate Method</u></strong> </span>\n\n<p><strong>Given:</strong></p>\n\n<p>Present ratio = 2 : 3</p>\n\n<p>After 6 years ratio = 8 : 9</p>\n\n<p><strong>Calculation:</strong></p>\n\n<p><span style=\"font-weight: bolder;\">Let:</span></p>\n\n<p style=\"color: rgb(33, 37, 41);\">Ayushi = 2x, Anmol = 3x</p>\n\n<p>&rArr; After 6 years:</p>\n\n<p>(2x + 6)/(3x + 6) = 8/9</p>\n\n<p>&rArr; Cross multiply:</p>\n\n<p>9(2x + 6) = 8(3x + 6)</p>\n\n<p>&rArr; 18x + 54 = 24x + 48</p>\n\n<p>&rArr; 6 = 6x &rArr; x = 1</p>\n\n<p>&rArr; Present ages = 2, 3</p>\n\n<p>&rArr; Difference = 1 year</p>\n\n<p><strong>&there4; The correct answer is 1 year.</strong></p>\n\n<p><span style=\"display:flex;gap:6px;align-items:center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/additional-information-image.png\" width=\"26px\" /> <strong><u style=\"font-size:21px;\">Additional Information</u></strong> </span></p>\n\n<p style=\"margin:8px 0 2px 0;font-weight:700;\">Age Problems</p>\n\n<p style=\"margin:0 0 8px 0;\">Use variable method with ratios</p>\n\n<p style=\"margin:8px 0 2px 0;font-weight:700;\">Cross Multiplication</p>\n\n<p style=\"margin:0 0 8px 0;\">Useful for solving fractional equations</p>\n\n<p style=\"margin:8px 0 2px 0;font-weight:700;\">Tip</p>\n\n<p style=\"margin:0 0 8px 0;\">Always verify ratio after substitution</p>\n", "pos": 0, "neg": 0}, {"n": 24, "si": 0, "text": "100 men have provisions for 27 days. If 25 men have left, for how many days the same provisions would last for the remaining men?", "comp": "", "opts": ["38", "40", "34", "36"], "cidx": 3, "sol": "<span style=\"display:flex;gap:6px;align-items:center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/shortcut-trick-image.png\" width=\"26px\" /> <u style=\"font-size:21px;font-weight:700;\">Shortcut Trick</u> </span>\n\n<p>Total work (man-days) = 100 &times; 27 = 2700</p>\n\n<p>Remaining men = 100 &minus; 25 = 75</p>\n\n<p>Days = 2700 &divide; 75 = 36</p>\n\n<p><strong>&there4; Answer = 36 days</strong></p>\n<span style=\"display:flex;gap:6px;align-items:center;\"> <img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/alternate-methord-image.png\" width=\"26px\" /> <strong><u style=\"font-size:21px;\">Alternate Method</u></strong> </span>\n\n<p><strong>Given:</strong></p>\n\n<p>100 men &rarr; 27 days</p>\n\n<p>25 men left &rArr; 75 men remain</p>\n\n<p><strong>Concept used:</strong></p>\n\n<p>Men &times; Days = Constant</p>\n\n<p><strong>Calculation:</strong></p>\n\n<p>&rArr; Total work = 100 &times; 27 = 2700 man-days</p>\n\n<p>&rArr; Remaining men = 75</p>\n\n<p>&rArr; Required days = 2700 &divide; 75</p>\n\n<p>&rArr; = 36 days</p>\n\n<p><strong>&there4; The provisions will last for 36 days.</strong></p>\n\n<p><span style=\"display:flex;gap:6px;align-items:center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/additional-information-image.png\" width=\"26px\" /> <strong><u style=\"font-size:21px;\">Additional Information</u></strong> </span></p>\n\n<p style=\"margin:8px 0 2px 0;font-weight:700;\">Man-Days Concept</p>\n\n<p style=\"margin:0 0 8px 0;\">Total work = men &times; days remains constant</p>\n\n<p style=\"margin:8px 0 2px 0;font-weight:700;\">Inverse Relation</p>\n\n<p style=\"margin:0 0 8px 0;\">More men &rArr; fewer days, fewer men &rArr; more days</p>\n\n<p style=\"margin:8px 0 2px 0;font-weight:700;\">Shortcut Tip</p>\n\n<p style=\"margin:0 0 8px 0;\">Directly use product method</p>\n", "pos": 0, "neg": 0}, {"n": 25, "si": 0, "text": "Simplify: <span class=\"math-tex\">\\(\\frac{\\sqrt[3]{5832}}{\\sqrt[4]{256}} \\times \\frac{2}{54} \\times 54 \\)</span>", "comp": "", "opts": ["13", "9", "19", "11"], "cidx": 1, "sol": "<p><strong>Given:</strong></p>\n\n<p><span class=\"math-tex\">\\(\\frac{\\sqrt[3]{5832}}{\\sqrt[4]{256}} \\times \\frac{2}{54} \\times 54 \\)</span></p>\n\n<p><strong>Calculation:</strong></p>\n\n<p>We know that,&nbsp;<span class=\"math-tex\">\\(\\sqrt[3]{5832} = 18\\)</span>&nbsp;and&nbsp;<span class=\"math-tex\">\\(\\sqrt[4]{256} = 4\\)</span></p>\n\n<p><strong><span class=\"math-tex\">\\(\\frac{\\sqrt[3]{5832}}{\\sqrt[4]{256}} \\times \\frac{2}{54} \\times 54 \\)</span></strong></p>\n\n<p><strong>&rArr;&nbsp;</strong><span class=\"math-tex\">\\(\\frac{18}{4} \\times \\frac{2}{54} \\times 54\\)</span></p>\n\n<p><span style=\"font-weight: bolder;\">&rArr;&nbsp;</span><span class=\"math-tex\">\\(\\frac{18}{2}\\)</span></p>\n\n<p>&rArr; 9</p>\n\n<p><strong>&there4; The correct answer is 9.</strong></p>\n", "pos": 0, "neg": 0}, {"n": 26, "si": 0, "text": "Ajay has \u20b91404 with him. He divides this amount between his two sons, Prakash and Gopal, and asks them to invest their respective shares at a compound interest rate of 8% per annum, compounded annually. It is observed that Prakash&rsquo;s investment amounts to the same value after 18 years as Gopal&rsquo;s investment does after 19 years. How much (in \u20b9) did Ajay give to Gopal?", "comp": "", "opts": ["729", "675", "525", "829"], "cidx": 1, "sol": "<span style=\"display:flex;gap:6px;align-items:center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/shortcut-trick-image.png\" width=\"26px\" /><u style=\"font-size:21px;font-weight:700;display:inline!important;\">Shortcut Trick</u></span>\n\n<p style=\"color: rgb(33, 37, 41);\">&rArr; Let Prakash = P, Gopal = G</p>\n\n<p style=\"color: rgb(33, 37, 41);\">&rArr; P &times; (1.08)<span style=\"position: relative;  line-height: 0; vertical-align: baseline; top: -0.5em;font-size:10.5px;\">18</span>&nbsp;= G &times; (1.08)<span style=\"position: relative;  line-height: 0; vertical-align: baseline; top: -0.5em;font-size:10.5px;\">19</span></p>\n\n<p style=\"color: rgb(33, 37, 41);\">&rArr; Divide both sides by (1.08)<span style=\"position: relative;  line-height: 0; vertical-align: baseline; top: -0.5em;font-size:10.5px;\">18</span></p>\n\n<p style=\"color: rgb(33, 37, 41);\">&rArr; P = G &times; 1.08</p>\n\n<p style=\"color: rgb(33, 37, 41);\">&rArr; &rArr; P : G = 1.08 : 1 = 108 : 100 = 27 : 25</p>\n\n<p style=\"color: rgb(33, 37, 41);\">&rArr; Total parts = 27 + 25 = 52</p>\n\n<p style=\"color: rgb(33, 37, 41);\">&rArr; Gopal&#39;s share = (25 &divide; 52) &times; 1404</p>\n\n<p style=\"color: rgb(33, 37, 41);\">&rArr; = 25 &times; 27 = 675</p>\n\n<p><strong>&there4; Answer = 675</strong></p>\n<span style=\"display:flex;gap:6px;align-items:center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/alternate-methord-image.png\" width=\"26px\" /><strong><span style=\"vertical-align:middle;font-size:21px;\"><u>Alternate Method</u></span></strong></span>\n\n<p><strong>Given:</strong></p>\n\n<p>Total amount = 1404</p>\n\n<p><strong>Formula used:</strong></p>\n\n<p>Amount = P &times; (1 + r/100)<sup>n</sup></p>\n\n<p><strong>Calculation:</strong></p>\n\n<p>&rArr; Let Prakash = P, Gopal = G</p>\n\n<p>&rArr; P &times; (1.08)<sup>18</sup> = G &times; (1.08)<sup>19</sup></p>\n\n<p>&rArr; Divide both sides by (1.08)<sup>18</sup></p>\n\n<p>&rArr; P = G &times; 1.08</p>\n\n<p>&rArr; &rArr; P : G = 1.08 : 1 = 108 : 100 = 27 : 25</p>\n\n<p>&rArr; Total parts = 27 + 25 = 52</p>\n\n<p>&rArr; Gopal&#39;s share = (25 &divide; 52) &times; 1404</p>\n\n<p>&rArr; = 25 &times; 27 = 675</p>\n\n<p><strong>&there4; The correct answer is 675.</strong></p>\n\n<p><span style=\"display:flex;gap:6px;align-items:center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/additional-information-image.png\" width=\"26px\" /><strong><span style=\"vertical-align:middle;font-size:21px;\"><u>Additional Information</u></span></strong></span></p>\n\n<p style=\"margin:8px 0 2px 0;font-weight:700;color:#222222;\">Compound Interest Formula</p>\n\n<p style=\"margin:0 0 8px 0;color:#444444;\">A = P &times; (1 + r/100)<sup>n</sup></p>\n\n<p style=\"margin:8px 0 2px 0;font-weight:700;color:#222222;\">Ratio from CI</p>\n\n<p style=\"margin:0 0 8px 0;color:#444444;\">If amounts become equal, equate expressions and simplify powers</p>\n\n<p style=\"margin:8px 0 2px 0;font-weight:700;color:#222222;\">Simplification Trick</p>\n\n<p style=\"margin:0 0 8px 0;color:#444444;\">Cancel same bases to reduce exponent difference</p>\n\n<p style=\"margin:8px 0 2px 0;font-weight:700;color:#222222;\">Ratio Conversion</p>\n\n<p style=\"margin:0 0 8px 0;color:#444444;\">Convert decimals to ratio by multiplying appropriately (1.08 = 108/100)</p>\n", "pos": 0, "neg": 0}, {"n": 27, "si": 0, "text": "The population of a village was 2,90,000. It increased by 15% in the first year and increased by 30% in the second year. Its population after two years is ______.", "comp": "", "opts": ["4,33,550", "3,33,500", "3,77,000", "4,20,500"], "cidx": 0, "sol": "<span style=\"display:flex;gap:6px;align-items:center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/shortcut-trick-image.png\" width=\"26px\" /><u style=\"font-size:21px;font-weight:700;display:inline!important;\">Shortcut Trick</u></span>\n\n<p>Successive increase formula: Final = P &times; (1 + r\u2081/100) &times; (1 + r\u2082/100)</p>\n\n<p>&rArr; = 290000 &times; 1.15 &times; 1.30</p>\n\n<p>&rArr; = 290000 &times; 1.495</p>\n\n<p>&rArr; = 433550</p>\n\n<p><strong>&there4; Answer = 4,33,550</strong></p>\n<span style=\"display:flex;gap:6px;align-items:center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/alternate-methord-image.png\" width=\"26px\" /><strong><span style=\"vertical-align:middle;font-size:21px;\"><u>Alternate Method</u></span></strong></span>\n\n<p><strong>Given:</strong></p>\n\n<p>Initial population = 2,90,000</p>\n\n<p><strong>Formula used:</strong></p>\n\n<p>Final population = P &times; (1 + r/100)</p>\n\n<p><strong>Calculation:</strong></p>\n\n<p>&rArr; After 1st year = 290000 &times; 1.15 = 333500</p>\n\n<p>&rArr; After 2nd year = 333500 &times; 1.30</p>\n\n<p>&rArr; = 433550</p>\n\n<p><strong>&there4; The correct answer is 4,33,550.</strong></p>\n\n<p><span style=\"display:flex;gap:6px;align-items:center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/additional-information-image.png\" width=\"26px\" /><strong><span style=\"vertical-align:middle;font-size:21px;\"><u>Additional Information</u></span></strong></span></p>\n\n<p style=\"margin:8px 0 2px 0;font-weight:700;color:#222222;\">Successive Percentage Change</p>\n\n<p style=\"margin:0 0 8px 0;color:#444444;\">Final = P &times; (1 + a/100) &times; (1 + b/100)</p>\n\n<p style=\"margin:8px 0 2px 0;font-weight:700;color:#222222;\">Net Percentage Increase</p>\n\n<p style=\"margin:0 0 8px 0;color:#444444;\">Net % = a + b + (ab/100)</p>\n\n<p style=\"margin:8px 0 2px 0;font-weight:700;color:#222222;\">Application</p>\n\n<p style=\"margin:0 0 8px 0;color:#444444;\">Used in population growth, compound interest, and profit problems</p>\n\n<p style=\"margin:8px 0 2px 0;font-weight:700;color:#222222;\">Quick Trick</p>\n\n<p style=\"margin:0 0 8px 0;color:#444444;\">Multiply growth factors directly instead of calculating year by year</p>\n", "pos": 0, "neg": 0}, {"n": 28, "si": 0, "text": "If the mean of the following data is 35, find the value of X.\n<table>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>Class</td>\n\t\t\t<td>10-20</td>\n\t\t\t<td>20-30</td>\n\t\t\t<td>30-40</td>\n\t\t\t<td>40-50</td>\n\t\t\t<td>50-60</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>Frequency</td>\n\t\t\t<td>49</td>\n\t\t\t<td>33</td>\n\t\t\t<td>24</td>\n\t\t\t<td>21</td>\n\t\t\t<td>X</td>\n\t\t</tr>\n\t</tbody>\n</table>\n", "comp": "", "opts": ["48", "42", "55", "52"], "cidx": 2, "sol": "<span style=\"display:flex;gap:6px;align-items:center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/shortcut-trick-image.png\" width=\"26px\" /><u style=\"font-size:21px;font-weight:700;display:inline!important;\">Shortcut Trick</u></span>\n\n<p>Take assumed mean A = 35 (given mean makes it easiest).</p>\n\n<p>Class midpoints: 15, 25, 35, 45, 55 &rArr; deviations from 35: &minus;20, &minus;10, 0, +10, +20</p>\n\n<p>Multiply f &times; d and use &Sigma;fd = 0 (since mean = assumed mean)</p>\n\n<p>&minus;980 &minus; 330 + 0 + 210 + 20X = 0</p>\n\n<p><strong>&there4; Answer = 55</strong></p>\n<span style=\"display:flex;gap:6px;align-items:center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/alternate-methord-image.png\" width=\"26px\" /><strong><span style=\"vertical-align:middle;font-size:21px;\"><u>Alternate Method</u></span></strong></span>\n\n<p><strong>Given:</strong></p>\n\n<p>Mean = 35</p>\n\n<p><strong>Formula used:</strong></p>\n\n<p>Mean = (&Sigma; f&times;x) &divide; (&Sigma; f)</p>\n\n<p><strong>Calculation:</strong></p>\n\n<p>&rArr; Class midpoints: 15, 25, 35, 45, 55</p>\n\n<p>&rArr; &Sigma;f = 49 + 33 + 24 + 21 + X = 127 + X</p>\n\n<p>&rArr; &Sigma;(f&times;x) = (49&times;15) + (33&times;25) + (24&times;35) + (21&times;45) + (X&times;55)</p>\n\n<p>&rArr; = 735 + 825 + 840 + 945 + 55X</p>\n\n<p>&rArr; = 3345 + 55X</p>\n\n<p>&rArr; Mean = 35 &rArr; (3345 + 55X) &divide; (127 + X) = 35</p>\n\n<p>&rArr; 3345 + 55X = 35(127 + X)</p>\n\n<p>&rArr; 3345 + 55X = 4445 + 35X</p>\n\n<p>&rArr; 55X &minus; 35X = 4445 &minus; 3345</p>\n\n<p>&rArr; 20X = 1100</p>\n\n<p>&rArr; X = 55</p>\n\n<p><strong>&there4; The correct answer is 55.</strong></p>\n\n<p><span style=\"display:flex;gap:6px;align-items:center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/additional-information-image.png\" width=\"26px\" /><strong><span style=\"vertical-align:middle;font-size:21px;\"><u>Additional Information</u></span></strong></span></p>\n\n<p style=\"margin:8px 0 2px 0;font-weight:700;color:#222222;\">Mean of Grouped Data</p>\n\n<p style=\"margin:0 0 8px 0;color:#444444;\">Mean = &Sigma;(f&times;x) &divide; &Sigma;f, where x = class midpoint</p>\n\n<p style=\"margin:8px 0 2px 0;font-weight:700;color:#222222;\">Assumed Mean Method</p>\n\n<p style=\"margin:0 0 8px 0;color:#444444;\">Take a central value A and use deviations to simplify calculations</p>\n\n<p style=\"margin:8px 0 2px 0;font-weight:700;color:#222222;\">Shortcut Condition</p>\n\n<p style=\"margin:0 0 8px 0;color:#444444;\">If mean = assumed mean &rArr; &Sigma;fd = 0</p>\n\n<p style=\"margin:8px 0 2px 0;font-weight:700;color:#222222;\">Class Midpoint</p>\n\n<p style=\"margin:0 0 8px 0;color:#444444;\">Midpoint = (Lower limit + Upper limit) &divide; 2</p>\n", "pos": 0, "neg": 0}, {"n": 29, "si": 0, "text": "If A : B = 2 : 3, B : C = 4 : 3 and C : D = 6 : 7, then A : B : C : D is:", "comp": "", "opts": ["14 : 24 : 18 : 21", "16 : 22 : 18 : 21", "16 : 24 : 16 : 21", "16 : 24 : 18 : 21"], "cidx": 3, "sol": "<span style=\"display:flex;gap:6px;align-items:center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/shortcut-trick-image.png\" width=\"26px\" /><u style=\"font-size:21px;font-weight:700;display:inline!important;\">Shortcut Trick</u></span>\n\n<p>Match common terms stepwise (first B, then C).</p>\n\n<p>A : B = 2 : 3 and B : C = 4 : 3 &rArr; make B same using LCM(3,4)=12</p>\n\n<p>A : B = 8 : 12 and B : C = 12 : 9 &rArr; A : B : C = 8 : 12 : 9</p>\n\n<p>C : D = 6 : 7 &rArr; make C = 9 &rArr; multiply by 1.5 &rArr; D = 10.5</p>\n\n<p><strong>&there4; Answer = 16 : 24 : 18 : 21</strong></p>\n<span style=\"display:flex;gap:6px;align-items:center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/alternate-methord-image.png\" width=\"26px\" /><strong><span style=\"vertical-align:middle;font-size:21px;\"><u>Alternate Method</u></span></strong></span>\n\n<p><strong>Given:</strong></p>\n\n<p>A : B = 2 : 3, B : C = 4 : 3, C : D = 6 : 7</p>\n\n<p><strong>Formula used:</strong></p>\n\n<p>Equalize common terms and combine ratios</p>\n\n<p><strong>Calculation:</strong></p>\n\n<p>&rArr; A : B = 2 : 3 &rArr; multiply by 4 &rArr; 8 : 12</p>\n\n<p>&rArr; B : C = 4 : 3 &rArr; multiply by 3 &rArr; 12 : 9</p>\n\n<p>&rArr; So A : B : C = 8 : 12 : 9</p>\n\n<p>&rArr; C : D = 6 : 7 &rArr; multiply by 1.5 &rArr; 9 : 10.5</p>\n\n<p>&rArr; A : B : C : D = 8 : 12 : 9 : 10.5</p>\n\n<p>&rArr; Multiply all by 2 &rArr; 16 : 24 : 18 : 21</p>\n\n<p><strong>&there4; The correct answer is 16 : 24 : 18 : 21.</strong></p>\n\n<p><span style=\"display:flex;gap:6px;align-items:center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/additional-information-image.png\" width=\"26px\" /><strong><span style=\"vertical-align:middle;font-size:21px;\"><u>Additional Information</u></span></strong></span></p>\n\n<p style=\"margin:8px 0 2px 0;font-weight:700;color:#222222;\">Combining Ratios</p>\n\n<p style=\"margin:0 0 8px 0;color:#444444;\">If a : b and b : c are given, first equalize b, then combine &rArr; a : b : c</p>\n\n<p style=\"margin:8px 0 2px 0;font-weight:700;color:#222222;\">Scaling Ratios</p>\n\n<p style=\"margin:0 0 8px 0;color:#444444;\">Multiply or divide all terms by same number to remove fractions</p>\n\n<p style=\"margin:8px 0 2px 0;font-weight:700;color:#222222;\">LCM Method</p>\n\n<p style=\"margin:0 0 8px 0;color:#444444;\">Use LCM of common terms to quickly equalize ratios</p>\n\n<p style=\"margin:8px 0 2px 0;font-weight:700;color:#222222;\">Chain Ratio Concept</p>\n\n<p style=\"margin:0 0 8px 0;color:#444444;\">A : B : C : D is formed by linking consecutive ratios step by step</p>\n", "pos": 0, "neg": 0}, {"n": 30, "si": 0, "text": "If A&#39;s salary is 126% more than that of B, then by how much percent is B&#39;s salary less than that of A (correct to 2 decimal places)?", "comp": "", "opts": ["54.65%", "54.74%", "56.18%", "55.75%"], "cidx": 3, "sol": "<span style=\"display:flex;gap:6px;align-items:center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/shortcut-trick-image.png\" width=\"26px\" /><u style=\"font-size:21px;font-weight:700;display:inline!important;\">Shortcut Trick</u></span>\n\n<p>Use base value method for quick solving.</p>\n\n<p>Let B = 100 &rArr; A = 226 (since 126% more)</p>\n\n<p>Difference = 226 &minus; 100 = 126</p>\n\n<p>Percentage less = (126 &divide; 226) &times; 100</p>\n\n<p><strong>&there4; Answer = 55.75%</strong></p>\n<span style=\"display:flex;gap:6px;align-items:center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/alternate-methord-image.png\" width=\"26px\" /><strong><span style=\"vertical-align:middle;font-size:21px;\"><u>Alternate Method</u></span></strong></span>\n\n<p><strong>Given:</strong></p>\n\n<p>A&#39;s salary is 126% more than B</p>\n\n<p><strong>Formula used:</strong></p>\n\n<p>Percentage = (Difference &divide; A) &times; 100</p>\n\n<p><strong>Calculation:</strong></p>\n\n<p>&rArr; Let B = x</p>\n\n<p>&rArr; Then A = x + 1.26x = 2.26x</p>\n\n<p>&rArr; Difference = A &minus; B = 2.26x &minus; x = 1.26x</p>\n\n<p>&rArr; Required % = (1.26x &divide; 2.26x) &times; 100</p>\n\n<p>&rArr; = (1.26 &divide; 2.26) &times; 100</p>\n\n<p>&rArr; = 55.75%</p>\n\n<p><strong>&there4; The correct answer is 55.75%.</strong></p>\n\n<p><span style=\"display:flex;gap:6px;align-items:center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/additional-information-image.png\" width=\"26px\" /><strong><span style=\"vertical-align:middle;font-size:21px;\"><u>Additional Information</u></span></strong></span></p>\n\n<p style=\"margin:8px 0 2px 0;font-weight:700;color:#222222;\">Percentage Increase</p>\n\n<p style=\"margin:0 0 8px 0;color:#444444;\">If A is r% more than B &rArr; A = B &times; (1 + r/100)</p>\n\n<p style=\"margin:8px 0 2px 0;font-weight:700;color:#222222;\">Reverse Percentage</p>\n\n<p style=\"margin:0 0 8px 0;color:#444444;\">If A is r% more than B, then B is [r &divide; (100 + r)] &times; 100% less than A</p>\n\n<p style=\"margin:8px 0 2px 0;font-weight:700;color:#222222;\">Quick Formula</p>\n\n<p style=\"margin:0 0 8px 0;color:#444444;\">Required % = r &divide; (100 + r) &times; 100</p>\n\n<p style=\"margin:8px 0 2px 0;font-weight:700;color:#222222;\">Application Tip</p>\n\n<p style=\"margin:0 0 8px 0;color:#444444;\">Always take base = 100 for faster mental calculations</p>\n", "pos": 0, "neg": 0}];
+var SEC_NAMES  = ["Test"];
+var SEC_QNUMS  = [[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30]];
+var ANALYSIS   = {};   // attempt/rank stats from Testbook (may be empty)
+var TOTAL      = 30;
+var NUM_SECS   = SEC_NAMES.length;
+
+// State
+var answers   = {};  // qnum(str) -> optIdx or -1
+var marked    = {};  // qnum(str) -> bool
+var qTimes    = {};  // qnum(str) -> seconds spent
+var qVisited  = {};  // qnum(str) -> bool
+var submitted = false;
+var reattempt = true;
+
+var curQ   = 1;       // 1-based
+var curSec = 0;
+var curMode = 'attempt'; // 'attempt' | 'view'
+var solFilter = -1;   // -1 = all sections, else section index
+
+// timer
+var timerSecs = 126000;
+var timerInterval = null;
+var paused = false;
+var qStartTime = Date.now();
+
+// init
+Object.keys(Q_MAP).forEach(function(k){
+  answers[k] = -1;
+  marked[k]  = false;
+  qTimes[k]  = 0;
+  qVisited[k] = false;
+});
+
+// ══════════════════════════════════════════
+// BUILD DOM
+// ══════════════════════════════════════════
+function buildAll() {
+  buildSecTabs();
+  buildAttemptCards();
+  buildSidePanel();
+  buildSolQRow();
+  buildSolSecCircles();
+  buildViewCards();
+  goToQ(1);
+  startTimer();
+}
+
+function buildSecTabs() {
+  var t = document.getElementById('sec-tabs');
+  t.innerHTML = '';
+  SEC_NAMES.forEach(function(name, i) {
+    var b = document.createElement('button');
+    b.className = 'stab' + (i===0?' active':'');
+    b.textContent = name;
+    b.onclick = function(){ secTabClick(i); };
+    t.appendChild(b);
+  });
+}
+
+function buildAttemptCards() {
+  var body = document.getElementById('attempt-body');
+  body.innerHTML = '';
+  Q_DATA.forEach(function(q) {
+    var div = document.createElement('div');
+    div.className = 'qcard-attempt';
+    div.id = 'acard' + q.n;
+    div.innerHTML = buildAttemptCard(q);
+    body.appendChild(div);
+  });
+}
+
+function buildAttemptCard(q) {
+  var pos = q.pos || ''; var neg = q.neg || '';
+  var badges = '';
+  if(pos) badges += '<span class="badge-pos">+ ' + pos + '</span>';
+  if(neg) badges += '<span class="badge-neg">- ' + neg + '</span>';
+
+  var comp = q.comp ? '<div class="passage">' + q.comp + '</div>' : '';
+
+  var opts = '';
+  q.opts.forEach(function(ot, oi) {
+    opts += '<div class="opt-a" id="opta_' + q.n + '_' + oi + '" onclick="selectOpt(' + q.n + ',' + oi + ')">' +
+      '<span class="opt-num">' + (oi+1) + '.</span>' +
+      '<span class="opt-body-a">' + ot + '</span>' +
+      '<span class="opt-icon" id="oicon_' + q.n + '_' + oi + '"></span>' +
+      '</div>';
+  });
+
+  return '<div class="qrow-hdr">' +
+    '<div class="qnum-circle" id="qnc' + q.n + '">' + q.n + '</div>' +
+    '<div class="qtimer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span id="qt' + q.n + '">00:00</span></div>' +
+    badges +
+    '<div class="qicons">' +
+      '<button class="qicon-btn" id="qibookmark' + q.n + '" onclick="toggleBookmark(' + q.n + ',event)" title="Bookmark">🔖</button>' +
+      '<button class="qicon-btn" id="qistar' + q.n + '" onclick="toggleStar(' + q.n + ',event)" title="Mark">☆</button>' +
+    '</div>' +
+    '</div>' +
+    '<div class="qcard-body-a">' +
+    comp +
+    '<div class="qtext">' + q.text + '</div>' +
+    '<div class="opts-wrap">' + opts + '</div>' +
+    '</div>';
+}
+
+function buildSidePanel() {
+  var sp = document.getElementById('sp-sections');
+  sp.innerHTML = '';
+  SEC_NAMES.forEach(function(name, si) {
+    var block = document.createElement('div');
+    block.className = 'sp-sec-block';
+    block.id = 'spblock' + si;
+    block.innerHTML =
+      '<div class="sp-sec-hdr" onclick="toggleSpSec(' + si + ')">' +
+        '<span>' + name + '</span>' +
+        '<span id="sp-arrow' + si + '">∧</span>' +
+      '</div>' +
+      '<div class="sp-sec-stats" id="spstats' + si + '"></div>' +
+      '<div class="sp-pal" id="sppal' + si + '"></div>';
+    sp.appendChild(block);
+  });
+  // Build palette buttons
+  Q_DATA.forEach(function(q) {
+    var btn = document.createElement('button');
+    btn.className = 'pal-btn';
+    btn.id = 'palbtn' + q.n;
+    btn.textContent = q.n;
+    btn.onclick = function(){ goToQ(q.n); closePanel(); };
+    document.getElementById('sppal' + q.si).appendChild(btn);
+  });
+  refreshPalette();
+}
+
+function buildSolQRow() {
+  var row = document.getElementById('sol-qrow');
+  row.innerHTML = '';
+  Q_DATA.forEach(function(q) {
+    var btn = document.createElement('button');
+    btn.className = 'sol-qbtn';
+    btn.id = 'sqbtn' + q.n;
+    btn.textContent = q.n;
+    btn.onclick = function(){ solScrollToQ(q.n); };
+    row.appendChild(btn);
+  });
+}
+
+function buildViewCards() {
+  var body = document.getElementById('view-body');
+  body.innerHTML = '';
+  Q_DATA.forEach(function(q) {
+    var div = document.createElement('div');
+    div.className = 'sol-card';
+    div.id = 'vcard' + q.n;
+    div.innerHTML = buildViewCard(q);
+    body.appendChild(div);
+  });
+}
+
+function buildViewCard(q) {
+  var pos = q.pos||''; var neg = q.neg||'';
+  var badges = '';
+
+  var myAns   = answers[String(q.n)];
+  var correct = q.cidx;
+
+  // Status badge — show whether the user skipped / got it right / got it wrong
+  if(myAns === -1 || myAns === undefined) {
+    badges += '<span class="status-badge status-skip">⏭ Skipped</span>';
+  } else if(myAns === correct) {
+    badges += '<span class="status-badge status-ok">✓ Correct</span>';
+  } else {
+    badges += '<span class="status-badge status-err">✗ Incorrect</span>';
+  }
+
+  if(pos) badges += '<span class="badge-pos">+ '+pos+'</span>';
+  if(neg) badges += '<span class="badge-neg">- '+neg+'</span>';
+
+  var comp = q.comp ? '<div class="passage">'+q.comp+'</div>' : '';
+
+  var opts = '';
+  q.opts.forEach(function(ot, oi) {
+    var cls = 'opt-sol';
+    var icon = '';
+    var youLabel = '';
+    var isCorrect = (oi === correct);
+    var isMine    = (myAns !== -1 && myAns !== undefined && oi === myAns);
+
+    if(isCorrect) {
+      cls += ' sol-correct';
+      icon = '<span class="opt-sol-icon" style="color:#4caf50;font-size:18px">✓</span>';
+    }
+    if(isMine && !isCorrect) {
+      cls += ' sol-wrong-sel';
+      icon = '<span class="opt-sol-icon" style="color:#f44336;font-size:18px">✗</span>';
+    }
+    if(isMine) {
+      youLabel = '<span class="your-answer-badge">Your Answer</span>';
+    }
+
+    opts += '<div class="' + cls + '">' +
+      '<span class="opt-sol-num">' + (oi+1) + '.</span>' +
+      '<span class="opt-sol-body">' + ot + '</span>' +
+      youLabel +
+      icon +
+      '</div>';
+  });
+
+  var correctAns = correct + 1;
+  var pctHtml = '<span class="correct-pct">-- got this right</span>';
+
+  var solHtml = '';
+  if(q.sol) {
+    solHtml = '<div class="solution-section">' +
+      '<div class="sol-heading">Solution</div>' +
+      '<div class="sol-text">' + q.sol + '</div>' +
+      '</div>';
+  }
+
+  var timeSpent = qTimes[String(q.n)] || 0;
+  var ts = timeSpent < 3 ? timeSpent + 'sec' : Math.floor(timeSpent/60) ? Math.floor(timeSpent/60)+'min '+( timeSpent%60)+'sec' : timeSpent+'sec';
+
+  return '<div class="sol-card-hdr">' +
+    '<div class="qnum-circle ' + stateClass(q.n) + '" style="width:28px;height:28px;font-size:12px">' + q.n + '</div>' +
+    '<div class="qtimer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>' + ts + '</div>' +
+    badges +
+    '</div>' +
+    '<div class="sol-card-body">' +
+    comp +
+    '<div class="qtext">' + q.text + '</div>' +
+    '<div class="opts-wrap" style="margin-top:14px">' + opts + '</div>' +
+    '<div class="correct-bar"><span>Correct Answers Is: ' + correctAns + '</span>' + pctHtml + '</div>' +
+    solHtml +
+    '</div>';
+}
+
+// ══════════════════════════════════════════
+// NAVIGATION
+// ══════════════════════════════════════════
+function goToQ(n) {
+  // save time for previous question
+  if(curQ && curMode === 'attempt') {
+    qTimes[String(curQ)] += Math.round((Date.now() - qStartTime) / 1000);
+    qVisited[String(curQ)] = true;
+    // update per-question timer display
+    var ts = qTimes[String(curQ)];
+    var el = document.getElementById('qt' + curQ);
+    if(el) el.textContent = (ts >= 60 ? Math.floor(ts/60)+':'+pad(ts%60) : '00:'+pad(ts));
+  }
+  // hide previous card
+  var prevCard = document.getElementById('acard' + curQ);
+  if(prevCard) prevCard.classList.remove('active-card');
+
+  qStartTime = Date.now();
+  curQ = n;
+  qVisited[String(n)] = true;
+
+  var q = Q_DATA[n-1];
+  curSec = q.si;
+  // update sec tabs
+  document.querySelectorAll('.stab').forEach(function(b,i){
+    b.classList.toggle('active', i === curSec);
+  });
+  // show current card only
+  var card = document.getElementById('acard' + n);
+  if(card) {
+    card.classList.add('active-card');
+    window.scrollTo(0, 0);
+  }
+  refreshPalette();
+}
+
+function secTabClick(si) {
+  curSec = si;
+  document.querySelectorAll('.stab').forEach(function(b,i){
+    b.classList.toggle('active', i===si);
+  });
+  // go to first q of this section
+  if(SEC_QNUMS[si] && SEC_QNUMS[si].length) goToQ(SEC_QNUMS[si][0]);
+}
+
+function saveAndNext() {
+  // just advance
+  nextQ();
+}
+
+function markAndNext() {
+  marked[String(curQ)] = true;
+  refreshPalette();
+  updateQCircle(curQ);
+  nextQ();
+}
+
+function clearCurrent() {
+  answers[String(curQ)] = -1;
+  marked[String(curQ)] = false;
+  renderOpts(curQ);
+  updateQCircle(curQ);
+  refreshPalette();
+}
+
+function nextQ() {
+  if(curQ < TOTAL) goToQ(curQ + 1);
+}
+
+function prevQ() {
+  if(curQ > 1) goToQ(curQ - 1);
+}
+
+// ══════════════════════════════════════════
+// OPTION SELECT
+// ══════════════════════════════════════════
+function selectOpt(qn, oi) {
+  if(submitted && !reattempt) return;
+  if(submitted && reattempt) {
+    // reattempt mode: allow re-selection
+    answers[String(qn)] = oi;
+    renderOpts(qn);
+    return;
+  }
+  // toggle
+  if(answers[String(qn)] === oi) {
+    answers[String(qn)] = -1;
+  } else {
+    answers[String(qn)] = oi;
+  }
+  renderOpts(qn);
+  updateQCircle(qn);
+  refreshPalette();
+}
+
+function renderOpts(qn) {
+  var q = Q_DATA[qn-1];
+  q.opts.forEach(function(_, oi) {
+    var el = document.getElementById('opta_' + qn + '_' + oi);
+    if(!el) return;
+    el.classList.remove('sel','reveal-correct','reveal-wrong');
+    var icon = document.getElementById('oicon_' + qn + '_' + oi);
+    if(icon) icon.innerHTML = '';
+
+    if(submitted && !reattempt) {
+      if(oi === q.cidx) {
+        el.classList.add('reveal-correct');
+        if(icon) icon.innerHTML = '<span style="color:#4caf50;font-size:18px">✓</span>';
+      } else if(oi === answers[String(qn)] && answers[String(qn)] !== q.cidx) {
+        el.classList.add('reveal-wrong');
+        if(icon) icon.innerHTML = '<span style="color:#f44336">✗ <span style="color:#aaa;font-size:12px">○</span> <span style="color:#4caf50">↺</span></span>';
+      }
+    } else if(answers[String(qn)] === oi) {
+      el.classList.add('sel');
+    }
+  });
+}
+
+// ══════════════════════════════════════════
+// Q CIRCLE / PALETTE
+// ══════════════════════════════════════════
+function stateClass(qn) {
+  if(submitted) {
+    var ans = answers[String(qn)];
+    var correct = Q_MAP[String(qn)].correct;
+    if(ans === -1) return '';
+    return ans === correct ? 'correct' : 'wrong';
+  }
+  if(marked[String(qn)]) return 'marked';
+  if(answers[String(qn)] !== -1) return 'attempted';
+  return '';
+}
+
+function updateQCircle(qn) {
+  var el = document.getElementById('qnc' + qn);
+  if(!el) return;
+  el.className = 'qnum-circle ' + stateClass(qn);
+}
+
+function refreshPalette() {
+  // update palette buttons
+  Q_DATA.forEach(function(q) {
+    var btn = document.getElementById('palbtn' + q.n);
+    if(!btn) return;
+    btn.className = 'pal-btn';
+    var sc = stateClass(q.n);
+    if(sc === 'attempted') btn.classList.add('p-attempted');
+    else if(sc === 'marked') btn.classList.add('p-marked');
+    else if(sc === 'correct') btn.classList.add('p-correct');
+    else if(sc === 'wrong') btn.classList.add('p-wrong');
+    if(q.n === curQ) btn.classList.add('p-current');
+  });
+  // update section stats
+  SEC_NAMES.forEach(function(_, si) {
+    var qns = SEC_QNUMS[si];
+    var att=0, mrk=0, unatt=0, unseen=0;
+    qns.forEach(function(qn) {
+      if(marked[String(qn)]) mrk++;
+      else if(answers[String(qn)] !== -1) att++;
+      else if(!qVisited[String(qn)]) unseen++;
+      else unatt++;
+    });
+    var el = document.getElementById('spstats' + si);
+    if(el) el.innerHTML =
+      '<div class="sp-stat"><div class="dot" style="background:#f44336"></div><span style="color:#f44336">★ '+mrk+'</span></div>' +
+      '<div class="sp-stat"><div class="dot" style="background:#2196f3"></div><span>'+att+'</span></div>' +
+      '<div class="sp-stat"><div class="dot" style="background:#bbb"></div><span>'+unatt+'</span></div>' +
+      '<div class="sp-stat"><div class="dot" style="border:1.5px solid #ccc;background:#fff"></div><span>'+unseen+'</span></div>';
+  });
+  // update q circles for all
+  Q_DATA.forEach(function(q) { updateQCircle(q.n); });
+}
+
+function toggleSpSec(si) {
+  var pal = document.getElementById('sppal'+si);
+  var arrow = document.getElementById('sp-arrow'+si);
+  if(!pal) return;
+  if(pal.style.display === 'none') {
+    pal.style.display = '';
+    if(arrow) arrow.textContent = '∧';
+  } else {
+    pal.style.display = 'none';
+    if(arrow) arrow.textContent = '∨';
+  }
+}
+
+// ══════════════════════════════════════════
+// BOOKMARK / STAR
+// ══════════════════════════════════════════
+function toggleBookmark(qn, e) {
+  e.stopPropagation();
+  var btn = document.getElementById('qibookmark'+qn);
+  if(!btn) return;
+  btn.classList.toggle('bookmark-on');
+}
+function toggleStar(qn, e) {
+  e.stopPropagation();
+  marked[String(qn)] = !marked[String(qn)];
+  var btn = document.getElementById('qistar'+qn);
+  if(btn) { btn.classList.toggle('star-on', marked[String(qn)]); btn.textContent = marked[String(qn)] ? '★' : '☆'; }
+  updateQCircle(qn);
+  refreshPalette();
+}
+
+// ══════════════════════════════════════════
+// PANEL
+// ══════════════════════════════════════════
+function openPanel() {
+  document.getElementById('side-overlay').style.display = 'block';
+  document.getElementById('side-panel').classList.add('open');
+  refreshPalette();
+}
+function closePanel() {
+  document.getElementById('side-overlay').style.display = 'none';
+  document.getElementById('side-panel').classList.remove('open');
+}
+function spTab(i) {
+  document.querySelectorAll('.sp-tab').forEach(function(b,idx){ b.classList.toggle('active',idx===i); });
+}
+
+// ══════════════════════════════════════════
+// SUBMIT
+// ══════════════════════════════════════════
+function openSubmitModal() {
+  var att=0, mrk=0;
+  Object.keys(answers).forEach(function(k){ if(answers[k]!==-1) att++; if(marked[k]) mrk++; });
+  document.getElementById('modal-attempted').textContent    = att;
+  document.getElementById('modal-unattempted').textContent  = TOTAL - att;
+  document.getElementById('modal-marked').textContent       = mrk;
+  document.getElementById('modal-timer').textContent        = document.getElementById('hdr-timer').textContent;
+  document.getElementById('submit-modal').classList.add('show');
+  closePanel();
+}
+function closeSubmitModal() {
+  document.getElementById('submit-modal').classList.remove('show');
+}
+function confirmSubmit() {
+  closeSubmitModal();
+  submitted = true;
+  clearInterval(timerInterval);
+  // reveal all opts in attempt mode
+  Q_DATA.forEach(function(q) { renderOpts(q.n); });
+  refreshPalette();
+  // show analysis page
+  showAnalysis();
+}
+
+function normCdf(z) {
+  // Abramowitz-Stegun approximation of the standard normal CDF.
+  var t = 1/(1+0.2316419*Math.abs(z));
+  var d = 0.3989423*Math.exp(-z*z/2);
+  var p = d*t*(0.3193815+t*(-0.3565638+t*(1.781478+t*(-1.821256+t*1.330274))));
+  return z>0 ? 1-p : p;
+}
+
+function renderRank(score, maxScore) {
+  var card = document.getElementById('ana-rank-card');
+  var A = ANALYSIS || {};
+  var attempts = A.attempts || 0;
+  var maxMarks = A.maxMarks || maxScore || 0;
+  var topper   = A.topperMarks || 0;
+  var avg      = A.avgMarks;
+  // Nothing useful to estimate from → hide the card entirely.
+  if(!attempts && (avg===undefined||avg===null) && !topper) { card.style.display='none'; return; }
+  // Approximate the score distribution as a normal curve.
+  if(avg===undefined||avg===null) avg = topper ? topper*0.45 : maxMarks*0.35;
+  var std = (topper && topper>avg) ? (topper-avg)/3 : Math.max(1,(maxMarks||1)*0.15);
+  if(std<=0) std = Math.max(1,(maxMarks||1)*0.15);
+  var z = (score-avg)/std;
+  var pct = normCdf(z)*100;
+  if(topper && score>=topper) pct = 99.9;
+  pct = Math.max(0.1, Math.min(99.9, pct));
+  document.getElementById('ana-percentile').textContent = pct.toFixed(1) + ' %ile';
+  if(attempts) {
+    var rank = Math.max(1, Math.round((1-pct/100)*attempts));
+    if(topper && score>=topper) rank = 1;
+    document.getElementById('ana-rank').textContent = '#' + rank.toLocaleString();
+    document.getElementById('ana-attempts').textContent = attempts.toLocaleString();
+  } else {
+    document.getElementById('ana-rank').textContent = '-';
+    document.getElementById('ana-attempts').textContent = '-';
+  }
+  var meta = [];
+  if(topper) meta.push('Topper: ' + (topper%1===0?topper:topper.toFixed(1)) + ' / ' + maxMarks);
+  if(A.avgMarks!==undefined && A.avgMarks!==null) meta.push('Avg: ' + (A.avgMarks%1===0?A.avgMarks:A.avgMarks.toFixed(1)));
+  if(A.cutoff) meta.push('Cutoff: ' + A.cutoff);
+  meta.push('Estimated from Testbook attempt data — actual rank may vary.');
+  document.getElementById('ana-rank-meta').innerHTML = meta.join(' &nbsp;•&nbsp; ');
+  card.style.display = 'block';
+}
+
+function showAnalysis() {
+  var totalCorrect=0, totalWrong=0, totalSkip=0;
+  var totalScore=0, maxScore=0;
+  Q_DATA.forEach(function(q) {
+    var ans = answers[String(q.n)];
+    var pos = Q_MAP[String(q.n)].pos || 1;
+    var neg = Q_MAP[String(q.n)].neg || 0;
+    maxScore += pos;
+    if(ans === -1) { totalSkip++; }
+    else if(ans === q.cidx) { totalCorrect++; totalScore += pos; }
+    else { totalWrong++; totalScore -= neg; }
+  });
+  var attempted = totalCorrect + totalWrong;
+  var accuracy = attempted > 0 ? Math.round((totalCorrect / attempted) * 100) : 0;
+
+  document.getElementById('ana-score').textContent = totalScore % 1 === 0 ? totalScore : totalScore.toFixed(2);
+  document.getElementById('ana-max').textContent = maxScore % 1 === 0 ? maxScore : maxScore.toFixed(2);
+  document.getElementById('ana-accuracy').textContent = accuracy + ' %';
+  document.getElementById('ana-attempted').textContent = attempted + '/' + TOTAL;
+  document.getElementById('ana-correct-count').textContent = totalCorrect;
+  document.getElementById('ana-wrong-count').textContent = totalWrong;
+
+  // Estimated rank & percentile (only when Testbook attempt stats exist)
+  renderRank(totalScore, maxScore);
+
+  // Question analysis grid
+  document.getElementById('ana-grid').innerHTML =
+    '<div class="analysis-grid-item ag-correct"><div class="analysis-grid-val">' + totalCorrect + '</div><div class="analysis-grid-label">Correct</div></div>' +
+    '<div class="analysis-grid-item ag-wrong"><div class="analysis-grid-val">' + totalWrong + '</div><div class="analysis-grid-label">Incorrect</div></div>' +
+    '<div class="analysis-grid-item ag-skip"><div class="analysis-grid-val">' + totalSkip + '</div><div class="analysis-grid-label">Unattempted</div></div>' +
+    '<div class="analysis-grid-item ag-total"><div class="analysis-grid-val">' + TOTAL + '</div><div class="analysis-grid-label">Total Questions</div></div>';
+
+  // Section-wise breakdown
+  var secHtml = '';
+  SEC_NAMES.forEach(function(name, si) {
+    var qns = SEC_QNUMS[si];
+    var sc=0, wc=0, sk=0, secScore=0, secMax=0;
+    qns.forEach(function(qn) {
+      var ans = answers[String(qn)];
+      var pos = Q_MAP[String(qn)].pos || 1;
+      var neg = Q_MAP[String(qn)].neg || 0;
+      secMax += pos;
+      if(ans === -1) sk++;
+      else if(ans === Q_MAP[String(qn)].correct) { sc++; secScore += pos; }
+      else { wc++; secScore -= neg; }
+    });
+    var pct = secMax > 0 ? Math.round(Math.max(0, secScore) / secMax * 100) : 0;
+    secHtml += '<div class="analysis-bar-row">' +
+      '<span class="analysis-bar-label">' + name + '</span>' +
+      '<div class="analysis-bar-track"><div class="analysis-bar-fill" style="width:' + pct + '%;background:' + (pct >= 50 ? '#4caf50' : '#f44336') + '"></div></div>' +
+      '<span class="analysis-bar-val">' + (secScore % 1 === 0 ? secScore : secScore.toFixed(1)) + '/' + secMax + '</span>' +
+      '</div>';
+  });
+  document.getElementById('ana-sections').innerHTML = secHtml;
+
+  switchMode('analysis');
+}
+
+// ══════════════════════════════════════════
+// MODE SWITCH
+// ══════════════════════════════════════════
+function switchMode(mode) {
+  curMode = mode;
+  var isAttempt = mode === 'attempt';
+  var isView = mode === 'view';
+  var isAnalysis = mode === 'analysis';
+  document.getElementById('hdr-attempt').style.display = isAttempt ? 'flex' : 'none';
+  document.getElementById('hdr-view').style.display    = isView ? 'flex' : 'none';
+  document.getElementById('mode-attempt').style.display = isAttempt ? 'block' : 'none';
+  document.getElementById('mode-view').style.display    = isView ? 'block' : 'none';
+  document.getElementById('mode-analysis').style.display = isAnalysis ? 'block' : 'none';
+  document.getElementById('attempt-bar').style.display  = isAttempt ? 'flex' : 'none';
+  document.getElementById('sol-bar').style.display      = isView ? 'flex' : 'none';
+  document.getElementById('sec-tabs').style.display     = isAnalysis ? 'none' : 'flex';
+  if(isView) {
+    // rebuild view cards with current answer state
+    buildViewCards();
+    refreshSolQRow();
+    solScrollToQ(1);
+  }
+}
+
+function refreshSolQRow() {
+  Q_DATA.forEach(function(q) {
+    var btn = document.getElementById('sqbtn' + q.n);
+    if(!btn) return;
+    btn.className = 'sol-qbtn';
+    var ans = answers[String(q.n)];
+    if(ans === -1) btn.classList.add('sq-skip');
+    else if(ans === q.cidx) btn.classList.add('sq-correct');
+    else btn.classList.add('sq-wrong');
+  });
+}
+
+function solScrollToQ(n) {
+  curQ = n;
+  var card = document.getElementById('vcard' + n);
+  if(card) card.scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+function solNav(dir) {
+  var newQ = curQ + dir;
+  if(newQ < 1) newQ = 1;
+  if(newQ > TOTAL) newQ = TOTAL;
+  solScrollToQ(newQ);
+  document.getElementById('btn-prev').disabled = (newQ <= 1);
+  document.getElementById('btn-next').disabled = (newQ >= TOTAL);
+}
+
+function buildSolSecCircles() {
+  var container = document.getElementById('sol-sec-circles');
+  if(!container) return;
+  container.innerHTML = '';
+  var allBtn = document.createElement('button');
+  allBtn.className = 'sol-sec-circle sec-all sec-active';
+  allBtn.textContent = 'All';
+  allBtn.onclick = function() { filterSolSec(-1); };
+  allBtn.id = 'sol-sec-all';
+  container.appendChild(allBtn);
+  SEC_NAMES.forEach(function(name, i) {
+    var btn = document.createElement('button');
+    btn.className = 'sol-sec-circle';
+    btn.textContent = (i + 1);
+    btn.title = name;
+    btn.id = 'sol-sec-btn' + i;
+    btn.onclick = function() { filterSolSec(i); };
+    container.appendChild(btn);
+  });
+}
+
+function filterSolSec(si) {
+  solFilter = si;
+  var allBtn = document.getElementById('sol-sec-all');
+  if(allBtn) allBtn.classList.toggle('sec-active', si === -1);
+  SEC_NAMES.forEach(function(_, i) {
+    var btn = document.getElementById('sol-sec-btn' + i);
+    if(btn) btn.classList.toggle('sec-active', i === si);
+  });
+  Q_DATA.forEach(function(q) {
+    var card = document.getElementById('vcard' + q.n);
+    var qbtn = document.getElementById('sqbtn' + q.n);
+    var show = (si === -1 || q.si === si);
+    if(card) card.style.display = show ? 'block' : 'none';
+    if(qbtn) qbtn.style.display = show ? 'flex' : 'none';
+  });
+}
+
+// ══════════════════════════════════════════
+// REATTEMPT TOGGLE
+// ══════════════════════════════════════════
+function toggleReattempt() {
+  reattempt = !reattempt;
+  var track = document.getElementById('rt-track');
+  var thumb = document.getElementById('rt-thumb');
+  track.classList.toggle('off', !reattempt);
+  thumb.classList.toggle('on', reattempt);
+}
+
+// ══════════════════════════════════════════
+// TIMER
+// ══════════════════════════════════════════
+function startTimer() {
+  timerInterval = setInterval(function() {
+    if(paused) return;
+    timerSecs--;
+    if(timerSecs <= 0) { timerSecs = 0; clearInterval(timerInterval); confirmSubmit(); }
+    var h = Math.floor(timerSecs/3600);
+    var m = Math.floor((timerSecs%3600)/60);
+    var s = timerSecs%60;
+    var str = pad(h)+':'+pad(m)+':'+pad(s);
+    document.getElementById('hdr-timer').textContent = str;
+    document.getElementById('modal-timer').textContent = str;
+  }, 1000);
+}
+function pad(n){ return n<10?'0'+n:n; }
+function togglePause() {
+  paused = !paused;
+  document.getElementById('btn-pause').textContent = paused ? '▶' : '⏸';
+}
+
+// ══════════════════════════════════════════
+// OFFLINE SUPPORT
+// ══════════════════════════════════════════
+if(!navigator.onLine) {
+  document.getElementById('offline-notice').style.display = 'block';
+}
+window.addEventListener('offline', function() {
+  document.getElementById('offline-notice').style.display = 'block';
+});
+window.addEventListener('online', function() {
+  document.getElementById('offline-notice').style.display = 'none';
+});
+document.addEventListener('error', function(e) {
+  if(e.target.tagName === 'IMG' && !e.target.dataset.fixed) {
+    e.target.dataset.fixed = '1';
+    var src = e.target.getAttribute('src') || '';
+    // Fix protocol-relative URL
+    if(src.indexOf('//') === 0) {
+      e.target.src = 'https:' + src;
+      return;
+    }
+    // Show small placeholder only after fixing attempt
+    e.target.style.cssText = 'max-width:100%;min-height:40px;background:#f5f5f5;border:1px dashed #ddd;border-radius:4px';
+    e.target.alt = navigator.onLine ? 'Image failed to load' : 'Offline - image unavailable';
+  }
+}, true);
+
+// ══════════════════════════════════════════
+// INIT
+// ══════════════════════════════════════════
+buildAll();
+</script>
+</body>
+</html>
