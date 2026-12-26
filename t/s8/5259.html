@@ -1,0 +1,1483 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script>MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},options:{skipHtmlTags:['script','noscript','style','textarea','pre']}};</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<title>PYST 51: SSC MTS 2024 - English Language and Comprehension (Held On: 05 Nov, 2024 - Shift 1)</title>
+<style>
+/* ── RESET ── */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Sans',sans-serif;
+  background:#f5f5f5;color:#1a1a1a;font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+
+/* ════════════════════════════════════
+   ATTEMPT MODE — BLACK HEADER (exact)
+   ════════════════════════════════════ */
+#hdr-attempt{
+  display:flex;align-items:center;justify-content:space-between;
+  background:#1a1a2e;color:#fff;
+  height:56px;padding:0 14px;
+  position:sticky;top:0;z-index:600;
+  box-shadow:0 2px 6px rgba(0,0,0,.4)
+}
+.hdr-left{display:flex;align-items:center;gap:10px}
+.hdr-pause{
+  width:34px;height:34px;border-radius:50%;
+  border:2px solid #fff;background:transparent;
+  color:#fff;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  font-size:14px;flex-shrink:0
+}
+.hdr-timer{font-size:20px;font-weight:700;letter-spacing:.5px;color:#fff}
+.hdr-testname{font-size:13px;color:#ccc;max-width:200px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hdr-hamburger{
+  width:34px;height:34px;background:transparent;
+  border:none;color:#fff;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px
+}
+.hdr-hamburger span{width:22px;height:2px;background:#fff;border-radius:2px;display:block}
+
+/* ════════════════════════════════════
+   VIEW MODE — WHITE HEADER
+   ════════════════════════════════════ */
+#hdr-view{
+  display:none;
+  align-items:center;
+  background:#1a1a2e;color:#fff;
+  height:56px;padding:0 14px;gap:12px;
+  position:sticky;top:0;z-index:600;
+  box-shadow:0 2px 6px rgba(0,0,0,.3)
+}
+.hdr-back{background:transparent;border:none;color:#fff;
+  font-size:22px;cursor:pointer;padding:4px 6px}
+.hdr-vtitle{font-size:15px;font-weight:600;color:#fff;flex:1;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hdr-lang-icon{
+  width:34px;height:34px;border-radius:4px;
+  background:rgba(255,255,255,.15);
+  display:flex;align-items:center;justify-content:center;
+  font-size:12px;font-weight:700;color:#fff;cursor:pointer
+}
+.hdr-hamburger2{
+  width:34px;height:34px;background:transparent;
+  border:none;color:#fff;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px
+}
+.hdr-hamburger2 span{width:22px;height:2px;background:#fff;border-radius:2px;display:block}
+
+/* ════════════════════════════════════
+   SECTION TABS (both modes)
+   ════════════════════════════════════ */
+.sec-tabs{
+  background:#fff;
+  border-bottom:1px solid #e0e0e0;
+  display:flex;overflow-x:auto;
+  position:sticky;top:56px;z-index:500;
+  scrollbar-width:none
+}
+.sec-tabs::-webkit-scrollbar{display:none}
+.stab{
+  padding:0 18px;height:48px;
+  border:none;background:transparent;
+  font-size:14px;font-weight:500;color:#666;
+  cursor:pointer;white-space:nowrap;
+  border-bottom:3px solid transparent;
+  margin-bottom:-1px;transition:color .15s
+}
+.stab.active{color:#1a1a2e;border-bottom-color:#1a1a2e;font-weight:700}
+.stab:hover{color:#1a1a2e}
+
+/* ════════════════════════════════════
+   ATTEMPT MODE LAYOUT — single column
+   ════════════════════════════════════ */
+#mode-attempt{display:block}
+#mode-view{display:none}
+.attempt-body{max-width:780px;margin:0 auto;padding:12px 12px 80px}
+
+/* ── per-question header row (Q number + time + marks + icons) ── */
+.qrow-hdr{
+  display:flex;align-items:center;gap:8px;
+  padding:10px 0 6px;
+  border-bottom:1px solid #ebebeb;
+  margin-bottom:0
+}
+.qnum-circle{
+  width:32px;height:32px;border-radius:50%;
+  background:#bbb;color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  font-size:13px;font-weight:700;flex-shrink:0;
+  transition:background .2s
+}
+.qnum-circle.attempted{background:#2196f3}
+.qnum-circle.marked{background:#ff9800}
+.qnum-circle.correct{background:#4caf50}
+.qnum-circle.wrong{background:#f44336}
+.qtimer{display:flex;align-items:center;gap:4px;font-size:12px;color:#888}
+.qtimer svg{opacity:.6}
+.badge-pos{
+  background:#e8f5e9;color:#388e3c;
+  font-size:12px;font-weight:700;
+  padding:2px 8px;border-radius:4px;border:1px solid #c8e6c9
+}
+.badge-neg{
+  background:#fce4ec;color:#c62828;
+  font-size:12px;font-weight:700;
+  padding:2px 8px;border-radius:4px;border:1px solid #f8bbd0
+}
+.qicons{margin-left:auto;display:flex;align-items:center;gap:14px}
+.qicon-btn{background:none;border:none;cursor:pointer;color:#aaa;
+  display:flex;align-items:center;font-size:18px;padding:2px}
+.qicon-btn.star-on{color:#f59e0b}
+.qicon-btn.bookmark-on{color:#2196f3}
+
+/* ── question card (attempt) ── */
+.qcard-attempt{
+  background:#fff;
+  border-radius:0;
+  margin-bottom:0;
+  padding-bottom:14px;
+  border-bottom:6px solid #f5f5f5;
+  display:none
+}
+.qcard-attempt.active-card{
+  display:block
+}
+.qcard-body-a{padding:14px 0 0}
+.qtext{font-size:15px;line-height:1.9;word-break:break-word;color:#1a1a1a}
+.qtext img{max-width:100%;height:auto;display:block;margin:8px 0;border-radius:4px}
+.passage{
+  background:#fff8e1;border-left:3px solid #fbc02d;
+  padding:10px 12px;margin-bottom:12px;
+  border-radius:0 4px 4px 0;font-size:14px;line-height:1.8
+}
+.passage img{max-width:100%;height:auto}
+
+/* ── options (attempt) ── */
+.opts-wrap{margin-top:14px;display:flex;flex-direction:column;gap:0}
+.opt-a{
+  display:flex;align-items:center;
+  padding:13px 14px;
+  border:1px solid #e0e0e0;
+  border-radius:6px;
+  margin-bottom:8px;
+  cursor:pointer;
+  background:#fff;
+  transition:border-color .12s,background .12s;
+  position:relative
+}
+.opt-a:hover{border-color:#aaa}
+.opt-num{
+  font-size:13px;color:#888;font-style:italic;
+  margin-right:12px;min-width:18px;flex-shrink:0
+}
+.opt-body-a{flex:1;font-size:15px;line-height:1.7;word-break:break-word}
+.opt-body-a img{max-width:100%;height:auto}
+
+/* selected (blue border + light blue bg) */
+.opt-a.sel{
+  border-color:#2196f3;
+  background:#e3f2fd
+}
+/* after submit — correct */
+.opt-a.reveal-correct{
+  border-color:#4caf50;background:#e8f5e9
+}
+/* after submit — user wrong */
+.opt-a.reveal-wrong{
+  border-color:#f44336;background:#fce4ec
+}
+.opt-a .opt-icon{
+  margin-left:10px;flex-shrink:0;
+  font-size:18px
+}
+
+/* ── bottom 3-button bar (attempt) ── */
+.bottom-bar{
+  position:fixed;bottom:0;left:0;right:0;
+  background:#fff;
+  border-top:1px solid #e0e0e0;
+  display:flex;align-items:center;gap:0;
+  padding:8px 12px;z-index:550;
+  box-shadow:0 -2px 8px rgba(0,0,0,.07)
+}
+.btn-mark-next{
+  flex:1;padding:11px 4px;
+  border:1.5px solid #888;border-radius:6px;
+  background:#fff;color:#333;
+  font-size:13px;font-weight:600;cursor:pointer;
+  margin-right:8px
+}
+.btn-clear{
+  flex:1;padding:11px 4px;
+  border:1.5px solid #888;border-radius:6px;
+  background:#fff;color:#333;
+  font-size:13px;font-weight:600;cursor:pointer;
+  margin-right:8px
+}
+.btn-save-next{
+  flex:1;padding:11px 4px;
+  border:none;border-radius:6px;
+  background:#4a6cf7;color:#fff;
+  font-size:13px;font-weight:600;cursor:pointer
+}
+
+/* ════════════════════════════════════
+   SIDE PANEL (hamburger drawer)
+   ════════════════════════════════════ */
+#side-overlay{
+  display:none;position:fixed;inset:0;
+  background:rgba(0,0,0,.45);z-index:700
+}
+#side-panel{
+  position:fixed;top:0;right:0;bottom:0;width:320px;
+  background:#fff;z-index:800;
+  transform:translateX(100%);transition:transform .25s ease;
+  display:flex;flex-direction:column;overflow:hidden
+}
+#side-panel.open{transform:translateX(0)}
+.sp-tabs{
+  display:flex;border-bottom:2px solid #f0f0f0;flex-shrink:0
+}
+.sp-tab{
+  flex:1;padding:14px;border:none;background:transparent;
+  font-size:14px;font-weight:600;cursor:pointer;color:#888;
+  border-bottom:3px solid transparent;margin-bottom:-2px
+}
+.sp-tab.active{color:#1a1a2e;border-bottom-color:#1a1a2e}
+.sp-body{flex:1;overflow-y:auto;padding:0}
+.sp-body::-webkit-scrollbar{width:4px}
+.sp-body::-webkit-scrollbar-thumb{background:#ddd}
+.sp-instructions{
+  display:flex;align-items:center;gap:8px;
+  padding:12px 16px;border-bottom:1px solid #f0f0f0;
+  cursor:pointer;font-size:14px;color:#555
+}
+/* legend */
+.sp-legend{
+  display:flex;flex-wrap:wrap;gap:12px;
+  padding:12px 16px;border-bottom:1px solid #f0f0f0
+}
+.leg-item{display:flex;align-items:center;gap:7px;font-size:12px;color:#555}
+.leg-dot{
+  width:20px;height:20px;border-radius:50%;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  font-size:10px
+}
+.leg-star{background:transparent;font-size:18px;color:#f44336}
+.leg-grey{background:#bbb}
+.leg-blue{background:#2196f3}
+.leg-white{background:#fff;border:1.5px solid #ccc}
+/* section block */
+.sp-sec-block{border-bottom:1px solid #f0f0f0}
+.sp-sec-hdr{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:12px 16px;cursor:pointer;font-weight:700;font-size:14px
+}
+.sp-sec-stats{
+  display:flex;align-items:center;gap:12px;
+  padding:4px 16px 10px;font-size:13px
+}
+.sp-stat{display:flex;align-items:center;gap:5px}
+.sp-stat .dot{width:14px;height:14px;border-radius:50%;flex-shrink:0}
+.sp-pal{
+  display:flex;flex-wrap:wrap;gap:8px;
+  padding:4px 16px 14px
+}
+.pal-btn{
+  width:38px;height:38px;border-radius:50%;
+  border:1.5px solid #ccc;background:#fff;
+  font-size:13px;font-weight:600;color:#555;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;
+  transition:all .15s;flex-shrink:0
+}
+.pal-btn:hover{border-color:#2196f3;color:#2196f3}
+.pal-btn.p-attempted{background:#2196f3;border-color:#2196f3;color:#fff}
+.pal-btn.p-marked{background:#ff9800;border-color:#ff9800;color:#fff}
+.pal-btn.p-correct{background:#4caf50;border-color:#4caf50;color:#fff}
+.pal-btn.p-wrong{background:#f44336;border-color:#f44336;color:#fff}
+.pal-btn.p-current{box-shadow:0 0 0 3px rgba(33,150,243,.4)}
+/* submit btn */
+.sp-submit{
+  flex-shrink:0;padding:14px 16px;
+  border-top:1px solid #e0e0e0
+}
+.sp-submit-btn{
+  width:100%;padding:13px;
+  background:#78909c;color:#fff;
+  border:none;border-radius:6px;
+  font-size:15px;font-weight:700;letter-spacing:.5px;
+  cursor:pointer;text-transform:uppercase
+}
+.sp-submit-btn:hover{background:#546e7a}
+
+/* submit confirm modal */
+#submit-modal{
+  display:none;position:fixed;inset:0;
+  background:rgba(0,0,0,.5);z-index:900;
+  align-items:center;justify-content:center
+}
+#submit-modal.show{display:flex}
+.modal-box{
+  background:#fff;border-radius:12px;
+  padding:24px;width:320px;max-width:90vw
+}
+.modal-row{display:flex;justify-content:space-between;
+  padding:10px 0;border-bottom:1px solid #f0f0f0;font-size:14px}
+.modal-row:last-of-type{border-bottom:none}
+.modal-label{color:#555}
+.modal-val{font-weight:700;color:#333}
+.modal-timer{color:#2196f3;font-weight:700}
+.modal-q{font-weight:700;font-size:15px;margin:16px 0 14px;text-align:center}
+.modal-btns{display:flex;gap:10px;margin-top:4px}
+.modal-yes{
+  flex:1;padding:12px;border:none;border-radius:6px;
+  background:#4a6cf7;color:#fff;font-size:14px;font-weight:700;cursor:pointer
+}
+.modal-no{
+  flex:1;padding:12px;border:none;border-radius:6px;
+  background:#90a4ae;color:#fff;font-size:14px;font-weight:700;cursor:pointer
+}
+
+/* ════════════════════════════════════
+   VIEW / SOLUTIONS MODE
+   ════════════════════════════════════ */
+.view-body{padding:0}
+/* top Q-number filter row */
+.sol-qrow{
+  background:#fff;
+  border-bottom:1px solid #e0e0e0;
+  display:flex;overflow-x:auto;gap:8px;
+  padding:10px 12px;
+  position:sticky;top:104px;z-index:490;
+  scrollbar-width:none
+}
+.sol-qrow::-webkit-scrollbar{display:none}
+.sol-qbtn{
+  width:34px;height:34px;border-radius:50%;flex-shrink:0;
+  border:1.5px solid #ccc;background:#f5f5f5;
+  font-size:12px;font-weight:600;color:#555;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  transition:all .15s
+}
+.sol-qbtn.sq-correct{background:#4caf50;border-color:#4caf50;color:#fff}
+.sol-qbtn.sq-wrong{background:#f44336;border-color:#f44336;color:#fff}
+.sol-qbtn.sq-skip{background:#bbb;border-color:#bbb;color:#fff}
+/* solution question card */
+.sol-card{
+  background:#fff;
+  border-bottom:6px solid #f5f5f5
+}
+.sol-card-hdr{
+  display:flex;align-items:center;gap:8px;
+  padding:12px 14px 8px;border-bottom:1px solid #f0f0f0
+}
+.sol-card-body{padding:12px 14px}
+/* option in solution view */
+.opt-sol{
+  display:flex;align-items:center;
+  padding:12px 14px;
+  border:1px solid #e8e8e8;border-radius:6px;
+  margin-bottom:8px;background:#fff;position:relative
+}
+.opt-sol.sol-correct{
+  border-color:#4caf50;background:#f1f8e9
+}
+.opt-sol.sol-wrong-sel{
+  border-color:#f44336;background:#fce4ec
+}
+.your-answer-badge{
+  display:inline-block;
+  background:#2196f3;color:#fff;
+  font-size:10px;font-weight:700;letter-spacing:.3px;
+  padding:3px 8px;border-radius:10px;
+  margin-left:8px;text-transform:uppercase;flex-shrink:0
+}
+.status-badge{
+  display:inline-block;font-size:12px;font-weight:700;
+  padding:3px 10px;border-radius:4px;border:1px solid transparent;
+  margin-right:6px
+}
+.status-skip{background:#eceff1;color:#546e7a;border-color:#cfd8dc}
+.status-ok{background:#e8f5e9;color:#388e3c;border-color:#c8e6c9}
+.status-err{background:#fce4ec;color:#c62828;border-color:#f8bbd0}
+.opt-sol-num{font-size:13px;color:#888;font-style:italic;
+  margin-right:12px;min-width:18px;flex-shrink:0}
+.opt-sol-body{flex:1;font-size:15px;line-height:1.7;word-break:break-word}
+.opt-sol-body img{max-width:100%;height:auto}
+.opt-sol-icon{
+  margin-left:10px;flex-shrink:0;
+  display:flex;align-items:center;gap:4px
+}
+/* "Correct Answers Is: X" bar */
+.correct-bar{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:10px 14px;font-size:13px;font-weight:600;color:#333;
+  border-top:1px solid #e8e8e8
+}
+.correct-pct{color:#888;font-weight:400}
+/* SOLUTION section */
+.solution-section{padding:12px 14px 4px}
+.sol-heading{
+  font-size:13px;font-weight:700;
+  letter-spacing:.5px;color:#333;
+  text-transform:uppercase;margin-bottom:10px
+}
+.sol-text{font-size:14px;line-height:1.9;word-break:break-word}
+.sol-text img{max-width:100%;height:auto;display:block;margin:8px 0}
+/* bottom bar solutions */
+.sol-bottom-bar{
+  position:fixed;bottom:0;left:0;right:0;
+  background:#fff;border-top:1px solid #e0e0e0;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:8px 14px;z-index:550;gap:10px;
+  box-shadow:0 -2px 6px rgba(0,0,0,.07)
+}
+.sol-reattempt{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:500;color:#333}
+.toggle-wrap{position:relative;width:44px;height:24px;cursor:pointer}
+.toggle-track{
+  width:44px;height:24px;border-radius:12px;
+  background:#4a6cf7;transition:background .2s
+}
+.toggle-track.off{background:#ccc}
+.toggle-thumb{
+  position:absolute;top:3px;left:3px;
+  width:18px;height:18px;border-radius:50%;
+  background:#fff;transition:left .2s;
+  box-shadow:0 1px 3px rgba(0,0,0,.3)
+}
+.toggle-track:not(.off) + .toggle-thumb,
+.toggle-thumb.on{left:23px}
+.sol-nav{display:flex;gap:8px}
+.sol-nav-btn{
+  width:42px;height:42px;border-radius:50%;
+  background:#4a6cf7;border:none;color:#fff;
+  font-size:18px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center
+}
+.sol-nav-btn:disabled{background:#ccc;cursor:default}
+
+/* ── section filter in solutions header ── */
+.sol-sec-dropdown{
+  font-size:13px;color:#4a6cf7;font-weight:600;
+  display:flex;align-items:center;gap:4px;cursor:pointer;
+  padding:4px 0
+}
+
+/* ════════════════════════════════════
+   ANALYSIS / RESULTS PAGE
+   ════════════════════════════════════ */
+#mode-analysis{display:none}
+.analysis-body{max-width:600px;margin:0 auto;padding:16px 14px 80px}
+.analysis-header{
+  background:linear-gradient(135deg,#1a1a2e 0%,#16213e 100%);
+  color:#fff;border-radius:12px;padding:20px;margin-bottom:16px;
+  text-align:center
+}
+.analysis-title{font-size:18px;font-weight:700;margin-bottom:4px}
+.analysis-subtitle{font-size:13px;color:#aaa;margin-bottom:16px}
+.analysis-score-big{font-size:42px;font-weight:800;color:#4a6cf7}
+.analysis-score-max{font-size:16px;color:#aaa;font-weight:400}
+.analysis-stats-row{
+  display:flex;justify-content:space-around;
+  margin-top:18px;padding-top:16px;
+  border-top:1px solid rgba(255,255,255,.15)
+}
+.analysis-stat{text-align:center}
+.analysis-stat-val{font-size:22px;font-weight:700}
+.analysis-stat-label{font-size:11px;color:#aaa;margin-top:2px}
+.analysis-card{
+  background:#fff;border-radius:10px;
+  padding:16px;margin-bottom:12px;
+  box-shadow:0 1px 4px rgba(0,0,0,.08)
+}
+.analysis-card-title{font-size:14px;font-weight:700;color:#333;margin-bottom:12px}
+.rank-row{display:flex;justify-content:space-around;gap:10px}
+.rank-box{flex:1;text-align:center;background:#f4f6ff;border:1px solid #e2e8ff;
+  border-radius:10px;padding:12px 6px}
+.rank-val{font-size:22px;font-weight:800;color:#4a6cf7}
+.rank-label{font-size:11px;color:#888;margin-top:3px}
+.rank-meta{font-size:11.5px;color:#999;margin-top:10px;line-height:1.5}
+.analysis-bar-row{
+  display:flex;align-items:center;gap:10px;margin-bottom:10px
+}
+.analysis-bar-label{font-size:13px;color:#555;min-width:80px}
+.analysis-bar-track{flex:1;height:8px;background:#eee;border-radius:4px;overflow:hidden}
+.analysis-bar-fill{height:100%;border-radius:4px;transition:width .5s}
+.analysis-bar-val{font-size:13px;font-weight:600;min-width:30px;text-align:right}
+.analysis-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.analysis-grid-item{
+  background:#f8f9fa;border-radius:8px;padding:12px;text-align:center
+}
+.analysis-grid-val{font-size:20px;font-weight:700}
+.analysis-grid-label{font-size:11px;color:#888;margin-top:2px}
+.analysis-grid-item.ag-correct .analysis-grid-val{color:#4caf50}
+.analysis-grid-item.ag-wrong .analysis-grid-val{color:#f44336}
+.analysis-grid-item.ag-skip .analysis-grid-val{color:#ff9800}
+.analysis-grid-item.ag-total .analysis-grid-val{color:#2196f3}
+.btn-view-solutions{
+  width:100%;padding:14px;border:none;border-radius:8px;
+  background:#4a6cf7;color:#fff;font-size:15px;font-weight:700;
+  cursor:pointer;margin-top:16px;letter-spacing:.3px
+}
+.btn-view-solutions:hover{background:#3d5ce0}
+
+/* section filter circles (solutions view) */
+.sol-sec-circles{
+  display:flex;gap:6px;align-items:center;padding:2px 0
+}
+.sol-sec-circle{
+  width:28px;height:28px;border-radius:50%;
+  border:2px solid #ccc;background:transparent;
+  font-size:11px;font-weight:700;color:#aaa;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;
+  transition:all .15s
+}
+.sol-sec-circle.sec-active{border-color:#4a6cf7;color:#4a6cf7;background:rgba(74,108,247,.1)}
+.sol-sec-circle.sec-all{font-size:9px;min-width:32px;border-radius:12px;padding:0 6px}
+
+/* offline notice */
+.offline-notice{
+  background:#fff3cd;color:#856404;border-bottom:1px solid #ffc107;
+  padding:6px 14px;font-size:12px;text-align:center;
+  display:none
+}
+
+/* ── responsive ── */
+@media(min-width:780px){
+  .attempt-body{padding:12px 20px 80px}
+  .bottom-bar{padding:8px 20px}
+}
+</style>
+</head>
+<body>
+
+<div class="offline-notice" id="offline-notice">
+  ⚠ Offline Mode — Images won't load. Everything else works normally.
+</div>
+
+<!-- ════════ ATTEMPT MODE HEADER ════════ -->
+<header id="hdr-attempt">
+  <div class="hdr-left">
+    <button class="hdr-pause" id="btn-pause" onclick="togglePause()">⏸</button>
+    <div>
+      <div class="hdr-timer" id="hdr-timer">15:00:00</div>
+      <div class="hdr-testname">PYST 51: SSC MTS 2024 - English Language and Comprehension (Held On: 05 Nov, 2024 - Shift 1)</div>
+    </div>
+  </div>
+  <button class="hdr-hamburger" onclick="openPanel()">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<!-- ════════ VIEW MODE HEADER ════════ -->
+<header id="hdr-view">
+  <button class="hdr-back" onclick="switchMode('attempt')">‹</button>
+  <div>
+    <div class="hdr-vtitle">PYST 51: SSC MTS 2024 - English Language and Comprehension (Held On: 05 Nov, 2024 - Shift 1)</div>
+    <div class="sol-sec-circles" id="sol-sec-circles"></div>
+  </div>
+  <div class="hdr-lang-icon">E अ</div>
+  <button class="hdr-hamburger2" onclick="openPanel()">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<!-- ════════ SECTION TABS ════════ -->
+<nav class="sec-tabs" id="sec-tabs"></nav>
+
+<!-- ════════ ATTEMPT MODE ════════ -->
+<div id="mode-attempt">
+  <div class="attempt-body" id="attempt-body"></div>
+</div>
+
+<!-- ════════ VIEW / SOLUTIONS MODE ════════ -->
+<div id="mode-view">
+  <div class="sol-qrow" id="sol-qrow"></div>
+  <div class="view-body" id="view-body"></div>
+</div>
+
+<!-- ════════ ANALYSIS / RESULTS PAGE ════════ -->
+<div id="mode-analysis">
+  <header id="hdr-analysis" style="display:flex;align-items:center;background:#1a1a2e;color:#fff;height:56px;padding:0 14px;gap:12px;box-shadow:0 2px 6px rgba(0,0,0,.3)">
+    <button class="hdr-back" onclick="switchMode('attempt')">&#8249;</button>
+    <div class="hdr-vtitle">PYST 51: SSC MTS 2024 - English Language and Comprehension (Held On: 05 Nov, 2024 - Shift 1)</div>
+  </header>
+  <div class="analysis-body">
+    <div class="analysis-header">
+      <div class="analysis-title">PYST 51: SSC MTS 2024 - English Language and Comprehension (Held On: 05 Nov, 2024 - Shift 1)</div>
+      <div class="analysis-subtitle">QUICK SUMMARY</div>
+      <div class="analysis-score-big"><span id="ana-score">0</span><span class="analysis-score-max"> / <span id="ana-max">0</span></span></div>
+      <div class="analysis-stats-row">
+        <div class="analysis-stat">
+          <div class="analysis-stat-val" id="ana-accuracy">0%</div>
+          <div class="analysis-stat-label">Accuracy</div>
+        </div>
+        <div class="analysis-stat">
+          <div class="analysis-stat-val" id="ana-attempted">0</div>
+          <div class="analysis-stat-label">Qs. Attempted</div>
+        </div>
+        <div class="analysis-stat">
+          <div class="analysis-stat-val" style="color:#4caf50" id="ana-correct-count">0</div>
+          <div class="analysis-stat-label">Correct</div>
+        </div>
+        <div class="analysis-stat">
+          <div class="analysis-stat-val" style="color:#f44336" id="ana-wrong-count">0</div>
+          <div class="analysis-stat-label">Incorrect</div>
+        </div>
+      </div>
+    </div>
+    <!-- Rank / percentile — shown only when Testbook attempt stats are present -->
+    <div class="analysis-card" id="ana-rank-card" style="display:none">
+      <div class="analysis-card-title">Rank &amp; Percentile <span style="font-size:11px;color:#999;font-weight:400">(estimated)</span></div>
+      <div class="rank-row">
+        <div class="rank-box">
+          <div class="rank-val" id="ana-rank">-</div>
+          <div class="rank-label">Est. Rank</div>
+        </div>
+        <div class="rank-box">
+          <div class="rank-val" id="ana-percentile">-</div>
+          <div class="rank-label">Percentile</div>
+        </div>
+        <div class="rank-box">
+          <div class="rank-val" id="ana-attempts">-</div>
+          <div class="rank-label">Total Attempts</div>
+        </div>
+      </div>
+      <div class="rank-meta" id="ana-rank-meta"></div>
+    </div>
+    <div class="analysis-card">
+      <div class="analysis-card-title">Question Analysis</div>
+      <div class="analysis-grid" id="ana-grid"></div>
+    </div>
+    <div class="analysis-card">
+      <div class="analysis-card-title">Section-wise Performance</div>
+      <div id="ana-sections"></div>
+    </div>
+    <button class="btn-view-solutions" onclick="switchMode('view')">Solutions &#8594;</button>
+  </div>
+</div>
+
+<!-- ════════ ATTEMPT BOTTOM BAR ════════ -->
+<div class="bottom-bar" id="attempt-bar">
+  <button class="btn-mark-next" onclick="prevQ()" id="btn-prevq" style="flex:0.6">&#8592; Prev</button>
+  <button class="btn-mark-next" onclick="markAndNext()">Mark &amp; Next</button>
+  <button class="btn-clear" onclick="clearCurrent()">Clear</button>
+  <button class="btn-save-next" onclick="saveAndNext()">Save &amp; Next</button>
+</div>
+
+<!-- ════════ SOLUTIONS BOTTOM BAR ════════ -->
+<div class="sol-bottom-bar" id="sol-bar" style="display:none">
+  <div class="sol-reattempt">
+    <div class="toggle-wrap" onclick="toggleReattempt()">
+      <div class="toggle-track" id="rt-track"></div>
+      <div class="toggle-thumb" id="rt-thumb"></div>
+    </div>
+    Reattempt Mode
+  </div>
+  <div class="sol-nav">
+    <button class="sol-nav-btn" id="btn-prev" onclick="solNav(-1)">←</button>
+    <button class="sol-nav-btn" id="btn-next" onclick="solNav(1)">→</button>
+  </div>
+</div>
+
+<!-- ════════ SIDE PANEL ════════ -->
+<div id="side-overlay" onclick="closePanel()"></div>
+<div id="side-panel">
+  <div class="sp-tabs">
+    <button class="sp-tab active" onclick="spTab(0)">Grid View</button>
+    <button class="sp-tab" onclick="spTab(1)">List View</button>
+  </div>
+  <div class="sp-body" id="sp-body">
+    <div class="sp-instructions">
+      <span style="font-size:18px;color:#555">ℹ</span>
+      <span>View Instructions</span>
+    </div>
+    <div class="sp-legend">
+      <div class="leg-item"><span class="leg-dot leg-star">★</span> Marked for Review</div>
+      <div class="leg-item"><div class="leg-dot leg-grey"></div> Unattempted</div>
+      <div class="leg-item"><div class="leg-dot leg-blue"></div> Attempted</div>
+      <div class="leg-item"><div class="leg-dot leg-white"></div> Unseen</div>
+    </div>
+    <div id="sp-sections"></div>
+  </div>
+  <div class="sp-submit">
+    <button class="sp-submit-btn" onclick="openSubmitModal()">Submit Test</button>
+  </div>
+</div>
+
+<!-- ════════ SUBMIT CONFIRM MODAL ════════ -->
+<div id="submit-modal">
+  <div class="modal-box">
+    <div class="modal-row">
+      <span class="modal-label">Time Left</span>
+      <span class="modal-val modal-timer" id="modal-timer">15:00:00</span>
+    </div>
+    <div class="modal-row">
+      <span class="modal-label">Attempted</span>
+      <span class="modal-val" id="modal-attempted">0</span>
+    </div>
+    <div class="modal-row">
+      <span class="modal-label">Unattempted</span>
+      <span class="modal-val" id="modal-unattempted">25</span>
+    </div>
+    <div class="modal-row">
+      <span class="modal-label">Marked</span>
+      <span class="modal-val" id="modal-marked">0</span>
+    </div>
+    <div class="modal-q">Are you sure you want to submit the test?</div>
+    <div class="modal-btns">
+      <button class="modal-yes" onclick="confirmSubmit()">Yes</button>
+      <button class="modal-no" onclick="closeSubmitModal()">No</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════════════════
+// DATA
+// ══════════════════════════════════════════
+var Q_MAP      = {"1": {"correct": 0, "pos": 1, "neg": 0, "si": 0}, "2": {"correct": 0, "pos": 1, "neg": 0, "si": 0}, "3": {"correct": 2, "pos": 1, "neg": 0, "si": 0}, "4": {"correct": 3, "pos": 1, "neg": 0, "si": 0}, "5": {"correct": 3, "pos": 1, "neg": 0, "si": 0}, "6": {"correct": 3, "pos": 1, "neg": 0, "si": 0}, "7": {"correct": 1, "pos": 1, "neg": 0, "si": 0}, "8": {"correct": 0, "pos": 1, "neg": 0, "si": 0}, "9": {"correct": 1, "pos": 1, "neg": 0, "si": 0}, "10": {"correct": 1, "pos": 1, "neg": 0, "si": 0}, "11": {"correct": 2, "pos": 1, "neg": 0, "si": 0}, "12": {"correct": 3, "pos": 1, "neg": 0, "si": 0}, "13": {"correct": 0, "pos": 1, "neg": 0, "si": 0}, "14": {"correct": 2, "pos": 1, "neg": 0, "si": 0}, "15": {"correct": 2, "pos": 1, "neg": 0, "si": 0}, "16": {"correct": 1, "pos": 1, "neg": 0, "si": 0}, "17": {"correct": 3, "pos": 1, "neg": 0, "si": 0}, "18": {"correct": 1, "pos": 1, "neg": 0, "si": 0}, "19": {"correct": 2, "pos": 1, "neg": 0, "si": 0}, "20": {"correct": 1, "pos": 1, "neg": 0, "si": 0}, "21": {"correct": 0, "pos": 1, "neg": 0, "si": 0}, "22": {"correct": 1, "pos": 1, "neg": 0, "si": 0}, "23": {"correct": 2, "pos": 1, "neg": 0, "si": 0}, "24": {"correct": 1, "pos": 1, "neg": 0, "si": 0}, "25": {"correct": 0, "pos": 1, "neg": 0, "si": 0}};
+var Q_DATA     = [{"n": 1, "si": 0, "text": "The following sentence has been split into four segments. Identify the segment that contains a grammatical error:<br />\nAs he is not satisfied / with the jury&#39;s decision, / he appeal / in the higher court.", "comp": "", "opts": ["he appeal", "with the jury&#39;s decision", "in the higher court", "As he is not satisfied"], "cidx": 0, "sol": "<div><span style=\"\">The correct answer is <strong>Option 1</strong>.</span></div>\n\n<div>&nbsp;</div>\n\n<div><span style=\"\"><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/key-point-image.png\" width=\"26px\" /> <strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Key Points</u></span></strong></span></span></div>\n\n<ul>\n\t<li><span style=\"\">The verb form &quot;<strong>appeal</strong>&quot; is incorrect here because the sentence is in the present tense referring to a single subject &quot;he.&quot;</span></li>\n\t<li><span style=\"\">The correct verb form should be &quot;<strong>appeals</strong>&quot; to maintain subject-verb agreement.</span></li>\n\t<li><span style=\"\">&quot;He appeals in the higher court&quot; is grammatically accurate and conveys the intended meaning.</span></li>\n\t<li><span style=\"\">Thus, the error lies in <strong>segment 1: &#39;he appeal&#39;</strong>.</span></li>\n</ul>\n\n<div><span style=\"\">Therefore, the correct answer is <strong>Option 1</strong>.</span></div>\n\n<div>&nbsp;</div>\n\n<div><span style=\"\"><strong>Correct Sentence:</strong> <em>&quot;As he is not satisfied with the jury&#39;s decision, he <strong>appeals</strong> in the higher court.&quot;</em></span></div>\n\n<div>&nbsp;</div>\n\n<div><span style=\"\"><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/additional-information-image.png\" width=\"26px\" /> <strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Additional Information</u></span></strong></span></span></div>\n\n<ul>\n\t<li><span style=\"\"><strong>Option 2: &quot;with the jury&#39;s decision&quot;</strong> &ndash; This is grammatically correct and appropriately structured.</span></li>\n\t<li><span style=\"\"><strong>Option 3: &quot;in the higher court&quot;</strong> &ndash; Although &quot;to the higher court&quot; is more common, &quot;in&quot; is not grammatically incorrect.</span></li>\n\t<li><span style=\"\"><strong>Option 4: &quot;As he is not satisfied&quot;</strong> &ndash; This is a properly framed conditional phrase.</span></li>\n</ul>\n", "pos": 0, "neg": 0}, {"n": 2, "si": 0, "text": "Select the option that correctly rectifies the underlined spelling error.<br />\nHe received an&nbsp;<u>honarary</u> degree for his contributions.", "comp": "", "opts": ["Honorary", "Honoury", "Honourary", "Hononary"], "cidx": 0, "sol": "<p>The correct answer is: <b>Honorary</b>.</p>\n\n<p><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/key-point-image.png\" width=\"26px\" /><strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Key Points</u></span></strong></span></p>\n\n<ul>\n\t<li>The word <strong>&quot;honarary&quot;</strong> is incorrectly spelled. The correct spelling is <strong>&quot;honorary&quot;</strong>, which means conferred as an honor, without the usual requirements or duties. (\u092e\u093e\u0928\u0926)\n\n\t<ul>\n\t\t<li><strong>Example:</strong> She was awarded an honorary doctorate for her contributions to science.</li>\n\t</ul>\n\t</li>\n\t<li><strong>&quot;Honorary&quot;</strong> refers to a title or position given as an honor without requiring the performance of usual duties. (\u092e\u093e\u0928\u0926)\n\t<ul>\n\t\t<li><strong>Example:</strong> He was made an honorary member of the club for his dedication to its activities.</li>\n\t</ul>\n\t</li>\n\t<li>Hence, the correct spelling is <strong>&quot;Honorary&quot;</strong>.</li>\n</ul>\n\n<p>Therefore, the correct answer is: <strong>Honorary</strong>.</p>\n\n<p><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/additional-information-image.png\" width=\"26px\" /><strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Additional Information</u></span></strong></span></p>\n\n<p>Here are the other options explained along with their Hindi meanings and example sentences:</p>\n\n<ul>\n\t<li><strong>Honoury</strong> (<span style=\"color: rgb(33, 37, 41);\">\u092e\u093e\u0928\u0926</span>): Incorrect spelling of &quot;honorary.&quot; No valid usage exists.</li>\n\t<li><strong>Honourary</strong> (<span style=\"color: rgb(33, 37, 41);\">\u092e\u093e\u0928\u0926</span>): A British English variation of &quot;honorary,&quot; though &quot;honorary&quot; is more commonly accepted globally.\n\t<ul>\n\t\t<li><strong>Example:</strong> He received an honourary title for his contributions to the arts.</li>\n\t</ul>\n\t</li>\n\t<li><strong>Hononary</strong> (<span style=\"color: rgb(33, 37, 41);\">\u092e\u093e\u0928\u0926</span>): Incorrect spelling; not a valid word in English.</li>\n</ul>\n", "pos": 0, "neg": 0}, {"n": 3, "si": 0, "text": "Select the option that has an error in the usage of the present perfect tense.", "comp": "", "opts": ["I have completed my task.", "Ram has completed his project.", "Reh has complete his homework.", "Rashi has completed her homework."], "cidx": 2, "sol": "<div><span style=\"\">The correct answer is <strong>Option 3</strong>.</span></div>\n\n<div>&nbsp;</div>\n\n<div><span style=\"\"><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/key-point-image.png\" width=\"26px\" /> <strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Key Points</u></span></strong></span></span></div>\n\n<ul>\n\t<li><span style=\"\">In the sentence &quot;<strong>Reh has complete his homework</strong>&quot;, the verb &quot;<strong>complete</strong>&quot; is incorrectly used.</span></li>\n\t<li><span style=\"\">The present perfect tense requires the past participle form of the verb, not the base form. The correct form of the verb is &quot;<strong>completed</strong>&quot;.</span></li>\n\t<li><span style=\"\">Thus, the correct sentence should be: &quot;<strong>Reh has completed his homework</strong>.&quot;</span></li>\n\t<li><span style=\"\">Other options are grammatically correct and appropriately use the present perfect tense with the correct form of the verb: </span>\n\t<ul>\n\t\t<li><span style=\"\"><strong>Option 1:</strong> &quot;I have completed my task&quot; &ndash; correct usage of the present perfect tense.</span></li>\n\t\t<li><span style=\"\"><strong>Option 2:</strong> &quot;Ram has completed his project&quot; &ndash; correct usage of the present perfect tense.</span></li>\n\t\t<li><span style=\"\"><strong>Option 4:</strong> &quot;Rashi has completed her homework&quot; &ndash; correct usage of the present perfect tense.</span></li>\n\t</ul>\n\t<span style=\"\"> </span></li>\n</ul>\n\n<div><span style=\"\">Therefore, the correct answer is <strong>Option 3</strong>.</span></div>\n\n<div>&nbsp;</div>\n\n<div><span style=\"\"><strong>Correct Sentence:</strong> <em>&quot;Reh has <strong>completed</strong> his homework.&quot;</em></span></div>\n\n<div>&nbsp;</div>\n\n<div><span style=\"\"><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/additional-information-image.png\" width=\"26px\" /> <strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Additional Information</u></span></strong></span></span></div>\n\n<ul>\n\t<li><span style=\"\"><strong>Present Perfect Tense</strong> uses the auxiliary verb &quot;<strong>has/have</strong>&quot; with the **past participle** form of the main verb (e.g., completed, finished, eaten).</span></li>\n\t<li><span style=\"\">The past participle of &quot;complete&quot; is &quot;<strong>completed</strong>,&quot; not &quot;complete&quot;.</span></li>\n</ul>\n", "pos": 0, "neg": 0}, {"n": 4, "si": 0, "text": "Select the INCORRECTLY spelt word.", "comp": "", "opts": ["Occurred", "Questionnaire", "Peculiar", "Mischievious"], "cidx": 3, "sol": "<p>The correct answer is: <b>Option 4 i.e. Mischievious</b>.</p>\n\n<p><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/key-point-image.png\" width=\"26px\" /><strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Key Points</u></span></strong></span></p>\n\n<ul>\n\t<li>The word <strong>&quot;Mischievious&quot;</strong> is incorrectly spelt. It is often a common mistake made by learners. (\u0917\u0932\u0924 \u0935\u0930\u094d\u0924\u0928\u0940)\n\n\t<ul>\n\t\t<li><strong>Example:</strong> \u2717 The boy was very mischievious in class. (Incorrect)</li>\n\t</ul>\n\t</li>\n\t<li>The correct spelling is <strong>&quot;Mischievous&quot;</strong>, which means causing or showing fondness for trouble in a playful way. (\u0936\u0930\u093e\u0930\u0924\u0940)\n\t<ul>\n\t\t<li><strong>Example:</strong> \u2713 The mischievous child hid his brother&rsquo;s shoes before school.</li>\n\t</ul>\n\t</li>\n\t<li>Therefore, the correct answer is: <strong>Mischievous</strong>.</li>\n</ul>\n\n<p><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/additional-information-image.png\" width=\"26px\" /><strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Additional Information</u></span></strong></span></p>\n\n<p>Here are the other options explained along with their Hindi meanings and example sentences:</p>\n\n<ul>\n\t<li><strong>Occurred</strong> (\u0917\u0932\u0924 \u0935\u0930\u094d\u0924\u0928\u0940) &mdash; The correct spelling is <strong>Occurred</strong> (\u0918\u091f\u093f\u0924 \u0939\u094b\u0928\u093e).\n\n\t<ul>\n\t\t<li><strong>Example:</strong> The accident occurred late at night.</li>\n\t</ul>\n\t</li>\n\t<li><strong>Questionnaire</strong> (\u092a\u094d\u0930\u0936\u094d\u0928\u093e\u0935\u0932\u0940): A set of printed or written questions with a choice of answers.\n\t<ul>\n\t\t<li><strong>Example:</strong> Students were asked to fill in a questionnaire about their study habits.</li>\n\t</ul>\n\t</li>\n\t<li><strong>Peculiar</strong> (\u0905\u091c\u0940\u092c/\u0935\u093f\u0936\u0947\u0937): Something strange or unusual.\n\t<ul>\n\t\t<li><strong>Example:</strong> There was a peculiar smell in the room.</li>\n\t</ul>\n\t</li>\n</ul>\n", "pos": 0, "neg": 0}, {"n": 5, "si": 0, "text": "Select the most appropriate meaning of the given idiom.<br />\nSkeleton in the cupboard", "comp": "", "opts": ["An interesting and thoughtful fact", "A famous and hidden fact", "A popular and known fact", "An embarrassing and hidden fact"], "cidx": 3, "sol": "<p>The correct answer is: <b>Option 4</b>.</p>\n\n<p><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/key-point-image.png\" width=\"26px\" /><strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Key Points</u></span></strong></span></p>\n\n<ul>\n\t<li>The idiom <strong>&quot;Skeleton in the cupboard&quot;</strong> refers to an embarrassing or hidden fact, secret, or event in someone&#39;s past that they wish to keep concealed. (\u0917\u094b\u092a\u0928\u0940\u092f \u0914\u0930 \u0936\u0930\u094d\u092e\u0928\u093e\u0915 \u0924\u0925\u094d\u092f)\n\n\t<ul>\n\t\t<li><strong>Example:</strong> Every family has a skeleton in the cupboard that they don&#39;t want others to know about.</li>\n\t</ul>\n\t</li>\n\t<li>The correct meaning of the idiom is an embarrassing and hidden fact. (\u0936\u0930\u094d\u092e\u0928\u093e\u0915 \u0914\u0930 \u091b\u093f\u092a\u093e \u0939\u0941\u0906 \u0924\u0925\u094d\u092f)\n\t<ul>\n\t\t<li><strong>Example:</strong> The politician&rsquo;s skeleton in the cupboard was revealed during the election campaign, causing a huge controversy.</li>\n\t</ul>\n\t</li>\n</ul>\n\n<p>Therefore, the correct answer is: <strong>Option 4</strong>.</p>\n\n<p><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/additional-information-image.png\" width=\"26px\" /><strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Additional Information</u></span></strong></span></p>\n\n<p>Here are the other options explained along with their Hindi meanings and example sentences:</p>\n\n<ul>\n\t<li><strong>Option 1: An interesting and thoughtful fact</strong> (\u0930\u094b\u091a\u0915 \u0914\u0930 \u0935\u093f\u091a\u093e\u0930\u0936\u0940\u0932 \u0924\u0925\u094d\u092f): Refers to information or a statement that is intriguing or provokes thought.\n\n\t<ul>\n\t\t<li><strong>Example:</strong> The speaker shared an interesting and thoughtful fact about climate change during the seminar.</li>\n\t</ul>\n\t</li>\n\t<li><strong>Option 2: A famous and hidden fact</strong> (\u092a\u094d\u0930\u0938\u093f\u0926\u094d\u0927 \u0914\u0930 \u091b\u093f\u092a\u093e \u0939\u0941\u0906 \u0924\u0925\u094d\u092f): Refers to a well-known fact that is intentionally kept hidden, which is contradictory in nature.\n\t<ul>\n\t\t<li><strong>Example:</strong> The treasure hunt was based on a famous and hidden fact about the ancient temple.</li>\n\t</ul>\n\t</li>\n\t<li><strong>Option 3: A popular and known fact</strong> (\u0932\u094b\u0915\u092a\u094d\u0930\u093f\u092f \u0914\u0930 \u091c\u094d\u091e\u093e\u0924 \u0924\u0925\u094d\u092f): Refers to a fact that is widely recognized or publicly acknowledged.\n\t<ul>\n\t\t<li><strong>Example:</strong> It is a popular and known fact that the Earth revolves around the Sun.</li>\n\t</ul>\n\t</li>\n</ul>\n", "pos": 0, "neg": 0}, {"n": 6, "si": 0, "text": "The following sentence has been split into four segments. Identify the segment that contains an error.<br />\nI regret / in notify that / the model you want/ is out of stock.", "comp": "", "opts": ["the model you want", "is out of stock", "I regret", "in notify that"], "cidx": 3, "sol": "<div><span style=\"\">The correct answer is <strong>Option 4</strong>.</span></div>\n\n<div>&nbsp;</div>\n\n<div><span style=\"\"><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/key-point-image.png\" width=\"26px\" /> <strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Key Points</u></span></strong></span></span></div>\n\n<ul>\n\t<li><span style=\"\">The phrase &quot;<strong>in notify</strong>&quot; is grammatically incorrect.</span></li>\n\t<li><span style=\"\">The correct expression should be &quot;<strong>to notify</strong>&quot; as the verb &quot;regret&quot; is followed by an infinitive (&quot;to&quot; + base verb) when expressing formal notification or announcements.</span></li>\n\t<li><span style=\"\">Thus, the corrected sentence should be: &quot;<em>I regret to notify that the model you want is out of stock.</em>&quot;</span></li>\n\t<li><span style=\"\">Therefore, the grammatical error lies in <strong>segment 2</strong>.</span></li>\n</ul>\n\n<div><span style=\"\">Therefore, the correct answer is <strong>Option 4</strong>.</span></div>\n\n<div>&nbsp;</div>\n\n<div><span style=\"\"><strong>Correct Sentence:</strong> <em>&quot;I regret <strong>to notify</strong> that the model you want is out of stock.&quot;</em></span></div>\n\n<div>&nbsp;</div>\n\n<div><span style=\"\"><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/additional-information-image.png\" width=\"26px\" /> <strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Additional Information</u></span></strong></span></span></div>\n\n<ul>\n\t<li><span style=\"\">Use &quot;<strong>regret to + verb</strong>&quot; when expressing formal regret about an action you&#39;re doing now or about to do (e.g., regret to inform, regret to announce).</span></li>\n\t<li><span style=\"\">Use &quot;<strong>regret + verb-ing</strong>&quot; when expressing sorrow about a past action (e.g., I regret saying that).</span></li>\n</ul>\n", "pos": 0, "neg": 0}, {"n": 7, "si": 0, "text": "Select the most appropriate meaning of the given idiom.<br />\nThrough thick and thin", "comp": "", "opts": ["To pass through thick and thin air", "To be supportive in both good and bad times", "To possess both thick and thin clothes", "To travel through thick and thin clouds"], "cidx": 1, "sol": "<p>The correct answer is: <b>Option 2</b> i.e. To be supportive in both good and bad times.</p>\n\n<p><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/key-point-image.png\" width=\"26px\" /><strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Key Points</u></span></strong></span></p>\n\n<ul>\n\t<li>The idiom <strong>&quot;Through thick and thin&quot;</strong> means to remain supportive and loyal in all circumstances, whether they are good or bad. (\u0938\u0941\u0916-\u0926\u0941\u0916 \u092e\u0947\u0902 \u0938\u093e\u0925 \u0926\u0947\u0928\u093e)\n\n\t<ul>\n\t\t<li><strong>Example:</strong> She stood by her best friend through thick and thin, no matter what challenges they faced.</li>\n\t</ul>\n\t</li>\n\t<li><strong>&quot;Thick and Thin&quot;</strong> refers to extremes or variations in conditions, emphasizing loyalty and support regardless of the situation. (\u092c\u0941\u0930\u0947 \u0914\u0930 \u0905\u091a\u094d\u091b\u0947 \u0938\u092e\u092f)\n\t<ul>\n\t\t<li><strong>Example:</strong> A true friend is someone who stays with you through thick and thin.</li>\n\t</ul>\n\t</li>\n</ul>\n\n<p>Therefore, the correct answer is: <strong>Option 2</strong>.</p>\n\n<p><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/additional-information-image.png\" width=\"26px\" /><strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Additional Information</u></span></strong></span></p>\n\n<p>Here are the other options explained along with their Hindi meanings and example sentences:</p>\n\n<ul>\n\t<li><strong>Option 1: To pass through thick and thin air</strong> (\u092e\u094b\u091f\u0940 \u0914\u0930 \u092a\u0924\u0932\u0940 \u0939\u0935\u093e \u0915\u0947 \u092c\u0940\u091a \u0938\u0947 \u0917\u0941\u091c\u0930\u0928\u093e): This option is incorrect as it misinterprets the idiom.\n\n\t<ul>\n\t\t<li><strong>Example:</strong> This phrase does not have a valid meaning in English.</li>\n\t</ul>\n\t</li>\n\t<li><strong>Option 3: To possess both thick and thin clothes</strong> (\u092e\u094b\u091f\u0940 \u0914\u0930 \u092a\u0924\u0932\u0940 \u0915\u092a\u0921\u093c\u0947 \u0930\u0916\u0928\u093e): This option is unrelated to the idiom and refers to having different types of clothing.\n\t<ul>\n\t\t<li><strong>Example:</strong> I packed both thick and thin clothes for my trip to the mountains.</li>\n\t</ul>\n\t</li>\n\t<li><strong>Option 4: To travel through thick and thin clouds</strong> (\u092e\u094b\u091f\u0940 \u0914\u0930 \u092a\u0924\u0932\u0940 \u092c\u093e\u0926\u0932\u094b\u0902 \u0915\u0947 \u092c\u0940\u091a \u0938\u0947 \u092f\u093e\u0924\u094d\u0930\u093e \u0915\u0930\u0928\u093e): This option incorrectly assumes the idiom refers to physical travel.\n\t<ul>\n\t\t<li><strong>Example:</strong> Pilots often navigate through thick and thin clouds during flights, but this has no connection to the idiom.</li>\n\t</ul>\n\t</li>\n</ul>\n", "pos": 0, "neg": 0}, {"n": 8, "si": 0, "text": "Select the INCORRECTLY spelt word.", "comp": "", "opts": ["Sculpter", "Pursuit", "Almighty", "Stampede"], "cidx": 0, "sol": "<p>The correct answer is: <b>Option 1</b>.</p>\n\n<p><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/key-point-image.png\" width=\"26px\" /><strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Key Points</u></span></strong></span></p>\n\n<ul>\n\t<li>The word <strong>&quot;Sculpter&quot;</strong> is incorrectly spelled. The correct spelling is <strong>&quot;Sculptor&quot;</strong>. (\u092e\u0942\u0930\u094d\u0924\u093f\u0915\u093e\u0930)\n\n\t<ul>\n\t\t<li><strong>Meaning:</strong> A person who creates sculptures as an art form. (\u092e\u0942\u0930\u094d\u0924\u093f\u092f\u093e\u0902 \u092c\u0928\u093e\u0928\u0947 \u0935\u093e\u0932\u093e \u0935\u094d\u092f\u0915\u094d\u0924\u093f)</li>\n\t\t<li><strong>Example:</strong> The sculptor created a magnificent statue of the goddess.</li>\n\t</ul>\n\t</li>\n\t<li>The correct word, <strong>&quot;Sculptor&quot;</strong>, refers to a professional artist who carves, molds, or shapes materials like stone, wood, or metal into artistic forms. (\u092e\u0942\u0930\u094d\u0924\u093f\u0915\u093e\u0930)\n\t<ul>\n\t\t<li><strong>Example:</strong> Michelangelo is one of the most famous sculptors in history.</li>\n\t</ul>\n\t</li>\n</ul>\n\n<p>Therefore, the correct answer is: <strong>Option 1</strong>.</p>\n\n<p><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/additional-information-image.png\" width=\"26px\" /><strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Additional Information</u></span></strong></span></p>\n\n<p>Here are the other options explained along with their Hindi meanings and example sentences:</p>\n\n<ul>\n\t<li><strong>Pursuit</strong> (\u0905\u0928\u0941\u0938\u0930\u0923): The act of following or striving to achieve something.\n\n\t<ul>\n\t\t<li><strong>Example:</strong> His pursuit of knowledge led him to explore different cultures around the world.</li>\n\t</ul>\n\t</li>\n\t<li><strong>Almighty</strong> (\u0938\u0930\u094d\u0935\u0936\u0915\u094d\u0924\u093f\u092e\u093e\u0928): Having complete power; often used to refer to God.\n\t<ul>\n\t\t<li><strong>Example:</strong> People of various faiths pray to the Almighty for guidance and blessings.</li>\n\t</ul>\n\t</li>\n\t<li><strong>Stampede</strong> (\u0905\u092b\u0930\u093e-\u0924\u092b\u0930\u0940): A sudden, panicked rush of a group of animals or people.\n\t<ul>\n\t\t<li><strong>Example:</strong> The sound of a gunshot caused a stampede among the crowd at the event.</li>\n\t</ul>\n\t</li>\n</ul>\n", "pos": 0, "neg": 0}, {"n": 9, "si": 0, "text": "Select the option that will improve the underlined part of the given sentence. In case no improvement is needed, select &lsquo;No improvement required&rsquo;.<br />\nWhen Shina reached the bus stand, she realised that&nbsp;<u>she has left her wallet</u> at home.", "comp": "", "opts": ["No improvement required", "she had left her wallet", "she leaves her wallet", "she had been left her wallet"], "cidx": 1, "sol": "<div><span style=\"\">The correct answer is <strong>Option 2</strong>.</span></div>\n\n<div>&nbsp;</div>\n\n<div><span style=\"\"><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/key-point-image.png\" width=\"26px\" /> <strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Key Points</u></span></strong></span></span></div>\n\n<ul>\n\t<li><span style=\"\">The sentence is written in the **past tense**, as indicated by &quot;reached&quot; and &quot;realised&quot;.</span></li>\n\t<li><span style=\"\">The action of **leaving the wallet** occurred **before** Shina realised it, so the **past perfect tense** should be used.</span></li>\n\t<li><span style=\"\">The past perfect form is &quot;<strong>she had left her wallet</strong>&quot;, which correctly indicates a completed action before another past action.</span></li>\n\t<li><span style=\"\">Hence, the underlined part &quot;she has left her wallet&quot; must be changed to &quot;<strong>she had left her wallet</strong>&quot;.</span></li>\n</ul>\n\n<div><span style=\"\">Therefore, the correct answer is <strong>Option 2</strong>.</span></div>\n\n<div>&nbsp;</div>\n\n<div><span style=\"\"><strong>Correct Sentence:</strong> <em>&quot;When Shina reached the bus stand, she realised that <strong>she had left her wallet</strong> at home.&quot;</em></span></div>\n\n<div>&nbsp;</div>\n\n<div><span style=\"\"><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/additional-information-image.png\" width=\"26px\" /> <strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Additional Information</u></span></strong></span></span></div>\n\n<ul>\n\t<li><span style=\"\"><strong>&quot;Has left&quot;</strong> is present perfect, which is incorrect in a fully past narrative.</span></li>\n\t<li><span style=\"\"><strong>&quot;Leaves&quot;</strong> is simple present; unsuitable for past events.</span></li>\n\t<li><span style=\"\"><strong>&quot;Had been left&quot;</strong> is passive and incorrectly formed here.</span></li>\n</ul>\n", "pos": 0, "neg": 0}, {"n": 10, "si": 0, "text": "Select the grammatically correct sentence from the given options.", "comp": "", "opts": ["He is famous for all his contributions for weekly magazines.", "He is famous for all his contributions to weekly magazines.", "He is more famous for all his contributions for weekly magazines.", "He is more famous for all his contributions to weekly magazines."], "cidx": 1, "sol": "<div><span style=\"\">The correct answer is <strong>Option 2</strong>.</span></div>\n\n<div>&nbsp;</div>\n\n<div><span style=\"\"><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/key-point-image.png\" width=\"26px\" /> <strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Key Points</u></span></strong></span></span></div>\n\n<ul>\n\t<li><span style=\"\">In the sentence &quot;<strong>He is famous for all his contributions to weekly magazines</strong>&quot;, the preposition &quot;<strong>to</strong>&quot; is used correctly to indicate the direction or target of his contributions.</span></li>\n\t<li><span style=\"\">The correct preposition to use when referring to contributions made to an entity or cause is &quot;<strong>to</strong>&quot; (e.g., contributions to a cause, contributions to a magazine).</span></li>\n\t<li><span style=\"\">Other options are incorrect because they use &quot;<strong>for</strong>&quot; inappropriately: </span>\n\t<ul>\n\t\t<li><span style=\"\"><strong>Option 1:</strong> &quot;Contributions for weekly magazines&quot; does not convey the intended meaning of contributing to magazines.</span></li>\n\t\t<li><span style=\"\"><strong>Option 3:</strong> The use of &quot;more famous&quot; is redundant without additional context or comparison. The preposition should still be &quot;to&quot; when talking about contributions.</span></li>\n\t\t<li><span style=\"\"><strong>Option 4:</strong> &quot;More famous for contributions to&quot; does not make sense grammatically and contextually as it lacks a proper comparison.</span></li>\n\t</ul>\n\t<span style=\"\"> </span></li>\n</ul>\n\n<div><span style=\"\">Therefore, the correct answer is <strong>Option 2</strong>.</span></div>\n\n<div>&nbsp;</div>\n\n<div><span style=\"\"><strong>Correct Sentence:</strong> <em>&quot;He is famous for all his contributions <strong>to</strong> weekly magazines.&quot;</em></span></div>\n\n<div>&nbsp;</div>\n\n<div><span style=\"\"><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/additional-information-image.png\" width=\"26px\" /> <strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Additional Information</u></span></strong></span></span></div>\n\n<ul>\n\t<li><span style=\"\">The preposition &quot;<strong>to</strong>&quot; indicates the direction or target of the action (e.g., contributions to charity, to an organization).</span></li>\n\t<li><span style=\"\">&quot;For&quot; is typically used when indicating the reason for something or in exchange for something (e.g., famous for his skills, paying for a book).</span></li>\n</ul>\n", "pos": 0, "neg": 0}, {"n": 11, "si": 0, "text": "Select the most appropriate synonym of the underlined word.<br />\nThe corporator gathered heaps of curses, and his&nbsp;<u>misdeeds</u> can never be forgiven by the people.", "comp": "", "opts": ["Consequences", "Arguments", "Transgressions", "Confrontation"], "cidx": 2, "sol": "<p>The correct answer is: <b>Option 3</b>.</p>\n\n<p><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/key-point-image.png\" width=\"26px\" /><strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Key Points</u></span></strong></span></p>\n\n<ul>\n\t<li>The word <strong>&quot;misdeeds&quot;</strong> refers to bad or immoral actions that are wrong or sinful. (\u0915\u0941\u0915\u0930\u094d\u092e)\n\n\t<ul>\n\t\t<li><strong>Example:</strong> His misdeeds during his term in office were widely criticized.</li>\n\t</ul>\n\t</li>\n\t<li><strong>&quot;Transgressions&quot;</strong> are violations of laws, rules, or moral codes. It refers to actions that go beyond acceptable limits. (\u0909\u0932\u094d\u0932\u0902\u0918\u0928)\n\t<ul>\n\t\t<li><strong>Example:</strong> The transgressions committed by the employee led to strict disciplinary action.</li>\n\t</ul>\n\t</li>\n\t<li>Hence, the synonym of &quot;misdeeds&quot; is &quot;transgressions.&quot;</li>\n</ul>\n\n<p>Therefore, the correct answer is: <b>Option 3</b>.</p>\n\n<p><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/additional-information-image.png\" width=\"26px\" /><strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Additional Information</u></span></strong></span></p>\n\n<p>Here are the other options explained along with their Hindi meanings and example sentences:</p>\n\n<ul>\n\t<li><strong>Consequences</strong> (<span style=\"color: rgb(33, 37, 41);\">\u092a\u0930\u093f\u0923\u093e\u092e</span>): The results or effects of an action or decision.\n\n\t<ul>\n\t\t<li><strong>Example:</strong> He faced severe consequences for his reckless behavior.</li>\n\t</ul>\n\t</li>\n\t<li><strong>Arguments</strong> (<span style=\"color: rgb(33, 37, 41);\">\u0924\u0930\u094d\u0915</span>): Explanations or points put forth to support or oppose something.\n\t<ul>\n\t\t<li><strong>Example:</strong> Their arguments during the debate were well-reasoned and convincing.</li>\n\t</ul>\n\t</li>\n\t<li><strong>Confrontation</strong> (<span style=\"color: rgb(33, 37, 41);\">\u092e\u0941\u0920\u092d\u0947\u0921\u093c</span>): A direct conflict or face-to-face encounter, often involving opposition.\n\t<ul>\n\t\t<li><strong>Example:</strong> The confrontation between the two leaders escalated quickly.</li>\n\t</ul>\n\t</li>\n</ul>\n", "pos": 0, "neg": 0}, {"n": 12, "si": 0, "text": "Select the most appropriate ANTONYM of the underlined word<br />\n<br />\nIt is a <u>betterment</u> of his work.", "comp": "", "opts": ["Popularity", "Growth", "Improvement", "Worsening"], "cidx": 3, "sol": "<p>The correct answer is: <b>Option 4</b>.</p>\n\n<p><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/key-point-image.png\" width=\"26px\" /><strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Key Points</u></span></strong></span></p>\n\n<ul>\n\t<li>The word <strong>&quot;betterment&quot;</strong> means improvement or progress in something; it signifies enhancement or a positive change. (\u0938\u0941\u0927\u093e\u0930)\n\n\t<ul>\n\t\t<li><strong>Example:</strong> The new policies aim at the betterment of living conditions for all citizens.</li>\n\t</ul>\n\t</li>\n\t<li><strong>&quot;Worsening&quot;</strong> refers to a decline or deterioration in the condition, quality, or situation of something; it is the opposite of betterment. (\u092c\u093f\u0917\u0921\u093c\u0928\u093e)\n\t<ul>\n\t\t<li><strong>Example:</strong> The worsening weather forced us to cancel the outdoor event.</li>\n\t</ul>\n\t</li>\n\t<li>Hence, we can infer that the antonym of <strong>&#39;betterment&#39;</strong> is <strong>&#39;worsening&#39;</strong>.</li>\n</ul>\n\n<p>Therefore, the correct answer is: <strong>Option 4</strong>.</p>\n\n<p><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/additional-information-image.png\" width=\"26px\" /><strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Additional Information</u></span></strong></span></p>\n\n<p>Here are the other options explained along with their Hindi meanings and example sentences:</p>\n\n<ul>\n\t<li><strong>Popularity</strong> (<span style=\"color: rgb(33, 37, 41);\">\u0932\u094b\u0915\u092a\u094d\u0930\u093f\u092f\u0924\u093e</span>): The state of being liked, admired, or supported by many people.\n\n\t<ul>\n\t\t<li><strong>Example:</strong> Her popularity grew after her recent achievements in sports.</li>\n\t</ul>\n\t</li>\n\t<li><strong>Growth</strong> (<span style=\"color: rgb(33, 37, 41);\">\u0935\u0943\u0926\u094d\u0927\u093f</span>): Increase in size, number, or importance.\n\t<ul>\n\t\t<li><strong>Example:</strong> The growth of the company has been phenomenal this year.</li>\n\t</ul>\n\t</li>\n\t<li><strong>Improvement</strong> (<span style=\"color: rgb(33, 37, 41);\">\u0938\u0941\u0927\u093e\u0930</span>): The process of making something better or enhancing its quality.\n\t<ul>\n\t\t<li><strong>Example:</strong> There has been a noticeable improvement in her performance at work.</li>\n\t</ul>\n\t</li>\n</ul>\n", "pos": 0, "neg": 0}, {"n": 13, "si": 0, "text": "Select the most appropriate option to fill in the blank.<br />\nSarah said that she hates it when people ______ at her.", "comp": "", "opts": ["stare", "star", "steer", "stair"], "cidx": 0, "sol": "<div><span style=\"\">The correct answer is &#39;<strong>stare</strong>&#39;.</span></div>\n\n<div>&nbsp;</div>\n\n<div><span style=\"\"><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/key-point-image.png\" width=\"26px\" /> <strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Key Points</u></span></strong></span></span></div>\n\n<ul>\n\t<li><span style=\"\">The verb &quot;<strong>stare</strong>&quot; means to look at someone with a fixed gaze, often for a prolonged period, which fits the context of the sentence perfectly.</span></li>\n\t<li><span style=\"\">The other options do not fit in this context: </span>\n\t<ul>\n\t\t<li><span style=\"\"><strong>Star</strong> &ndash; noun, referring to a celestial body or a famous person, not applicable here.</span></li>\n\t\t<li><span style=\"\"><strong>Steer</strong> &ndash; verb, meaning to guide or control something, unrelated to the action of looking.</span></li>\n\t\t<li><span style=\"\"><strong>Stair</strong> &ndash; noun, referring to a step or series of steps, does not fit the context.</span></li>\n\t</ul>\n\t<span style=\"\"> </span></li>\n</ul>\n\n<div><span style=\"\">Therefore, the correct answer is &#39;<strong>Option 1</strong>&#39;.</span></div>\n\n<div>&nbsp;</div>\n\n<div><span style=\"\"><strong>Complete Sentence:</strong> <em>Sarah said that she hates it when people <u><span style=\"font-weight: bolder;\">stare</span></u> at her.</em></span></div>\n\n<div>&nbsp;</div>\n\n<div><span style=\"\"><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/additional-information-image.png\" width=\"26px\" /> <strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Additional Information</u></span></strong></span></span></div>\n\n<ul>\n\t<li><span style=\"\"><strong>Stare</strong> refers to looking at something or someone with a fixed or intense gaze.</span></li>\n\t<li><span style=\"\">In this context, &quot;stare&quot; is used to describe an uncomfortable or intrusive action of looking at someone for an extended period.</span></li>\n</ul>\n", "pos": 0, "neg": 0}, {"n": 14, "si": 0, "text": "Select the most appropriate idiom that can substitute the underlined segment in the given sentence.<br />\n<br />\nMary appeared for the test. She was <u>waiting anxiously</u> for the test result.", "comp": "", "opts": ["a piece of cake", "hitting the nail on the head", "on pins and needles", "jumping through hoops"], "cidx": 2, "sol": "<p>The correct answer is: <b>Option 3</b>.</p>\n\n<p><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/key-point-image.png\" width=\"26px\" /><strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Key Points</u></span></strong></span></p>\n\n<ul>\n\t<li>The idiom <strong>&quot;on pins and needles&quot;</strong> means to be in a state of anxious suspense or nervous anticipation. (\u092c\u0947\u091a\u0948\u0928\u0940 \u092f\u093e \u0924\u0928\u093e\u0935\u092a\u0942\u0930\u094d\u0923 \u092a\u094d\u0930\u0924\u0940\u0915\u094d\u0937\u093e \u092e\u0947\u0902 \u0939\u094b\u0928\u093e)\n\n\t<ul>\n\t\t<li><strong>Example: </strong>She was on pins and needles waiting for the results of her job interview.</li>\n\t</ul>\n\t</li>\n\t<li>The sentence describes Mary as anxiously awaiting her test results, which aligns perfectly with the meaning of &quot;on pins and needles&quot;. (\u092c\u0947\u091a\u0948\u0928\u0940 \u0938\u0947 \u0907\u0902\u0924\u091c\u093e\u0930 \u0915\u0930\u0928\u093e)\n\t<ul>\n\t\t<li><strong>Example: </strong>Mary appeared for the test and was on pins and needles waiting for the outcome.</li>\n\t</ul>\n\t</li>\n</ul>\n\n<p>Therefore, the correct answer is: <strong>Option 3</strong>.</p>\n\n<p><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/additional-information-image.png\" width=\"26px\" /><strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Additional Information</u></span></strong></span></p>\n\n<p>Here are the other options explained along with their Hindi meanings and example sentences:</p>\n\n<ul>\n\t<li><strong>Option 1: A piece of cake </strong>(<span style=\"color: rgb(33, 37, 41);\">\u092c\u0939\u0941\u0924 \u0906\u0938\u093e\u0928 \u0915\u093e\u092e</span>): Refers to something that is very easy to do.\n\n\t<ul>\n\t\t<li><strong>Example:</strong> Solving that math problem was a piece of cake for her.</li>\n\t</ul>\n\t</li>\n\t<li><strong>Option 2: Hitting the nail on the head </strong>(<span style=\"color: rgb(33, 37, 41);\">\u092c\u093f\u0932\u0915\u0941\u0932 \u0938\u0939\u0940 \u092c\u093e\u0924 \u0915\u0939\u0928\u093e</span>): Refers to expressing something accurately or doing something perfectly.\n\t<ul>\n\t\t<li><strong>Example:</strong> You really hit the nail on the head with your analysis of the situation.</li>\n\t</ul>\n\t</li>\n\t<li><strong>Option 4: Jumping through hoops </strong>(<span style=\"color: rgb(33, 37, 41);\">\u0915\u0920\u093f\u0928 \u092a\u094d\u0930\u092f\u093e\u0938 \u0915\u0930\u0928\u093e</span>): Refers to going through a lot of effort or difficulties to achieve something.\n\t<ul>\n\t\t<li><strong>Example:</strong> I had to jump through hoops to get the approval for this project.</li>\n\t</ul>\n\t</li>\n</ul>\n", "pos": 0, "neg": 0}, {"n": 15, "si": 0, "text": "Select the option that can be used as a one-word substitute for the given phrase.<br />\n<br />\n<u>A medicine to counteract the effect of another medicine</u>", "comp": "", "opts": ["Alimony", "Antibiotic", "Antidote", "Anticoagulant"], "cidx": 2, "sol": "<p>The correct answer is: <b>Antidote</b>.</p>\n\n<p><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/key-point-image.png\" width=\"26px\" /><strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Key Points</u></span></strong></span></p>\n\n<ul>\n\t<li>The word <strong>&quot;Antidote&quot;</strong> refers to a medicine or substance that counteracts the effects of poison or another harmful substance. (\u092a\u094d\u0930\u0924\u093f\u0935\u093f\u0937)\n\n\t<ul>\n\t\t<li><strong>Example:</strong> Doctors administered an antidote to reverse the effects of the snake venom.</li>\n\t</ul>\n\t</li>\n\t<li>It can also metaphorically refer to anything that counteracts or neutralizes an unpleasant feeling or situation. (\u092a\u094d\u0930\u0924\u093f\u0915\u093e\u0930\u0915)\n\t<ul>\n\t\t<li><strong>Example:</strong> Laughter is often considered an antidote to stress and sadness.</li>\n\t</ul>\n\t</li>\n\t<li>Hence, the correct word is <strong>&quot;Antidote&quot;</strong>, as it directly addresses the phrase &quot;A medicine to counteract the effect of another medicine.&quot;</li>\n</ul>\n\n<p>Therefore, the correct answer is: <strong>Antidote</strong>.</p>\n\n<p><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/additional-information-image.png\" width=\"26px\" /><strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Additional Information</u></span></strong></span></p>\n\n<p>Here are the other options explained along with their Hindi meanings and example sentences:</p>\n\n<ul>\n\t<li><strong>Alimony</strong> (<span style=\"color: rgb(33, 37, 41);\">\u092d\u0930\u0923-\u092a\u094b\u0937\u0923</span>): Financial support paid to a spouse after divorce or separation.\n\n\t<ul>\n\t\t<li><strong>Example:</strong> The court ordered him to pay alimony to his ex-wife after their divorce.</li>\n\t</ul>\n\t</li>\n\t<li><strong>Antibiotic</strong> (<span style=\"color: rgb(33, 37, 41);\">\u092a\u094d\u0930\u0924\u093f\u091c\u0948\u0935\u093f\u0915</span>): A medicine that inhibits the growth of or destroys microorganisms.\n\t<ul>\n\t\t<li><strong>Example:</strong> The doctor prescribed antibiotics to treat the bacterial infection.</li>\n\t</ul>\n\t</li>\n\t<li><strong>Anticoagulant</strong> (<span style=\"color: rgb(33, 37, 41);\">\u0930\u0915\u094d\u0924 \u092a\u0924\u0932\u093e \u0915\u0930\u0928\u0947 \u0935\u093e\u0932\u0940 \u0926\u0935\u093e</span>): A substance that prevents blood clotting.\n\t<ul>\n\t\t<li><strong>Example:</strong> Patients with heart conditions are often prescribed anticoagulants to prevent blood clots.</li>\n\t</ul>\n\t</li>\n</ul>\n", "pos": 0, "neg": 0}, {"n": 16, "si": 0, "text": "The following sentence has been split into four segments. Identify the segment that contains grammatical error(s).<br />\n<br />\nAt the zoo, a curious child / fed an elephant some peanuts, / while enthusiastic group of the visitors / watched in amazement.", "comp": "", "opts": ["At the zoo, a curious child", "while enthusiastic group of the visitors", "fed an elephant some peanuts", "watched in amazement."], "cidx": 1, "sol": "<div><span style=\"\">The correct answer is <strong>Option 2</strong>.</span></div>\n\n<div>&nbsp;</div>\n\n<div><span style=\"\"><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/key-point-image.png\" width=\"26px\" /> <strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Key Points</u></span></strong></span></span></div>\n\n<ul>\n\t<li><span style=\"\">The phrase &quot;<strong>while enthusiastic group of the visitors</strong>&quot; is grammatically incorrect due to a missing article.</span></li>\n\t<li><span style=\"\">Before a singular countable noun like &quot;<strong>group</strong>&quot;, an article is required &mdash; here, it should be &quot;<strong>an enthusiastic group</strong>&quot;.</span></li>\n\t<li><span style=\"\">Also, the phrase &quot;<strong>of the visitors</strong>&quot; is correct, but the article must come before the adjective &quot;enthusiastic&quot; that qualifies &quot;group&quot;.</span></li>\n\t<li><span style=\"\">So, the corrected phrase should be: &quot;<strong>while an enthusiastic group of the visitors</strong>&quot;.</span></li>\n</ul>\n\n<div><span style=\"\">Therefore, the correct answer is <strong>Option 2</strong>.</span></div>\n\n<div>&nbsp;</div>\n\n<div><span style=\"\"><strong>Correct Sentence:</strong> <em>&quot;At the zoo, a curious child fed an elephant some peanuts, while <strong>an enthusiastic group of the visitors</strong> watched in amazement.&quot;</em></span></div>\n\n<div>&nbsp;</div>\n\n<div><span style=\"\"><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/additional-information-image.png\" width=\"26px\" /> <strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Additional Information</u></span></strong></span></span></div>\n\n<ul>\n\t<li><span style=\"\"><strong>Option 1:</strong> Grammatically correct &ndash; it sets the scene.</span></li>\n\t<li><span style=\"\"><strong>Option 3:</strong> Correct usage of verb and object &ndash; &quot;fed an elephant some peanuts.&quot;</span></li>\n\t<li><span style=\"\"><strong>Option 4:</strong> Correct past tense and adverb phrase &ndash; &quot;watched in amazement.&quot;</span></li>\n</ul>\n", "pos": 0, "neg": 0}, {"n": 17, "si": 0, "text": "Select the most appropriate synonym of the given word.<br />\n<br />\nContaminate", "comp": "", "opts": ["Clean", "purify", "Excel", "Pollute"], "cidx": 3, "sol": "<p>The correct answer is: <b>Option 4</b>.</p>\n\n<p><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/key-point-image.png\" width=\"26px\" /><strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Key Points</u></span></strong></span></p>\n\n<ul>\n\t<li>The word <strong>&quot;Contaminate&quot;</strong> means to make something impure by adding or introducing harmful substances. (\u0926\u0942\u0937\u093f\u0924 \u0915\u0930\u0928\u093e)\n\n\t<ul>\n\t\t<li><strong>Example:</strong> The factory&#39;s waste contaminated the nearby river, making it unsafe for drinking.</li>\n\t</ul>\n\t</li>\n\t<li><strong>&quot;Pollute&quot;</strong> refers to the act of introducing harmful substances into the environment, which negatively affects its purity or cleanliness. (\u092a\u094d\u0930\u0926\u0942\u0937\u093f\u0924 \u0915\u0930\u0928\u093e)\n\t<ul>\n\t\t<li><strong>Example:</strong> The use of plastics has significantly polluted the oceans.</li>\n\t</ul>\n\t</li>\n\t<li>Hence, we can infer that &quot;Pollute&quot; is the most appropriate synonym for &quot;Contaminate.&quot;</li>\n</ul>\n\n<p>Therefore, the correct answer is: <strong>Option 4</strong>.</p>\n\n<p><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/additional-information-image.png\" width=\"26px\" /><strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Additional Information</u></span></strong></span></p>\n\n<p>Here are the other options explained along with their Hindi meanings and example sentences:</p>\n\n<ul>\n\t<li><strong>Clean</strong> (<span style=\"color: rgb(33, 37, 41);\">\u0938\u093e\u092b</span>): Refers to the state of being free from dirt, impurities, or harmful substances.\n\n\t<ul>\n\t\t<li><strong>Example:</strong> The maid cleaned the house thoroughly before the guests arrived.</li>\n\t</ul>\n\t</li>\n\t<li><strong>Purify</strong> (<span style=\"color: rgb(33, 37, 41);\">\u0936\u0941\u0926\u094d\u0927 \u0915\u0930\u0928\u093e</span>): To remove contaminants or impurities from something.\n\t<ul>\n\t\t<li><strong>Example:</strong> The water purifier ensures clean and safe drinking water.</li>\n\t</ul>\n\t</li>\n\t<li><strong>Excel</strong> (<span style=\"color: rgb(33, 37, 41);\">\u0936\u094d\u0930\u0947\u0937\u094d\u0920 \u0939\u094b\u0928\u093e</span>): To be exceptionally good at something or to surpass others.\n\t<ul>\n\t\t<li><strong>Example:</strong> She excels in mathematics and consistently tops her class.</li>\n\t</ul>\n\t</li>\n</ul>\n", "pos": 0, "neg": 0}, {"n": 18, "si": 0, "text": "From the given options, identify the sentence which is in the positive degree.", "comp": "", "opts": ["I have a greater idea in this regard.", "His brother is an intelligent boy.", "She is the most beautiful girl of the class.", "They are playing hockey with longer sticks."], "cidx": 1, "sol": "<div><span style=\"\">The correct answer is <strong>Option 2</strong>.</span></div>\n\n<div>&nbsp;</div>\n\n<div><span style=\"\"><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/key-point-image.png\" width=\"26px\" /> <strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Key Points</u></span></strong></span></span></div>\n\n<ul>\n\t<li><span style=\"\">The **positive degree** is used to describe a quality without making any comparison, such as simply stating a fact or characteristic.</span></li>\n\t<li><span style=\"\">In the sentence &quot;<strong>His brother is an intelligent boy</strong>,&quot; the adjective &quot;intelligent&quot; is in the **positive degree** as it simply describes his brother without comparing him to anyone else.</span></li>\n\t<li><span style=\"\">The other options use comparative or superlative degrees: </span>\n\t<ul>\n\t\t<li><span style=\"\"><strong>Option 1:</strong> &quot;Greater&quot; is a **comparative degree**, indicating a comparison of two things.</span></li>\n\t\t<li><span style=\"\"><strong>Option 3:</strong> &quot;Most beautiful&quot; is a **superlative degree**, indicating the highest degree of beauty among a group.</span></li>\n\t\t<li><span style=\"\"><strong>Option 4:</strong> &quot;Longer&quot; is a **comparative degree**, comparing the sticks to others.</span></li>\n\t</ul>\n\t<span style=\"\"> </span></li>\n</ul>\n\n<div><span style=\"\">Therefore, the correct answer is <strong>Option 2</strong>.</span></div>\n\n<div>&nbsp;</div>\n\n<div><span style=\"\"><strong>Correct Sentence:</strong> <em>&quot;His brother is an intelligent boy.&quot;</em></span></div>\n\n<div>&nbsp;</div>\n\n<div><span style=\"\"><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/additional-information-image.png\" width=\"26px\" /> <strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Additional Information</u></span></strong></span></span></div>\n\n<ul>\n\t<li><span style=\"\">The **positive degree** simply describes a quality without comparing it to others (e.g., smart, beautiful, tall).</span></li>\n\t<li><span style=\"\">The **comparative degree** is used to compare two things (e.g., smarter, more beautiful, taller).</span></li>\n\t<li><span style=\"\">The **superlative degree** is used to compare more than two things and shows the highest or lowest degree of a quality (e.g., smartest, most beautiful, tallest).</span></li>\n</ul>\n", "pos": 0, "neg": 0}, {"n": 19, "si": 0, "text": "Select the most appropriate ANTONYM of the underlined word in the given sentence.<br />\n<br />\nThe <u>ambiguous</u> statement of the leader raised criticism among the public.", "comp": "", "opts": ["Confusing", "Disorganized", "Clear", "Puzzled"], "cidx": 2, "sol": "<p>The correct answer is: <b>Option 3 (Clear)</b>.</p>\n\n<p><span style=\"display: flex; gap: 6px; align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/key-point-image.png\" width=\"26px\" /><strong><span style=\"vertical-align: middle; font-size: 21px;\"><u>Key Points</u></span></strong></span></p>\n\n<ul>\n\t<li>The word <strong>&quot;Ambiguous&quot;</strong> means something that is unclear, open to more than one interpretation, or difficult to understand. (\u0905\u0938\u094d\u092a\u0937\u094d\u091f)\n\n\t<ul>\n\t\t<li><strong>Example:</strong> The instructions provided were ambiguous, leading to confusion among the participants.</li>\n\t</ul>\n\t</li>\n\t<li><strong>&quot;Clear&quot;</strong> refers to something that is easy to understand, free from ambiguity, and straightforward. (\u0938\u094d\u092a\u0937\u094d\u091f)\n\t<ul>\n\t\t<li><strong>Example:</strong> The teacher gave clear instructions on how to complete the assignment.</li>\n\t</ul>\n\t</li>\n\t<li>Hence, we can infer that the opposite of <strong>&#39;ambiguous&#39;</strong> is <strong>&#39;clear&#39;</strong>.</li>\n</ul>\n\n<p>Therefore, the correct answer is: <strong>Option 3 (Clear)</strong>.</p>\n\n<p><span style=\"display: flex; gap: 6px; align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/additional-information-image.png\" width=\"26px\" /><strong><span style=\"vertical-align: middle; font-size: 21px;\"><u>Additional Information</u></span></strong></span></p>\n\n<p>Here are the other options explained along with their Hindi meanings and example sentences:</p>\n\n<ul>\n\t<li><strong>Confusing</strong> (\u092d\u094d\u0930\u093e\u092e\u0915): Something that causes confusion or is difficult to understand.\n\n\t<ul>\n\t\t<li><strong>Example:</strong> The map was confusing, and we ended up taking the wrong route.</li>\n\t</ul>\n\t</li>\n\t<li><strong>Disorganized</strong> (\u0905\u0935\u094d\u092f\u0935\u0938\u094d\u0925\u093f\u0924): Lacking structure or order; chaotic.\n\t<ul>\n\t\t<li><strong>Example:</strong> The office was so disorganized that it was hard to find any documents.</li>\n\t</ul>\n\t</li>\n\t<li><strong>Puzzled</strong> (\u0939\u0948\u0930\u093e\u0928): Feeling confused or uncertain about something.\n\t<ul>\n\t\t<li><strong>Example:</strong> He looked puzzled when asked about the sudden change in plans.</li>\n\t</ul>\n\t</li>\n</ul>\n", "pos": 0, "neg": 0}, {"n": 20, "si": 0, "text": "Select the most appropriate option to fill in the blank.<br />\nFrom contacting our loved ones to buying groceries for our daily needs, mobile phones fulfilled our every requirement during the COVID-19 pandemic. Not only during the pandemic, but mobile phones have also ________ our needs since the time of their invention.", "comp": "", "opts": ["exasperated", "served", "annoyed", "incensed"], "cidx": 1, "sol": "<div><span style=\"\">The correct answer is &#39;<strong>served</strong>&#39;.</span></div>\n\n<div>&nbsp;</div>\n\n<div><span style=\"\"><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/key-point-image.png\" width=\"26px\" /> <strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Key Points</u></span></strong></span></span></div>\n\n<ul>\n\t<li><span style=\"\">The verb &quot;<strong>served</strong>&quot; means to fulfill a function or purpose, which fits the context of the sentence where mobile phones have been fulfilling various needs since their invention.</span></li>\n\t<li><span style=\"\">Other options do not fit: </span>\n\t<ul>\n\t\t<li><span style=\"\"><strong>Exasperated</strong> means to irritate or frustrate, which is the opposite of fulfilling needs.</span></li>\n\t\t<li><span style=\"\"><strong>Annoyed</strong> means irritated, which again does not fit in the context of fulfilling needs.</span></li>\n\t\t<li><span style=\"\"><strong>Incensed</strong> means very angry, which is also unrelated to fulfilling needs.</span></li>\n\t</ul>\n\t<span style=\"\"> </span></li>\n</ul>\n\n<div><span style=\"\">Therefore, the correct answer is &#39;<strong>Option 2</strong>&#39;.</span></div>\n\n<div>&nbsp;</div>\n\n<div><span style=\"\"><strong>Complete Sentence:</strong> <em>&quot;Not only during the pandemic, but mobile phones have also <strong>served</strong> our needs since the time of their invention.&quot;</em></span></div>\n\n<div>&nbsp;</div>\n\n<div><span style=\"\"><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/additional-information-image.png\" width=\"26px\" /> <strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Additional Information</u></span></strong></span></span></div>\n\n<ul>\n\t<li><span style=\"\"><strong>Served</strong> is the most appropriate word when talking about fulfilling needs, providing assistance, or fulfilling a function or purpose.</span></li>\n\t<li><span style=\"\">&quot;Exasperated,&quot; &quot;annoyed,&quot; and &quot;incensed&quot; have negative connotations and do not align with the positive tone of fulfilling needs.</span></li>\n</ul>\n", "pos": 0, "neg": 0}, {"n": 21, "si": 0, "text": "Select the most appropriate option to fill in blank number 1.", "comp": "In the following passage, some words have been deleted. Read the passage carefully and select the most appropriate option to fill in each blank.<br />\n<br />\nIt was Saturday evening last week. My parents and younger sister had (1)_______ to my uncle's house to (2)______the day. I had stayed back to prepare for a class test. At 5:00 p.m, someone (3)_____the door bell. To my shock and dismay, one of my distant relatives, Mr. Sinha (4)______ standing with his suitcase. I had to call him in most unwillingly. He was a big bore and nothing less than a chatterbox. I asked his preference (5)____ coffee and tea.", "opts": ["gone", "went", "go", "going"], "cidx": 0, "sol": "<div><span style=\"\">The correct answer is &#39;<strong>gone</strong>&#39;.</span></div>\n\n<div>&nbsp;</div>\n\n<div><span style=\"\"><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/key-point-image.png\" width=\"26px\" /> <strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Key Points</u></span></strong> </span></span></div>\n\n<ul>\n\t<li><span style=\"\">The sentence is in the **past perfect tense**, which is used to show that an action was completed before another action or time in the past.</span></li>\n\t<li><span style=\"\">The verb **&quot;had&quot;** indicates past perfect, and it must be followed by the **past participle** form of the verb.</span></li>\n\t<li><span style=\"\">The correct past participle of &quot;go&quot; is **&quot;gone&quot;**, making &quot;had gone&quot; the grammatically correct structure.</span></li>\n\t<li><span style=\"\">Other options are incorrect: &quot;went&quot; is simple past, &quot;go&quot; is base form, and &quot;going&quot; is present participle &mdash; none of which fit after &quot;had&quot;.</span></li>\n</ul>\n\n<div><span style=\"\">Therefore, the correct answer is &#39;<strong>Option 1</strong>&#39;.</span></div>\n\n<div>&nbsp;</div>\n\n<div><span style=\"color: rgb(33, 37, 41);\"><span style=\"font-weight: bolder;\">Complete Sentence: </span> <em>My parents and younger sister had <u><span style=\"font-weight: bolder;\">gone</span></u> to my uncle&#39;s house to spend the day.</em> </span></div>\n\n<div>&nbsp;</div>\n\n<div><span style=\"\"><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/additional-information-image.png\" width=\"26px\" /> <strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Additional Information</u></span></strong> </span></span></div>\n\n<ul>\n\t<li><span style=\"\">&quot;Went&quot; (simple past) is used alone for completed past actions (e.g., They went to the market).</span></li>\n\t<li><span style=\"\">&quot;Go&quot; (base form) is used with modals or present forms (e.g., They will go tomorrow).</span></li>\n\t<li><span style=\"\">&quot;Going&quot; (present participle) is used in continuous tenses (e.g., They are going now).</span></li>\n</ul>\n", "pos": 0, "neg": 0}, {"n": 22, "si": 0, "text": "Select the most appropriate option to fill in blank number 2.", "comp": "In the following passage, some words have been deleted. Read the passage carefully and select the most appropriate option to fill in each blank.<br />\n<br />\nIt was Saturday evening last week. My parents and younger sister had (1)_______ to my uncle's house to (2)______the day. I had stayed back to prepare for a class test. At 5:00 p.m, someone (3)_____the door bell. To my shock and dismay, one of my distant relatives, Mr. Sinha (4)______ standing with his suitcase. I had to call him in most unwillingly. He was a big bore and nothing less than a chatterbox. I asked his preference (5)____ coffee and tea.", "opts": ["spent", "spend", "spends", "spending"], "cidx": 1, "sol": "<div><span style=\"\">The correct answer is &#39;<strong>spend</strong>&#39;.</span></div>\n\n<div>&nbsp;</div>\n\n<div><span style=\"\"><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/key-point-image.png\" width=\"26px\" /> <strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Key Points</u></span></strong> </span></span></div>\n\n<ul>\n\t<li><span style=\"\">The verb &quot;to&quot; is followed by the **base form** of a verb (also called infinitive form) without &quot;to&quot; being part of the verb itself.</span></li>\n\t<li><span style=\"\">In the sentence, &quot;to spend the day&quot; is an infinitive phrase indicating **purpose** or **intention**.</span></li>\n\t<li><span style=\"\">Only option 2, &quot;<strong>spend</strong>&quot;, is in the correct base form and fits grammatically after &quot;to&quot;.</span></li>\n\t<li><span style=\"\">Other options like &quot;spent&quot; (past tense), &quot;spends&quot; (present tense), and &quot;spending&quot; (gerund) are not correct after &quot;to&quot;.</span></li>\n</ul>\n\n<div><span style=\"\">Therefore, the correct answer is &#39;<strong>Option 2</strong>&#39;.</span></div>\n\n<div>&nbsp;</div>\n\n<div><span style=\"color: rgb(33, 37, 41);\"><span style=\"font-weight: bolder;\">Complete Sentence: </span> <em>My parents and younger sister had gone to my uncle&#39;s house to <u><span style=\"font-weight: bolder;\">spend</span></u> the day.</em> </span></div>\n\n<div>&nbsp;</div>\n\n<div><span style=\"\"><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/additional-information-image.png\" width=\"26px\" /> <strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Additional Information</u></span></strong> </span></span></div>\n\n<ul>\n\t<li><span style=\"\">&quot;Spent&quot; is past tense (e.g., They spent the day at home) &mdash; incorrect here.</span></li>\n\t<li><span style=\"\">&quot;Spends&quot; is third person singular present (e.g., She spends too much time reading) &mdash; incorrect here.</span></li>\n\t<li><span style=\"\">&quot;Spending&quot; is the gerund or present participle (e.g., Spending time with family is fun) &mdash; not used after &quot;to&quot;.</span></li>\n</ul>\n", "pos": 0, "neg": 0}, {"n": 23, "si": 0, "text": "Select the most appropriate option to fill in blank number 3.", "comp": "In the following passage, some words have been deleted. Read the passage carefully and select the most appropriate option to fill in each blank.<br />\n<br />\nIt was Saturday evening last week. My parents and younger sister had (1)_______ to my uncle's house to (2)______the day. I had stayed back to prepare for a class test. At 5:00 p.m, someone (3)_____the door bell. To my shock and dismay, one of my distant relatives, Mr. Sinha (4)______ standing with his suitcase. I had to call him in most unwillingly. He was a big bore and nothing less than a chatterbox. I asked his preference (5)____ coffee and tea.", "opts": ["ring", "rings", "rang", "rung"], "cidx": 2, "sol": "<div><span style=\"\">The correct answer is &#39;<strong>rang</strong>&#39;.</span></div>\n\n<div>&nbsp;</div>\n\n<div><span style=\"\"><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/key-point-image.png\" width=\"26px\" /> <strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Key Points</u></span></strong> </span></span></div>\n\n<ul>\n\t<li><span style=\"\">The sentence is written in the **simple past tense**, as it narrates events that occurred in the past (e.g., &quot;It was Saturday evening last week&quot;, &quot;I had stayed back&quot;).</span></li>\n\t<li><span style=\"\">To maintain consistent past tense narration, the verb describing the action of the doorbell must also be in the past tense.</span></li>\n\t<li><span style=\"\">The past tense of the verb **&quot;ring&quot;** is &quot;<strong>rang</strong>&quot;, which fits the sentence structure: &quot;someone rang the doorbell.&quot;</span></li>\n\t<li><span style=\"\">Other options are incorrect: </span>\n\t<ul>\n\t\t<li><span style=\"\">&quot;Ring&quot; &ndash; base form, not suitable in past tense context.</span></li>\n\t\t<li><span style=\"\">&quot;Rings&quot; &ndash; simple present tense.</span></li>\n\t\t<li><span style=\"\">&quot;Rung&quot; &ndash; past participle, used with &quot;has/had&quot;.</span></li>\n\t</ul>\n\t<span style=\"\"> </span></li>\n</ul>\n\n<div><span style=\"\">Therefore, the correct answer is &#39;<strong>Option 3</strong>&#39;.</span></div>\n\n<div>&nbsp;</div>\n\n<div><span style=\"color: rgb(33, 37, 41);\"><span style=\"font-weight: bolder;\">Complete Sentence: </span> <em>At 5:00 p.m, someone <u><span style=\"font-weight: bolder;\">rang</span></u> the door bell.</em> </span></div>\n\n<div>&nbsp;</div>\n\n<div><span style=\"\"><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/additional-information-image.png\" width=\"26px\" /> <strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Additional Information</u></span></strong> </span></span></div>\n\n<ul>\n\t<li><span style=\"\">Verb forms of &quot;ring&quot;: </span>\n\n\t<ul>\n\t\t<li><span style=\"\">Base form: ring</span></li>\n\t\t<li><span style=\"\">Past tense: rang</span></li>\n\t\t<li><span style=\"\">Past participle: rung</span></li>\n\t</ul>\n\t<span style=\"\"> </span></li>\n\t<li><span style=\"\">Use &quot;rang&quot; when narrating a simple completed action in the past.</span></li>\n</ul>\n", "pos": 0, "neg": 0}, {"n": 24, "si": 0, "text": "Select the most appropriate option to fill in blank number 4.", "comp": "In the following passage, some words have been deleted. Read the passage carefully and select the most appropriate option to fill in each blank.<br />\n<br />\nIt was Saturday evening last week. My parents and younger sister had (1)_______ to my uncle's house to (2)______the day. I had stayed back to prepare for a class test. At 5:00 p.m, someone (3)_____the door bell. To my shock and dismay, one of my distant relatives, Mr. Sinha (4)______ standing with his suitcase. I had to call him in most unwillingly. He was a big bore and nothing less than a chatterbox. I asked his preference (5)____ coffee and tea.", "opts": ["were", "was", "been", "is"], "cidx": 1, "sol": "<div><span style=\"\">The correct answer is &#39;<strong>was</strong>&#39;.</span></div>\n\n<div>&nbsp;</div>\n\n<div><span style=\"\"><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/key-point-image.png\" width=\"26px\" /> <strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Key Points</u></span></strong> </span></span></div>\n\n<ul>\n\t<li><span style=\"\">The sentence is describing a past situation, as indicated by earlier verbs like &ldquo;had stayed&rdquo; and &ldquo;rang.&rdquo;</span></li>\n\t<li><span style=\"\">The subject here is &quot;Mr. Sinha&quot; &mdash; a **singular** noun referring to one person.</span></li>\n\t<li><span style=\"\">To match both the **past tense** and **singular subject**, the correct form of the verb &quot;to be&quot; is &quot;<strong>was</strong>&quot;.</span></li>\n\t<li><span style=\"\">Other options are incorrect: </span>\n\t<ul>\n\t\t<li><span style=\"\">&quot;Were&quot; &ndash; plural form or used with &quot;you&quot;; not suitable for a singular subject.</span></li>\n\t\t<li><span style=\"\">&quot;Been&quot; &ndash; past participle, used with auxiliary verbs like &quot;has/had&quot;; not correct alone here.</span></li>\n\t\t<li><span style=\"\">&quot;Is&quot; &ndash; present tense; not appropriate in this past narrative.</span></li>\n\t</ul>\n\t<span style=\"\"> </span></li>\n</ul>\n\n<div><span style=\"\">Therefore, the correct answer is &#39;<strong>Option 2</strong>&#39;.</span></div>\n\n<div>&nbsp;</div>\n\n<div><span style=\"color: rgb(33, 37, 41);\"><span style=\"font-weight: bolder;\">Complete Sentence: </span> <em>To my shock and dismay, one of my distant relatives, Mr. Sinha <u><span style=\"font-weight: bolder;\">was</span></u> standing with his suitcase.</em> </span></div>\n\n<div>&nbsp;</div>\n\n<div><span style=\"\"><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/additional-information-image.png\" width=\"26px\" /> <strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Additional Information</u></span></strong> </span></span></div>\n\n<ul>\n\t<li><span style=\"\">&quot;Was&quot; is the past tense of &quot;is&quot; for singular subjects like he, she, or a name (e.g., Mr. Sinha).</span></li>\n\t<li><span style=\"\">Always ensure verb tense and subject number agree with the context of the sentence.</span></li>\n</ul>\n", "pos": 0, "neg": 0}, {"n": 25, "si": 0, "text": "Select the most appropriate option to fill in blank number 5.", "comp": "In the following passage, some words have been deleted. Read the passage carefully and select the most appropriate option to fill in each blank.<br />\n<br />\nIt was Saturday evening last week. My parents and younger sister had (1)_______ to my uncle's house to (2)______the day. I had stayed back to prepare for a class test. At 5:00 p.m, someone (3)_____the door bell. To my shock and dismay, one of my distant relatives, Mr. Sinha (4)______ standing with his suitcase. I had to call him in most unwillingly. He was a big bore and nothing less than a chatterbox. I asked his preference (5)____ coffee and tea.", "opts": ["between", "among", "on", "around"], "cidx": 0, "sol": "<div><span style=\"\">The correct answer is &#39;<strong>between</strong>&#39;.</span></div>\n\n<div>&nbsp;</div>\n\n<div><span style=\"\"><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/key-point-image.png\" width=\"26px\" /> <strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Key Points</u></span></strong> </span></span></div>\n\n<ul>\n\t<li><span style=\"\">The sentence is referring to a **choice between two items** &mdash; coffee and tea.</span></li>\n\t<li><span style=\"\">The correct preposition for making a choice involving **two distinct options** is &quot;<strong>between</strong>&quot;.</span></li>\n\t<li><span style=\"\">&quot;Among&quot; is used when referring to **more than two items**, which does not apply here.</span></li>\n\t<li><span style=\"\">&quot;On&quot; and &quot;around&quot; are not suitable in this context, as they do not indicate choice or preference.</span></li>\n</ul>\n\n<div><span style=\"\">Therefore, the correct answer is &#39;<strong>Option 1</strong>&#39;.</span></div>\n\n<div>&nbsp;</div>\n\n<div><span style=\"color: rgb(33, 37, 41);\"><span style=\"font-weight: bolder;\">Complete Sentence: </span> <em>I asked his preference <u><span style=\"font-weight: bolder;\">between</span></u> coffee and tea.</em> </span></div>\n\n<div>&nbsp;</div>\n\n<div><span style=\"\"><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/additional-information-image.png\" width=\"26px\" /> <strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Additional Information</u></span></strong> </span></span></div>\n\n<ul>\n\t<li><span style=\"\">Use &quot;<strong>between</strong>&quot; when distinguishing or choosing **between two elements**.</span></li>\n\t<li><span style=\"\">Use &quot;<strong>among</strong>&quot; when the choice or reference involves **more than two** items or people.</span></li>\n</ul>\n", "pos": 0, "neg": 0}];
+var SEC_NAMES  = ["Test"];
+var SEC_QNUMS  = [[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25]];
+var ANALYSIS   = {};   // attempt/rank stats from Testbook (may be empty)
+var TOTAL      = 25;
+var NUM_SECS   = SEC_NAMES.length;
+
+// State
+var answers   = {};  // qnum(str) -> optIdx or -1
+var marked    = {};  // qnum(str) -> bool
+var qTimes    = {};  // qnum(str) -> seconds spent
+var qVisited  = {};  // qnum(str) -> bool
+var submitted = false;
+var reattempt = true;
+
+var curQ   = 1;       // 1-based
+var curSec = 0;
+var curMode = 'attempt'; // 'attempt' | 'view'
+var solFilter = -1;   // -1 = all sections, else section index
+
+// timer
+var timerSecs = 54000;
+var timerInterval = null;
+var paused = false;
+var qStartTime = Date.now();
+
+// init
+Object.keys(Q_MAP).forEach(function(k){
+  answers[k] = -1;
+  marked[k]  = false;
+  qTimes[k]  = 0;
+  qVisited[k] = false;
+});
+
+// ══════════════════════════════════════════
+// BUILD DOM
+// ══════════════════════════════════════════
+function buildAll() {
+  buildSecTabs();
+  buildAttemptCards();
+  buildSidePanel();
+  buildSolQRow();
+  buildSolSecCircles();
+  buildViewCards();
+  goToQ(1);
+  startTimer();
+}
+
+function buildSecTabs() {
+  var t = document.getElementById('sec-tabs');
+  t.innerHTML = '';
+  SEC_NAMES.forEach(function(name, i) {
+    var b = document.createElement('button');
+    b.className = 'stab' + (i===0?' active':'');
+    b.textContent = name;
+    b.onclick = function(){ secTabClick(i); };
+    t.appendChild(b);
+  });
+}
+
+function buildAttemptCards() {
+  var body = document.getElementById('attempt-body');
+  body.innerHTML = '';
+  Q_DATA.forEach(function(q) {
+    var div = document.createElement('div');
+    div.className = 'qcard-attempt';
+    div.id = 'acard' + q.n;
+    div.innerHTML = buildAttemptCard(q);
+    body.appendChild(div);
+  });
+}
+
+function buildAttemptCard(q) {
+  var pos = q.pos || ''; var neg = q.neg || '';
+  var badges = '';
+  if(pos) badges += '<span class="badge-pos">+ ' + pos + '</span>';
+  if(neg) badges += '<span class="badge-neg">- ' + neg + '</span>';
+
+  var comp = q.comp ? '<div class="passage">' + q.comp + '</div>' : '';
+
+  var opts = '';
+  q.opts.forEach(function(ot, oi) {
+    opts += '<div class="opt-a" id="opta_' + q.n + '_' + oi + '" onclick="selectOpt(' + q.n + ',' + oi + ')">' +
+      '<span class="opt-num">' + (oi+1) + '.</span>' +
+      '<span class="opt-body-a">' + ot + '</span>' +
+      '<span class="opt-icon" id="oicon_' + q.n + '_' + oi + '"></span>' +
+      '</div>';
+  });
+
+  return '<div class="qrow-hdr">' +
+    '<div class="qnum-circle" id="qnc' + q.n + '">' + q.n + '</div>' +
+    '<div class="qtimer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span id="qt' + q.n + '">00:00</span></div>' +
+    badges +
+    '<div class="qicons">' +
+      '<button class="qicon-btn" id="qibookmark' + q.n + '" onclick="toggleBookmark(' + q.n + ',event)" title="Bookmark">🔖</button>' +
+      '<button class="qicon-btn" id="qistar' + q.n + '" onclick="toggleStar(' + q.n + ',event)" title="Mark">☆</button>' +
+    '</div>' +
+    '</div>' +
+    '<div class="qcard-body-a">' +
+    comp +
+    '<div class="qtext">' + q.text + '</div>' +
+    '<div class="opts-wrap">' + opts + '</div>' +
+    '</div>';
+}
+
+function buildSidePanel() {
+  var sp = document.getElementById('sp-sections');
+  sp.innerHTML = '';
+  SEC_NAMES.forEach(function(name, si) {
+    var block = document.createElement('div');
+    block.className = 'sp-sec-block';
+    block.id = 'spblock' + si;
+    block.innerHTML =
+      '<div class="sp-sec-hdr" onclick="toggleSpSec(' + si + ')">' +
+        '<span>' + name + '</span>' +
+        '<span id="sp-arrow' + si + '">∧</span>' +
+      '</div>' +
+      '<div class="sp-sec-stats" id="spstats' + si + '"></div>' +
+      '<div class="sp-pal" id="sppal' + si + '"></div>';
+    sp.appendChild(block);
+  });
+  // Build palette buttons
+  Q_DATA.forEach(function(q) {
+    var btn = document.createElement('button');
+    btn.className = 'pal-btn';
+    btn.id = 'palbtn' + q.n;
+    btn.textContent = q.n;
+    btn.onclick = function(){ goToQ(q.n); closePanel(); };
+    document.getElementById('sppal' + q.si).appendChild(btn);
+  });
+  refreshPalette();
+}
+
+function buildSolQRow() {
+  var row = document.getElementById('sol-qrow');
+  row.innerHTML = '';
+  Q_DATA.forEach(function(q) {
+    var btn = document.createElement('button');
+    btn.className = 'sol-qbtn';
+    btn.id = 'sqbtn' + q.n;
+    btn.textContent = q.n;
+    btn.onclick = function(){ solScrollToQ(q.n); };
+    row.appendChild(btn);
+  });
+}
+
+function buildViewCards() {
+  var body = document.getElementById('view-body');
+  body.innerHTML = '';
+  Q_DATA.forEach(function(q) {
+    var div = document.createElement('div');
+    div.className = 'sol-card';
+    div.id = 'vcard' + q.n;
+    div.innerHTML = buildViewCard(q);
+    body.appendChild(div);
+  });
+}
+
+function buildViewCard(q) {
+  var pos = q.pos||''; var neg = q.neg||'';
+  var badges = '';
+
+  var myAns   = answers[String(q.n)];
+  var correct = q.cidx;
+
+  // Status badge — show whether the user skipped / got it right / got it wrong
+  if(myAns === -1 || myAns === undefined) {
+    badges += '<span class="status-badge status-skip">⏭ Skipped</span>';
+  } else if(myAns === correct) {
+    badges += '<span class="status-badge status-ok">✓ Correct</span>';
+  } else {
+    badges += '<span class="status-badge status-err">✗ Incorrect</span>';
+  }
+
+  if(pos) badges += '<span class="badge-pos">+ '+pos+'</span>';
+  if(neg) badges += '<span class="badge-neg">- '+neg+'</span>';
+
+  var comp = q.comp ? '<div class="passage">'+q.comp+'</div>' : '';
+
+  var opts = '';
+  q.opts.forEach(function(ot, oi) {
+    var cls = 'opt-sol';
+    var icon = '';
+    var youLabel = '';
+    var isCorrect = (oi === correct);
+    var isMine    = (myAns !== -1 && myAns !== undefined && oi === myAns);
+
+    if(isCorrect) {
+      cls += ' sol-correct';
+      icon = '<span class="opt-sol-icon" style="color:#4caf50;font-size:18px">✓</span>';
+    }
+    if(isMine && !isCorrect) {
+      cls += ' sol-wrong-sel';
+      icon = '<span class="opt-sol-icon" style="color:#f44336;font-size:18px">✗</span>';
+    }
+    if(isMine) {
+      youLabel = '<span class="your-answer-badge">Your Answer</span>';
+    }
+
+    opts += '<div class="' + cls + '">' +
+      '<span class="opt-sol-num">' + (oi+1) + '.</span>' +
+      '<span class="opt-sol-body">' + ot + '</span>' +
+      youLabel +
+      icon +
+      '</div>';
+  });
+
+  var correctAns = correct + 1;
+  var pctHtml = '<span class="correct-pct">-- got this right</span>';
+
+  var solHtml = '';
+  if(q.sol) {
+    solHtml = '<div class="solution-section">' +
+      '<div class="sol-heading">Solution</div>' +
+      '<div class="sol-text">' + q.sol + '</div>' +
+      '</div>';
+  }
+
+  var timeSpent = qTimes[String(q.n)] || 0;
+  var ts = timeSpent < 3 ? timeSpent + 'sec' : Math.floor(timeSpent/60) ? Math.floor(timeSpent/60)+'min '+( timeSpent%60)+'sec' : timeSpent+'sec';
+
+  return '<div class="sol-card-hdr">' +
+    '<div class="qnum-circle ' + stateClass(q.n) + '" style="width:28px;height:28px;font-size:12px">' + q.n + '</div>' +
+    '<div class="qtimer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>' + ts + '</div>' +
+    badges +
+    '</div>' +
+    '<div class="sol-card-body">' +
+    comp +
+    '<div class="qtext">' + q.text + '</div>' +
+    '<div class="opts-wrap" style="margin-top:14px">' + opts + '</div>' +
+    '<div class="correct-bar"><span>Correct Answers Is: ' + correctAns + '</span>' + pctHtml + '</div>' +
+    solHtml +
+    '</div>';
+}
+
+// ══════════════════════════════════════════
+// NAVIGATION
+// ══════════════════════════════════════════
+function goToQ(n) {
+  // save time for previous question
+  if(curQ && curMode === 'attempt') {
+    qTimes[String(curQ)] += Math.round((Date.now() - qStartTime) / 1000);
+    qVisited[String(curQ)] = true;
+    // update per-question timer display
+    var ts = qTimes[String(curQ)];
+    var el = document.getElementById('qt' + curQ);
+    if(el) el.textContent = (ts >= 60 ? Math.floor(ts/60)+':'+pad(ts%60) : '00:'+pad(ts));
+  }
+  // hide previous card
+  var prevCard = document.getElementById('acard' + curQ);
+  if(prevCard) prevCard.classList.remove('active-card');
+
+  qStartTime = Date.now();
+  curQ = n;
+  qVisited[String(n)] = true;
+
+  var q = Q_DATA[n-1];
+  curSec = q.si;
+  // update sec tabs
+  document.querySelectorAll('.stab').forEach(function(b,i){
+    b.classList.toggle('active', i === curSec);
+  });
+  // show current card only
+  var card = document.getElementById('acard' + n);
+  if(card) {
+    card.classList.add('active-card');
+    window.scrollTo(0, 0);
+  }
+  refreshPalette();
+}
+
+function secTabClick(si) {
+  curSec = si;
+  document.querySelectorAll('.stab').forEach(function(b,i){
+    b.classList.toggle('active', i===si);
+  });
+  // go to first q of this section
+  if(SEC_QNUMS[si] && SEC_QNUMS[si].length) goToQ(SEC_QNUMS[si][0]);
+}
+
+function saveAndNext() {
+  // just advance
+  nextQ();
+}
+
+function markAndNext() {
+  marked[String(curQ)] = true;
+  refreshPalette();
+  updateQCircle(curQ);
+  nextQ();
+}
+
+function clearCurrent() {
+  answers[String(curQ)] = -1;
+  marked[String(curQ)] = false;
+  renderOpts(curQ);
+  updateQCircle(curQ);
+  refreshPalette();
+}
+
+function nextQ() {
+  if(curQ < TOTAL) goToQ(curQ + 1);
+}
+
+function prevQ() {
+  if(curQ > 1) goToQ(curQ - 1);
+}
+
+// ══════════════════════════════════════════
+// OPTION SELECT
+// ══════════════════════════════════════════
+function selectOpt(qn, oi) {
+  if(submitted && !reattempt) return;
+  if(submitted && reattempt) {
+    // reattempt mode: allow re-selection
+    answers[String(qn)] = oi;
+    renderOpts(qn);
+    return;
+  }
+  // toggle
+  if(answers[String(qn)] === oi) {
+    answers[String(qn)] = -1;
+  } else {
+    answers[String(qn)] = oi;
+  }
+  renderOpts(qn);
+  updateQCircle(qn);
+  refreshPalette();
+}
+
+function renderOpts(qn) {
+  var q = Q_DATA[qn-1];
+  q.opts.forEach(function(_, oi) {
+    var el = document.getElementById('opta_' + qn + '_' + oi);
+    if(!el) return;
+    el.classList.remove('sel','reveal-correct','reveal-wrong');
+    var icon = document.getElementById('oicon_' + qn + '_' + oi);
+    if(icon) icon.innerHTML = '';
+
+    if(submitted && !reattempt) {
+      if(oi === q.cidx) {
+        el.classList.add('reveal-correct');
+        if(icon) icon.innerHTML = '<span style="color:#4caf50;font-size:18px">✓</span>';
+      } else if(oi === answers[String(qn)] && answers[String(qn)] !== q.cidx) {
+        el.classList.add('reveal-wrong');
+        if(icon) icon.innerHTML = '<span style="color:#f44336">✗ <span style="color:#aaa;font-size:12px">○</span> <span style="color:#4caf50">↺</span></span>';
+      }
+    } else if(answers[String(qn)] === oi) {
+      el.classList.add('sel');
+    }
+  });
+}
+
+// ══════════════════════════════════════════
+// Q CIRCLE / PALETTE
+// ══════════════════════════════════════════
+function stateClass(qn) {
+  if(submitted) {
+    var ans = answers[String(qn)];
+    var correct = Q_MAP[String(qn)].correct;
+    if(ans === -1) return '';
+    return ans === correct ? 'correct' : 'wrong';
+  }
+  if(marked[String(qn)]) return 'marked';
+  if(answers[String(qn)] !== -1) return 'attempted';
+  return '';
+}
+
+function updateQCircle(qn) {
+  var el = document.getElementById('qnc' + qn);
+  if(!el) return;
+  el.className = 'qnum-circle ' + stateClass(qn);
+}
+
+function refreshPalette() {
+  // update palette buttons
+  Q_DATA.forEach(function(q) {
+    var btn = document.getElementById('palbtn' + q.n);
+    if(!btn) return;
+    btn.className = 'pal-btn';
+    var sc = stateClass(q.n);
+    if(sc === 'attempted') btn.classList.add('p-attempted');
+    else if(sc === 'marked') btn.classList.add('p-marked');
+    else if(sc === 'correct') btn.classList.add('p-correct');
+    else if(sc === 'wrong') btn.classList.add('p-wrong');
+    if(q.n === curQ) btn.classList.add('p-current');
+  });
+  // update section stats
+  SEC_NAMES.forEach(function(_, si) {
+    var qns = SEC_QNUMS[si];
+    var att=0, mrk=0, unatt=0, unseen=0;
+    qns.forEach(function(qn) {
+      if(marked[String(qn)]) mrk++;
+      else if(answers[String(qn)] !== -1) att++;
+      else if(!qVisited[String(qn)]) unseen++;
+      else unatt++;
+    });
+    var el = document.getElementById('spstats' + si);
+    if(el) el.innerHTML =
+      '<div class="sp-stat"><div class="dot" style="background:#f44336"></div><span style="color:#f44336">★ '+mrk+'</span></div>' +
+      '<div class="sp-stat"><div class="dot" style="background:#2196f3"></div><span>'+att+'</span></div>' +
+      '<div class="sp-stat"><div class="dot" style="background:#bbb"></div><span>'+unatt+'</span></div>' +
+      '<div class="sp-stat"><div class="dot" style="border:1.5px solid #ccc;background:#fff"></div><span>'+unseen+'</span></div>';
+  });
+  // update q circles for all
+  Q_DATA.forEach(function(q) { updateQCircle(q.n); });
+}
+
+function toggleSpSec(si) {
+  var pal = document.getElementById('sppal'+si);
+  var arrow = document.getElementById('sp-arrow'+si);
+  if(!pal) return;
+  if(pal.style.display === 'none') {
+    pal.style.display = '';
+    if(arrow) arrow.textContent = '∧';
+  } else {
+    pal.style.display = 'none';
+    if(arrow) arrow.textContent = '∨';
+  }
+}
+
+// ══════════════════════════════════════════
+// BOOKMARK / STAR
+// ══════════════════════════════════════════
+function toggleBookmark(qn, e) {
+  e.stopPropagation();
+  var btn = document.getElementById('qibookmark'+qn);
+  if(!btn) return;
+  btn.classList.toggle('bookmark-on');
+}
+function toggleStar(qn, e) {
+  e.stopPropagation();
+  marked[String(qn)] = !marked[String(qn)];
+  var btn = document.getElementById('qistar'+qn);
+  if(btn) { btn.classList.toggle('star-on', marked[String(qn)]); btn.textContent = marked[String(qn)] ? '★' : '☆'; }
+  updateQCircle(qn);
+  refreshPalette();
+}
+
+// ══════════════════════════════════════════
+// PANEL
+// ══════════════════════════════════════════
+function openPanel() {
+  document.getElementById('side-overlay').style.display = 'block';
+  document.getElementById('side-panel').classList.add('open');
+  refreshPalette();
+}
+function closePanel() {
+  document.getElementById('side-overlay').style.display = 'none';
+  document.getElementById('side-panel').classList.remove('open');
+}
+function spTab(i) {
+  document.querySelectorAll('.sp-tab').forEach(function(b,idx){ b.classList.toggle('active',idx===i); });
+}
+
+// ══════════════════════════════════════════
+// SUBMIT
+// ══════════════════════════════════════════
+function openSubmitModal() {
+  var att=0, mrk=0;
+  Object.keys(answers).forEach(function(k){ if(answers[k]!==-1) att++; if(marked[k]) mrk++; });
+  document.getElementById('modal-attempted').textContent    = att;
+  document.getElementById('modal-unattempted').textContent  = TOTAL - att;
+  document.getElementById('modal-marked').textContent       = mrk;
+  document.getElementById('modal-timer').textContent        = document.getElementById('hdr-timer').textContent;
+  document.getElementById('submit-modal').classList.add('show');
+  closePanel();
+}
+function closeSubmitModal() {
+  document.getElementById('submit-modal').classList.remove('show');
+}
+function confirmSubmit() {
+  closeSubmitModal();
+  submitted = true;
+  clearInterval(timerInterval);
+  // reveal all opts in attempt mode
+  Q_DATA.forEach(function(q) { renderOpts(q.n); });
+  refreshPalette();
+  // show analysis page
+  showAnalysis();
+}
+
+function normCdf(z) {
+  // Abramowitz-Stegun approximation of the standard normal CDF.
+  var t = 1/(1+0.2316419*Math.abs(z));
+  var d = 0.3989423*Math.exp(-z*z/2);
+  var p = d*t*(0.3193815+t*(-0.3565638+t*(1.781478+t*(-1.821256+t*1.330274))));
+  return z>0 ? 1-p : p;
+}
+
+function renderRank(score, maxScore) {
+  var card = document.getElementById('ana-rank-card');
+  var A = ANALYSIS || {};
+  var attempts = A.attempts || 0;
+  var maxMarks = A.maxMarks || maxScore || 0;
+  var topper   = A.topperMarks || 0;
+  var avg      = A.avgMarks;
+  // Nothing useful to estimate from → hide the card entirely.
+  if(!attempts && (avg===undefined||avg===null) && !topper) { card.style.display='none'; return; }
+  // Approximate the score distribution as a normal curve.
+  if(avg===undefined||avg===null) avg = topper ? topper*0.45 : maxMarks*0.35;
+  var std = (topper && topper>avg) ? (topper-avg)/3 : Math.max(1,(maxMarks||1)*0.15);
+  if(std<=0) std = Math.max(1,(maxMarks||1)*0.15);
+  var z = (score-avg)/std;
+  var pct = normCdf(z)*100;
+  if(topper && score>=topper) pct = 99.9;
+  pct = Math.max(0.1, Math.min(99.9, pct));
+  document.getElementById('ana-percentile').textContent = pct.toFixed(1) + ' %ile';
+  if(attempts) {
+    var rank = Math.max(1, Math.round((1-pct/100)*attempts));
+    if(topper && score>=topper) rank = 1;
+    document.getElementById('ana-rank').textContent = '#' + rank.toLocaleString();
+    document.getElementById('ana-attempts').textContent = attempts.toLocaleString();
+  } else {
+    document.getElementById('ana-rank').textContent = '-';
+    document.getElementById('ana-attempts').textContent = '-';
+  }
+  var meta = [];
+  if(topper) meta.push('Topper: ' + (topper%1===0?topper:topper.toFixed(1)) + ' / ' + maxMarks);
+  if(A.avgMarks!==undefined && A.avgMarks!==null) meta.push('Avg: ' + (A.avgMarks%1===0?A.avgMarks:A.avgMarks.toFixed(1)));
+  if(A.cutoff) meta.push('Cutoff: ' + A.cutoff);
+  meta.push('Estimated from Testbook attempt data — actual rank may vary.');
+  document.getElementById('ana-rank-meta').innerHTML = meta.join(' &nbsp;•&nbsp; ');
+  card.style.display = 'block';
+}
+
+function showAnalysis() {
+  var totalCorrect=0, totalWrong=0, totalSkip=0;
+  var totalScore=0, maxScore=0;
+  Q_DATA.forEach(function(q) {
+    var ans = answers[String(q.n)];
+    var pos = Q_MAP[String(q.n)].pos || 1;
+    var neg = Q_MAP[String(q.n)].neg || 0;
+    maxScore += pos;
+    if(ans === -1) { totalSkip++; }
+    else if(ans === q.cidx) { totalCorrect++; totalScore += pos; }
+    else { totalWrong++; totalScore -= neg; }
+  });
+  var attempted = totalCorrect + totalWrong;
+  var accuracy = attempted > 0 ? Math.round((totalCorrect / attempted) * 100) : 0;
+
+  document.getElementById('ana-score').textContent = totalScore % 1 === 0 ? totalScore : totalScore.toFixed(2);
+  document.getElementById('ana-max').textContent = maxScore % 1 === 0 ? maxScore : maxScore.toFixed(2);
+  document.getElementById('ana-accuracy').textContent = accuracy + ' %';
+  document.getElementById('ana-attempted').textContent = attempted + '/' + TOTAL;
+  document.getElementById('ana-correct-count').textContent = totalCorrect;
+  document.getElementById('ana-wrong-count').textContent = totalWrong;
+
+  // Estimated rank & percentile (only when Testbook attempt stats exist)
+  renderRank(totalScore, maxScore);
+
+  // Question analysis grid
+  document.getElementById('ana-grid').innerHTML =
+    '<div class="analysis-grid-item ag-correct"><div class="analysis-grid-val">' + totalCorrect + '</div><div class="analysis-grid-label">Correct</div></div>' +
+    '<div class="analysis-grid-item ag-wrong"><div class="analysis-grid-val">' + totalWrong + '</div><div class="analysis-grid-label">Incorrect</div></div>' +
+    '<div class="analysis-grid-item ag-skip"><div class="analysis-grid-val">' + totalSkip + '</div><div class="analysis-grid-label">Unattempted</div></div>' +
+    '<div class="analysis-grid-item ag-total"><div class="analysis-grid-val">' + TOTAL + '</div><div class="analysis-grid-label">Total Questions</div></div>';
+
+  // Section-wise breakdown
+  var secHtml = '';
+  SEC_NAMES.forEach(function(name, si) {
+    var qns = SEC_QNUMS[si];
+    var sc=0, wc=0, sk=0, secScore=0, secMax=0;
+    qns.forEach(function(qn) {
+      var ans = answers[String(qn)];
+      var pos = Q_MAP[String(qn)].pos || 1;
+      var neg = Q_MAP[String(qn)].neg || 0;
+      secMax += pos;
+      if(ans === -1) sk++;
+      else if(ans === Q_MAP[String(qn)].correct) { sc++; secScore += pos; }
+      else { wc++; secScore -= neg; }
+    });
+    var pct = secMax > 0 ? Math.round(Math.max(0, secScore) / secMax * 100) : 0;
+    secHtml += '<div class="analysis-bar-row">' +
+      '<span class="analysis-bar-label">' + name + '</span>' +
+      '<div class="analysis-bar-track"><div class="analysis-bar-fill" style="width:' + pct + '%;background:' + (pct >= 50 ? '#4caf50' : '#f44336') + '"></div></div>' +
+      '<span class="analysis-bar-val">' + (secScore % 1 === 0 ? secScore : secScore.toFixed(1)) + '/' + secMax + '</span>' +
+      '</div>';
+  });
+  document.getElementById('ana-sections').innerHTML = secHtml;
+
+  switchMode('analysis');
+}
+
+// ══════════════════════════════════════════
+// MODE SWITCH
+// ══════════════════════════════════════════
+function switchMode(mode) {
+  curMode = mode;
+  var isAttempt = mode === 'attempt';
+  var isView = mode === 'view';
+  var isAnalysis = mode === 'analysis';
+  document.getElementById('hdr-attempt').style.display = isAttempt ? 'flex' : 'none';
+  document.getElementById('hdr-view').style.display    = isView ? 'flex' : 'none';
+  document.getElementById('mode-attempt').style.display = isAttempt ? 'block' : 'none';
+  document.getElementById('mode-view').style.display    = isView ? 'block' : 'none';
+  document.getElementById('mode-analysis').style.display = isAnalysis ? 'block' : 'none';
+  document.getElementById('attempt-bar').style.display  = isAttempt ? 'flex' : 'none';
+  document.getElementById('sol-bar').style.display      = isView ? 'flex' : 'none';
+  document.getElementById('sec-tabs').style.display     = isAnalysis ? 'none' : 'flex';
+  if(isView) {
+    // rebuild view cards with current answer state
+    buildViewCards();
+    refreshSolQRow();
+    solScrollToQ(1);
+  }
+}
+
+function refreshSolQRow() {
+  Q_DATA.forEach(function(q) {
+    var btn = document.getElementById('sqbtn' + q.n);
+    if(!btn) return;
+    btn.className = 'sol-qbtn';
+    var ans = answers[String(q.n)];
+    if(ans === -1) btn.classList.add('sq-skip');
+    else if(ans === q.cidx) btn.classList.add('sq-correct');
+    else btn.classList.add('sq-wrong');
+  });
+}
+
+function solScrollToQ(n) {
+  curQ = n;
+  var card = document.getElementById('vcard' + n);
+  if(card) card.scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+function solNav(dir) {
+  var newQ = curQ + dir;
+  if(newQ < 1) newQ = 1;
+  if(newQ > TOTAL) newQ = TOTAL;
+  solScrollToQ(newQ);
+  document.getElementById('btn-prev').disabled = (newQ <= 1);
+  document.getElementById('btn-next').disabled = (newQ >= TOTAL);
+}
+
+function buildSolSecCircles() {
+  var container = document.getElementById('sol-sec-circles');
+  if(!container) return;
+  container.innerHTML = '';
+  var allBtn = document.createElement('button');
+  allBtn.className = 'sol-sec-circle sec-all sec-active';
+  allBtn.textContent = 'All';
+  allBtn.onclick = function() { filterSolSec(-1); };
+  allBtn.id = 'sol-sec-all';
+  container.appendChild(allBtn);
+  SEC_NAMES.forEach(function(name, i) {
+    var btn = document.createElement('button');
+    btn.className = 'sol-sec-circle';
+    btn.textContent = (i + 1);
+    btn.title = name;
+    btn.id = 'sol-sec-btn' + i;
+    btn.onclick = function() { filterSolSec(i); };
+    container.appendChild(btn);
+  });
+}
+
+function filterSolSec(si) {
+  solFilter = si;
+  var allBtn = document.getElementById('sol-sec-all');
+  if(allBtn) allBtn.classList.toggle('sec-active', si === -1);
+  SEC_NAMES.forEach(function(_, i) {
+    var btn = document.getElementById('sol-sec-btn' + i);
+    if(btn) btn.classList.toggle('sec-active', i === si);
+  });
+  Q_DATA.forEach(function(q) {
+    var card = document.getElementById('vcard' + q.n);
+    var qbtn = document.getElementById('sqbtn' + q.n);
+    var show = (si === -1 || q.si === si);
+    if(card) card.style.display = show ? 'block' : 'none';
+    if(qbtn) qbtn.style.display = show ? 'flex' : 'none';
+  });
+}
+
+// ══════════════════════════════════════════
+// REATTEMPT TOGGLE
+// ══════════════════════════════════════════
+function toggleReattempt() {
+  reattempt = !reattempt;
+  var track = document.getElementById('rt-track');
+  var thumb = document.getElementById('rt-thumb');
+  track.classList.toggle('off', !reattempt);
+  thumb.classList.toggle('on', reattempt);
+}
+
+// ══════════════════════════════════════════
+// TIMER
+// ══════════════════════════════════════════
+function startTimer() {
+  timerInterval = setInterval(function() {
+    if(paused) return;
+    timerSecs--;
+    if(timerSecs <= 0) { timerSecs = 0; clearInterval(timerInterval); confirmSubmit(); }
+    var h = Math.floor(timerSecs/3600);
+    var m = Math.floor((timerSecs%3600)/60);
+    var s = timerSecs%60;
+    var str = pad(h)+':'+pad(m)+':'+pad(s);
+    document.getElementById('hdr-timer').textContent = str;
+    document.getElementById('modal-timer').textContent = str;
+  }, 1000);
+}
+function pad(n){ return n<10?'0'+n:n; }
+function togglePause() {
+  paused = !paused;
+  document.getElementById('btn-pause').textContent = paused ? '▶' : '⏸';
+}
+
+// ══════════════════════════════════════════
+// OFFLINE SUPPORT
+// ══════════════════════════════════════════
+if(!navigator.onLine) {
+  document.getElementById('offline-notice').style.display = 'block';
+}
+window.addEventListener('offline', function() {
+  document.getElementById('offline-notice').style.display = 'block';
+});
+window.addEventListener('online', function() {
+  document.getElementById('offline-notice').style.display = 'none';
+});
+document.addEventListener('error', function(e) {
+  if(e.target.tagName === 'IMG' && !e.target.dataset.fixed) {
+    e.target.dataset.fixed = '1';
+    var src = e.target.getAttribute('src') || '';
+    // Fix protocol-relative URL
+    if(src.indexOf('//') === 0) {
+      e.target.src = 'https:' + src;
+      return;
+    }
+    // Show small placeholder only after fixing attempt
+    e.target.style.cssText = 'max-width:100%;min-height:40px;background:#f5f5f5;border:1px dashed #ddd;border-radius:4px';
+    e.target.alt = navigator.onLine ? 'Image failed to load' : 'Offline - image unavailable';
+  }
+}, true);
+
+// ══════════════════════════════════════════
+// INIT
+// ══════════════════════════════════════════
+buildAll();
+</script>
+</body>
+</html>

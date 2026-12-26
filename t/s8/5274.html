@@ -1,0 +1,1483 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script>MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},options:{skipHtmlTags:['script','noscript','style','textarea','pre']}};</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<title>PYST 56: SSC MTS 2024 - English Language and Comprehension (Held On: 11 Nov, 2024 - Shift 3)</title>
+<style>
+/* ── RESET ── */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Sans',sans-serif;
+  background:#f5f5f5;color:#1a1a1a;font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+
+/* ════════════════════════════════════
+   ATTEMPT MODE — BLACK HEADER (exact)
+   ════════════════════════════════════ */
+#hdr-attempt{
+  display:flex;align-items:center;justify-content:space-between;
+  background:#1a1a2e;color:#fff;
+  height:56px;padding:0 14px;
+  position:sticky;top:0;z-index:600;
+  box-shadow:0 2px 6px rgba(0,0,0,.4)
+}
+.hdr-left{display:flex;align-items:center;gap:10px}
+.hdr-pause{
+  width:34px;height:34px;border-radius:50%;
+  border:2px solid #fff;background:transparent;
+  color:#fff;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  font-size:14px;flex-shrink:0
+}
+.hdr-timer{font-size:20px;font-weight:700;letter-spacing:.5px;color:#fff}
+.hdr-testname{font-size:13px;color:#ccc;max-width:200px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hdr-hamburger{
+  width:34px;height:34px;background:transparent;
+  border:none;color:#fff;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px
+}
+.hdr-hamburger span{width:22px;height:2px;background:#fff;border-radius:2px;display:block}
+
+/* ════════════════════════════════════
+   VIEW MODE — WHITE HEADER
+   ════════════════════════════════════ */
+#hdr-view{
+  display:none;
+  align-items:center;
+  background:#1a1a2e;color:#fff;
+  height:56px;padding:0 14px;gap:12px;
+  position:sticky;top:0;z-index:600;
+  box-shadow:0 2px 6px rgba(0,0,0,.3)
+}
+.hdr-back{background:transparent;border:none;color:#fff;
+  font-size:22px;cursor:pointer;padding:4px 6px}
+.hdr-vtitle{font-size:15px;font-weight:600;color:#fff;flex:1;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hdr-lang-icon{
+  width:34px;height:34px;border-radius:4px;
+  background:rgba(255,255,255,.15);
+  display:flex;align-items:center;justify-content:center;
+  font-size:12px;font-weight:700;color:#fff;cursor:pointer
+}
+.hdr-hamburger2{
+  width:34px;height:34px;background:transparent;
+  border:none;color:#fff;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px
+}
+.hdr-hamburger2 span{width:22px;height:2px;background:#fff;border-radius:2px;display:block}
+
+/* ════════════════════════════════════
+   SECTION TABS (both modes)
+   ════════════════════════════════════ */
+.sec-tabs{
+  background:#fff;
+  border-bottom:1px solid #e0e0e0;
+  display:flex;overflow-x:auto;
+  position:sticky;top:56px;z-index:500;
+  scrollbar-width:none
+}
+.sec-tabs::-webkit-scrollbar{display:none}
+.stab{
+  padding:0 18px;height:48px;
+  border:none;background:transparent;
+  font-size:14px;font-weight:500;color:#666;
+  cursor:pointer;white-space:nowrap;
+  border-bottom:3px solid transparent;
+  margin-bottom:-1px;transition:color .15s
+}
+.stab.active{color:#1a1a2e;border-bottom-color:#1a1a2e;font-weight:700}
+.stab:hover{color:#1a1a2e}
+
+/* ════════════════════════════════════
+   ATTEMPT MODE LAYOUT — single column
+   ════════════════════════════════════ */
+#mode-attempt{display:block}
+#mode-view{display:none}
+.attempt-body{max-width:780px;margin:0 auto;padding:12px 12px 80px}
+
+/* ── per-question header row (Q number + time + marks + icons) ── */
+.qrow-hdr{
+  display:flex;align-items:center;gap:8px;
+  padding:10px 0 6px;
+  border-bottom:1px solid #ebebeb;
+  margin-bottom:0
+}
+.qnum-circle{
+  width:32px;height:32px;border-radius:50%;
+  background:#bbb;color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  font-size:13px;font-weight:700;flex-shrink:0;
+  transition:background .2s
+}
+.qnum-circle.attempted{background:#2196f3}
+.qnum-circle.marked{background:#ff9800}
+.qnum-circle.correct{background:#4caf50}
+.qnum-circle.wrong{background:#f44336}
+.qtimer{display:flex;align-items:center;gap:4px;font-size:12px;color:#888}
+.qtimer svg{opacity:.6}
+.badge-pos{
+  background:#e8f5e9;color:#388e3c;
+  font-size:12px;font-weight:700;
+  padding:2px 8px;border-radius:4px;border:1px solid #c8e6c9
+}
+.badge-neg{
+  background:#fce4ec;color:#c62828;
+  font-size:12px;font-weight:700;
+  padding:2px 8px;border-radius:4px;border:1px solid #f8bbd0
+}
+.qicons{margin-left:auto;display:flex;align-items:center;gap:14px}
+.qicon-btn{background:none;border:none;cursor:pointer;color:#aaa;
+  display:flex;align-items:center;font-size:18px;padding:2px}
+.qicon-btn.star-on{color:#f59e0b}
+.qicon-btn.bookmark-on{color:#2196f3}
+
+/* ── question card (attempt) ── */
+.qcard-attempt{
+  background:#fff;
+  border-radius:0;
+  margin-bottom:0;
+  padding-bottom:14px;
+  border-bottom:6px solid #f5f5f5;
+  display:none
+}
+.qcard-attempt.active-card{
+  display:block
+}
+.qcard-body-a{padding:14px 0 0}
+.qtext{font-size:15px;line-height:1.9;word-break:break-word;color:#1a1a1a}
+.qtext img{max-width:100%;height:auto;display:block;margin:8px 0;border-radius:4px}
+.passage{
+  background:#fff8e1;border-left:3px solid #fbc02d;
+  padding:10px 12px;margin-bottom:12px;
+  border-radius:0 4px 4px 0;font-size:14px;line-height:1.8
+}
+.passage img{max-width:100%;height:auto}
+
+/* ── options (attempt) ── */
+.opts-wrap{margin-top:14px;display:flex;flex-direction:column;gap:0}
+.opt-a{
+  display:flex;align-items:center;
+  padding:13px 14px;
+  border:1px solid #e0e0e0;
+  border-radius:6px;
+  margin-bottom:8px;
+  cursor:pointer;
+  background:#fff;
+  transition:border-color .12s,background .12s;
+  position:relative
+}
+.opt-a:hover{border-color:#aaa}
+.opt-num{
+  font-size:13px;color:#888;font-style:italic;
+  margin-right:12px;min-width:18px;flex-shrink:0
+}
+.opt-body-a{flex:1;font-size:15px;line-height:1.7;word-break:break-word}
+.opt-body-a img{max-width:100%;height:auto}
+
+/* selected (blue border + light blue bg) */
+.opt-a.sel{
+  border-color:#2196f3;
+  background:#e3f2fd
+}
+/* after submit — correct */
+.opt-a.reveal-correct{
+  border-color:#4caf50;background:#e8f5e9
+}
+/* after submit — user wrong */
+.opt-a.reveal-wrong{
+  border-color:#f44336;background:#fce4ec
+}
+.opt-a .opt-icon{
+  margin-left:10px;flex-shrink:0;
+  font-size:18px
+}
+
+/* ── bottom 3-button bar (attempt) ── */
+.bottom-bar{
+  position:fixed;bottom:0;left:0;right:0;
+  background:#fff;
+  border-top:1px solid #e0e0e0;
+  display:flex;align-items:center;gap:0;
+  padding:8px 12px;z-index:550;
+  box-shadow:0 -2px 8px rgba(0,0,0,.07)
+}
+.btn-mark-next{
+  flex:1;padding:11px 4px;
+  border:1.5px solid #888;border-radius:6px;
+  background:#fff;color:#333;
+  font-size:13px;font-weight:600;cursor:pointer;
+  margin-right:8px
+}
+.btn-clear{
+  flex:1;padding:11px 4px;
+  border:1.5px solid #888;border-radius:6px;
+  background:#fff;color:#333;
+  font-size:13px;font-weight:600;cursor:pointer;
+  margin-right:8px
+}
+.btn-save-next{
+  flex:1;padding:11px 4px;
+  border:none;border-radius:6px;
+  background:#4a6cf7;color:#fff;
+  font-size:13px;font-weight:600;cursor:pointer
+}
+
+/* ════════════════════════════════════
+   SIDE PANEL (hamburger drawer)
+   ════════════════════════════════════ */
+#side-overlay{
+  display:none;position:fixed;inset:0;
+  background:rgba(0,0,0,.45);z-index:700
+}
+#side-panel{
+  position:fixed;top:0;right:0;bottom:0;width:320px;
+  background:#fff;z-index:800;
+  transform:translateX(100%);transition:transform .25s ease;
+  display:flex;flex-direction:column;overflow:hidden
+}
+#side-panel.open{transform:translateX(0)}
+.sp-tabs{
+  display:flex;border-bottom:2px solid #f0f0f0;flex-shrink:0
+}
+.sp-tab{
+  flex:1;padding:14px;border:none;background:transparent;
+  font-size:14px;font-weight:600;cursor:pointer;color:#888;
+  border-bottom:3px solid transparent;margin-bottom:-2px
+}
+.sp-tab.active{color:#1a1a2e;border-bottom-color:#1a1a2e}
+.sp-body{flex:1;overflow-y:auto;padding:0}
+.sp-body::-webkit-scrollbar{width:4px}
+.sp-body::-webkit-scrollbar-thumb{background:#ddd}
+.sp-instructions{
+  display:flex;align-items:center;gap:8px;
+  padding:12px 16px;border-bottom:1px solid #f0f0f0;
+  cursor:pointer;font-size:14px;color:#555
+}
+/* legend */
+.sp-legend{
+  display:flex;flex-wrap:wrap;gap:12px;
+  padding:12px 16px;border-bottom:1px solid #f0f0f0
+}
+.leg-item{display:flex;align-items:center;gap:7px;font-size:12px;color:#555}
+.leg-dot{
+  width:20px;height:20px;border-radius:50%;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  font-size:10px
+}
+.leg-star{background:transparent;font-size:18px;color:#f44336}
+.leg-grey{background:#bbb}
+.leg-blue{background:#2196f3}
+.leg-white{background:#fff;border:1.5px solid #ccc}
+/* section block */
+.sp-sec-block{border-bottom:1px solid #f0f0f0}
+.sp-sec-hdr{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:12px 16px;cursor:pointer;font-weight:700;font-size:14px
+}
+.sp-sec-stats{
+  display:flex;align-items:center;gap:12px;
+  padding:4px 16px 10px;font-size:13px
+}
+.sp-stat{display:flex;align-items:center;gap:5px}
+.sp-stat .dot{width:14px;height:14px;border-radius:50%;flex-shrink:0}
+.sp-pal{
+  display:flex;flex-wrap:wrap;gap:8px;
+  padding:4px 16px 14px
+}
+.pal-btn{
+  width:38px;height:38px;border-radius:50%;
+  border:1.5px solid #ccc;background:#fff;
+  font-size:13px;font-weight:600;color:#555;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;
+  transition:all .15s;flex-shrink:0
+}
+.pal-btn:hover{border-color:#2196f3;color:#2196f3}
+.pal-btn.p-attempted{background:#2196f3;border-color:#2196f3;color:#fff}
+.pal-btn.p-marked{background:#ff9800;border-color:#ff9800;color:#fff}
+.pal-btn.p-correct{background:#4caf50;border-color:#4caf50;color:#fff}
+.pal-btn.p-wrong{background:#f44336;border-color:#f44336;color:#fff}
+.pal-btn.p-current{box-shadow:0 0 0 3px rgba(33,150,243,.4)}
+/* submit btn */
+.sp-submit{
+  flex-shrink:0;padding:14px 16px;
+  border-top:1px solid #e0e0e0
+}
+.sp-submit-btn{
+  width:100%;padding:13px;
+  background:#78909c;color:#fff;
+  border:none;border-radius:6px;
+  font-size:15px;font-weight:700;letter-spacing:.5px;
+  cursor:pointer;text-transform:uppercase
+}
+.sp-submit-btn:hover{background:#546e7a}
+
+/* submit confirm modal */
+#submit-modal{
+  display:none;position:fixed;inset:0;
+  background:rgba(0,0,0,.5);z-index:900;
+  align-items:center;justify-content:center
+}
+#submit-modal.show{display:flex}
+.modal-box{
+  background:#fff;border-radius:12px;
+  padding:24px;width:320px;max-width:90vw
+}
+.modal-row{display:flex;justify-content:space-between;
+  padding:10px 0;border-bottom:1px solid #f0f0f0;font-size:14px}
+.modal-row:last-of-type{border-bottom:none}
+.modal-label{color:#555}
+.modal-val{font-weight:700;color:#333}
+.modal-timer{color:#2196f3;font-weight:700}
+.modal-q{font-weight:700;font-size:15px;margin:16px 0 14px;text-align:center}
+.modal-btns{display:flex;gap:10px;margin-top:4px}
+.modal-yes{
+  flex:1;padding:12px;border:none;border-radius:6px;
+  background:#4a6cf7;color:#fff;font-size:14px;font-weight:700;cursor:pointer
+}
+.modal-no{
+  flex:1;padding:12px;border:none;border-radius:6px;
+  background:#90a4ae;color:#fff;font-size:14px;font-weight:700;cursor:pointer
+}
+
+/* ════════════════════════════════════
+   VIEW / SOLUTIONS MODE
+   ════════════════════════════════════ */
+.view-body{padding:0}
+/* top Q-number filter row */
+.sol-qrow{
+  background:#fff;
+  border-bottom:1px solid #e0e0e0;
+  display:flex;overflow-x:auto;gap:8px;
+  padding:10px 12px;
+  position:sticky;top:104px;z-index:490;
+  scrollbar-width:none
+}
+.sol-qrow::-webkit-scrollbar{display:none}
+.sol-qbtn{
+  width:34px;height:34px;border-radius:50%;flex-shrink:0;
+  border:1.5px solid #ccc;background:#f5f5f5;
+  font-size:12px;font-weight:600;color:#555;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  transition:all .15s
+}
+.sol-qbtn.sq-correct{background:#4caf50;border-color:#4caf50;color:#fff}
+.sol-qbtn.sq-wrong{background:#f44336;border-color:#f44336;color:#fff}
+.sol-qbtn.sq-skip{background:#bbb;border-color:#bbb;color:#fff}
+/* solution question card */
+.sol-card{
+  background:#fff;
+  border-bottom:6px solid #f5f5f5
+}
+.sol-card-hdr{
+  display:flex;align-items:center;gap:8px;
+  padding:12px 14px 8px;border-bottom:1px solid #f0f0f0
+}
+.sol-card-body{padding:12px 14px}
+/* option in solution view */
+.opt-sol{
+  display:flex;align-items:center;
+  padding:12px 14px;
+  border:1px solid #e8e8e8;border-radius:6px;
+  margin-bottom:8px;background:#fff;position:relative
+}
+.opt-sol.sol-correct{
+  border-color:#4caf50;background:#f1f8e9
+}
+.opt-sol.sol-wrong-sel{
+  border-color:#f44336;background:#fce4ec
+}
+.your-answer-badge{
+  display:inline-block;
+  background:#2196f3;color:#fff;
+  font-size:10px;font-weight:700;letter-spacing:.3px;
+  padding:3px 8px;border-radius:10px;
+  margin-left:8px;text-transform:uppercase;flex-shrink:0
+}
+.status-badge{
+  display:inline-block;font-size:12px;font-weight:700;
+  padding:3px 10px;border-radius:4px;border:1px solid transparent;
+  margin-right:6px
+}
+.status-skip{background:#eceff1;color:#546e7a;border-color:#cfd8dc}
+.status-ok{background:#e8f5e9;color:#388e3c;border-color:#c8e6c9}
+.status-err{background:#fce4ec;color:#c62828;border-color:#f8bbd0}
+.opt-sol-num{font-size:13px;color:#888;font-style:italic;
+  margin-right:12px;min-width:18px;flex-shrink:0}
+.opt-sol-body{flex:1;font-size:15px;line-height:1.7;word-break:break-word}
+.opt-sol-body img{max-width:100%;height:auto}
+.opt-sol-icon{
+  margin-left:10px;flex-shrink:0;
+  display:flex;align-items:center;gap:4px
+}
+/* "Correct Answers Is: X" bar */
+.correct-bar{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:10px 14px;font-size:13px;font-weight:600;color:#333;
+  border-top:1px solid #e8e8e8
+}
+.correct-pct{color:#888;font-weight:400}
+/* SOLUTION section */
+.solution-section{padding:12px 14px 4px}
+.sol-heading{
+  font-size:13px;font-weight:700;
+  letter-spacing:.5px;color:#333;
+  text-transform:uppercase;margin-bottom:10px
+}
+.sol-text{font-size:14px;line-height:1.9;word-break:break-word}
+.sol-text img{max-width:100%;height:auto;display:block;margin:8px 0}
+/* bottom bar solutions */
+.sol-bottom-bar{
+  position:fixed;bottom:0;left:0;right:0;
+  background:#fff;border-top:1px solid #e0e0e0;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:8px 14px;z-index:550;gap:10px;
+  box-shadow:0 -2px 6px rgba(0,0,0,.07)
+}
+.sol-reattempt{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:500;color:#333}
+.toggle-wrap{position:relative;width:44px;height:24px;cursor:pointer}
+.toggle-track{
+  width:44px;height:24px;border-radius:12px;
+  background:#4a6cf7;transition:background .2s
+}
+.toggle-track.off{background:#ccc}
+.toggle-thumb{
+  position:absolute;top:3px;left:3px;
+  width:18px;height:18px;border-radius:50%;
+  background:#fff;transition:left .2s;
+  box-shadow:0 1px 3px rgba(0,0,0,.3)
+}
+.toggle-track:not(.off) + .toggle-thumb,
+.toggle-thumb.on{left:23px}
+.sol-nav{display:flex;gap:8px}
+.sol-nav-btn{
+  width:42px;height:42px;border-radius:50%;
+  background:#4a6cf7;border:none;color:#fff;
+  font-size:18px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center
+}
+.sol-nav-btn:disabled{background:#ccc;cursor:default}
+
+/* ── section filter in solutions header ── */
+.sol-sec-dropdown{
+  font-size:13px;color:#4a6cf7;font-weight:600;
+  display:flex;align-items:center;gap:4px;cursor:pointer;
+  padding:4px 0
+}
+
+/* ════════════════════════════════════
+   ANALYSIS / RESULTS PAGE
+   ════════════════════════════════════ */
+#mode-analysis{display:none}
+.analysis-body{max-width:600px;margin:0 auto;padding:16px 14px 80px}
+.analysis-header{
+  background:linear-gradient(135deg,#1a1a2e 0%,#16213e 100%);
+  color:#fff;border-radius:12px;padding:20px;margin-bottom:16px;
+  text-align:center
+}
+.analysis-title{font-size:18px;font-weight:700;margin-bottom:4px}
+.analysis-subtitle{font-size:13px;color:#aaa;margin-bottom:16px}
+.analysis-score-big{font-size:42px;font-weight:800;color:#4a6cf7}
+.analysis-score-max{font-size:16px;color:#aaa;font-weight:400}
+.analysis-stats-row{
+  display:flex;justify-content:space-around;
+  margin-top:18px;padding-top:16px;
+  border-top:1px solid rgba(255,255,255,.15)
+}
+.analysis-stat{text-align:center}
+.analysis-stat-val{font-size:22px;font-weight:700}
+.analysis-stat-label{font-size:11px;color:#aaa;margin-top:2px}
+.analysis-card{
+  background:#fff;border-radius:10px;
+  padding:16px;margin-bottom:12px;
+  box-shadow:0 1px 4px rgba(0,0,0,.08)
+}
+.analysis-card-title{font-size:14px;font-weight:700;color:#333;margin-bottom:12px}
+.rank-row{display:flex;justify-content:space-around;gap:10px}
+.rank-box{flex:1;text-align:center;background:#f4f6ff;border:1px solid #e2e8ff;
+  border-radius:10px;padding:12px 6px}
+.rank-val{font-size:22px;font-weight:800;color:#4a6cf7}
+.rank-label{font-size:11px;color:#888;margin-top:3px}
+.rank-meta{font-size:11.5px;color:#999;margin-top:10px;line-height:1.5}
+.analysis-bar-row{
+  display:flex;align-items:center;gap:10px;margin-bottom:10px
+}
+.analysis-bar-label{font-size:13px;color:#555;min-width:80px}
+.analysis-bar-track{flex:1;height:8px;background:#eee;border-radius:4px;overflow:hidden}
+.analysis-bar-fill{height:100%;border-radius:4px;transition:width .5s}
+.analysis-bar-val{font-size:13px;font-weight:600;min-width:30px;text-align:right}
+.analysis-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.analysis-grid-item{
+  background:#f8f9fa;border-radius:8px;padding:12px;text-align:center
+}
+.analysis-grid-val{font-size:20px;font-weight:700}
+.analysis-grid-label{font-size:11px;color:#888;margin-top:2px}
+.analysis-grid-item.ag-correct .analysis-grid-val{color:#4caf50}
+.analysis-grid-item.ag-wrong .analysis-grid-val{color:#f44336}
+.analysis-grid-item.ag-skip .analysis-grid-val{color:#ff9800}
+.analysis-grid-item.ag-total .analysis-grid-val{color:#2196f3}
+.btn-view-solutions{
+  width:100%;padding:14px;border:none;border-radius:8px;
+  background:#4a6cf7;color:#fff;font-size:15px;font-weight:700;
+  cursor:pointer;margin-top:16px;letter-spacing:.3px
+}
+.btn-view-solutions:hover{background:#3d5ce0}
+
+/* section filter circles (solutions view) */
+.sol-sec-circles{
+  display:flex;gap:6px;align-items:center;padding:2px 0
+}
+.sol-sec-circle{
+  width:28px;height:28px;border-radius:50%;
+  border:2px solid #ccc;background:transparent;
+  font-size:11px;font-weight:700;color:#aaa;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;
+  transition:all .15s
+}
+.sol-sec-circle.sec-active{border-color:#4a6cf7;color:#4a6cf7;background:rgba(74,108,247,.1)}
+.sol-sec-circle.sec-all{font-size:9px;min-width:32px;border-radius:12px;padding:0 6px}
+
+/* offline notice */
+.offline-notice{
+  background:#fff3cd;color:#856404;border-bottom:1px solid #ffc107;
+  padding:6px 14px;font-size:12px;text-align:center;
+  display:none
+}
+
+/* ── responsive ── */
+@media(min-width:780px){
+  .attempt-body{padding:12px 20px 80px}
+  .bottom-bar{padding:8px 20px}
+}
+</style>
+</head>
+<body>
+
+<div class="offline-notice" id="offline-notice">
+  ⚠ Offline Mode — Images won't load. Everything else works normally.
+</div>
+
+<!-- ════════ ATTEMPT MODE HEADER ════════ -->
+<header id="hdr-attempt">
+  <div class="hdr-left">
+    <button class="hdr-pause" id="btn-pause" onclick="togglePause()">⏸</button>
+    <div>
+      <div class="hdr-timer" id="hdr-timer">15:00:00</div>
+      <div class="hdr-testname">PYST 56: SSC MTS 2024 - English Language and Comprehension (Held On: 11 Nov, 2024 - Shift 3)</div>
+    </div>
+  </div>
+  <button class="hdr-hamburger" onclick="openPanel()">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<!-- ════════ VIEW MODE HEADER ════════ -->
+<header id="hdr-view">
+  <button class="hdr-back" onclick="switchMode('attempt')">‹</button>
+  <div>
+    <div class="hdr-vtitle">PYST 56: SSC MTS 2024 - English Language and Comprehension (Held On: 11 Nov, 2024 - Shift 3)</div>
+    <div class="sol-sec-circles" id="sol-sec-circles"></div>
+  </div>
+  <div class="hdr-lang-icon">E अ</div>
+  <button class="hdr-hamburger2" onclick="openPanel()">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<!-- ════════ SECTION TABS ════════ -->
+<nav class="sec-tabs" id="sec-tabs"></nav>
+
+<!-- ════════ ATTEMPT MODE ════════ -->
+<div id="mode-attempt">
+  <div class="attempt-body" id="attempt-body"></div>
+</div>
+
+<!-- ════════ VIEW / SOLUTIONS MODE ════════ -->
+<div id="mode-view">
+  <div class="sol-qrow" id="sol-qrow"></div>
+  <div class="view-body" id="view-body"></div>
+</div>
+
+<!-- ════════ ANALYSIS / RESULTS PAGE ════════ -->
+<div id="mode-analysis">
+  <header id="hdr-analysis" style="display:flex;align-items:center;background:#1a1a2e;color:#fff;height:56px;padding:0 14px;gap:12px;box-shadow:0 2px 6px rgba(0,0,0,.3)">
+    <button class="hdr-back" onclick="switchMode('attempt')">&#8249;</button>
+    <div class="hdr-vtitle">PYST 56: SSC MTS 2024 - English Language and Comprehension (Held On: 11 Nov, 2024 - Shift 3)</div>
+  </header>
+  <div class="analysis-body">
+    <div class="analysis-header">
+      <div class="analysis-title">PYST 56: SSC MTS 2024 - English Language and Comprehension (Held On: 11 Nov, 2024 - Shift 3)</div>
+      <div class="analysis-subtitle">QUICK SUMMARY</div>
+      <div class="analysis-score-big"><span id="ana-score">0</span><span class="analysis-score-max"> / <span id="ana-max">0</span></span></div>
+      <div class="analysis-stats-row">
+        <div class="analysis-stat">
+          <div class="analysis-stat-val" id="ana-accuracy">0%</div>
+          <div class="analysis-stat-label">Accuracy</div>
+        </div>
+        <div class="analysis-stat">
+          <div class="analysis-stat-val" id="ana-attempted">0</div>
+          <div class="analysis-stat-label">Qs. Attempted</div>
+        </div>
+        <div class="analysis-stat">
+          <div class="analysis-stat-val" style="color:#4caf50" id="ana-correct-count">0</div>
+          <div class="analysis-stat-label">Correct</div>
+        </div>
+        <div class="analysis-stat">
+          <div class="analysis-stat-val" style="color:#f44336" id="ana-wrong-count">0</div>
+          <div class="analysis-stat-label">Incorrect</div>
+        </div>
+      </div>
+    </div>
+    <!-- Rank / percentile — shown only when Testbook attempt stats are present -->
+    <div class="analysis-card" id="ana-rank-card" style="display:none">
+      <div class="analysis-card-title">Rank &amp; Percentile <span style="font-size:11px;color:#999;font-weight:400">(estimated)</span></div>
+      <div class="rank-row">
+        <div class="rank-box">
+          <div class="rank-val" id="ana-rank">-</div>
+          <div class="rank-label">Est. Rank</div>
+        </div>
+        <div class="rank-box">
+          <div class="rank-val" id="ana-percentile">-</div>
+          <div class="rank-label">Percentile</div>
+        </div>
+        <div class="rank-box">
+          <div class="rank-val" id="ana-attempts">-</div>
+          <div class="rank-label">Total Attempts</div>
+        </div>
+      </div>
+      <div class="rank-meta" id="ana-rank-meta"></div>
+    </div>
+    <div class="analysis-card">
+      <div class="analysis-card-title">Question Analysis</div>
+      <div class="analysis-grid" id="ana-grid"></div>
+    </div>
+    <div class="analysis-card">
+      <div class="analysis-card-title">Section-wise Performance</div>
+      <div id="ana-sections"></div>
+    </div>
+    <button class="btn-view-solutions" onclick="switchMode('view')">Solutions &#8594;</button>
+  </div>
+</div>
+
+<!-- ════════ ATTEMPT BOTTOM BAR ════════ -->
+<div class="bottom-bar" id="attempt-bar">
+  <button class="btn-mark-next" onclick="prevQ()" id="btn-prevq" style="flex:0.6">&#8592; Prev</button>
+  <button class="btn-mark-next" onclick="markAndNext()">Mark &amp; Next</button>
+  <button class="btn-clear" onclick="clearCurrent()">Clear</button>
+  <button class="btn-save-next" onclick="saveAndNext()">Save &amp; Next</button>
+</div>
+
+<!-- ════════ SOLUTIONS BOTTOM BAR ════════ -->
+<div class="sol-bottom-bar" id="sol-bar" style="display:none">
+  <div class="sol-reattempt">
+    <div class="toggle-wrap" onclick="toggleReattempt()">
+      <div class="toggle-track" id="rt-track"></div>
+      <div class="toggle-thumb" id="rt-thumb"></div>
+    </div>
+    Reattempt Mode
+  </div>
+  <div class="sol-nav">
+    <button class="sol-nav-btn" id="btn-prev" onclick="solNav(-1)">←</button>
+    <button class="sol-nav-btn" id="btn-next" onclick="solNav(1)">→</button>
+  </div>
+</div>
+
+<!-- ════════ SIDE PANEL ════════ -->
+<div id="side-overlay" onclick="closePanel()"></div>
+<div id="side-panel">
+  <div class="sp-tabs">
+    <button class="sp-tab active" onclick="spTab(0)">Grid View</button>
+    <button class="sp-tab" onclick="spTab(1)">List View</button>
+  </div>
+  <div class="sp-body" id="sp-body">
+    <div class="sp-instructions">
+      <span style="font-size:18px;color:#555">ℹ</span>
+      <span>View Instructions</span>
+    </div>
+    <div class="sp-legend">
+      <div class="leg-item"><span class="leg-dot leg-star">★</span> Marked for Review</div>
+      <div class="leg-item"><div class="leg-dot leg-grey"></div> Unattempted</div>
+      <div class="leg-item"><div class="leg-dot leg-blue"></div> Attempted</div>
+      <div class="leg-item"><div class="leg-dot leg-white"></div> Unseen</div>
+    </div>
+    <div id="sp-sections"></div>
+  </div>
+  <div class="sp-submit">
+    <button class="sp-submit-btn" onclick="openSubmitModal()">Submit Test</button>
+  </div>
+</div>
+
+<!-- ════════ SUBMIT CONFIRM MODAL ════════ -->
+<div id="submit-modal">
+  <div class="modal-box">
+    <div class="modal-row">
+      <span class="modal-label">Time Left</span>
+      <span class="modal-val modal-timer" id="modal-timer">15:00:00</span>
+    </div>
+    <div class="modal-row">
+      <span class="modal-label">Attempted</span>
+      <span class="modal-val" id="modal-attempted">0</span>
+    </div>
+    <div class="modal-row">
+      <span class="modal-label">Unattempted</span>
+      <span class="modal-val" id="modal-unattempted">25</span>
+    </div>
+    <div class="modal-row">
+      <span class="modal-label">Marked</span>
+      <span class="modal-val" id="modal-marked">0</span>
+    </div>
+    <div class="modal-q">Are you sure you want to submit the test?</div>
+    <div class="modal-btns">
+      <button class="modal-yes" onclick="confirmSubmit()">Yes</button>
+      <button class="modal-no" onclick="closeSubmitModal()">No</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════════════════
+// DATA
+// ══════════════════════════════════════════
+var Q_MAP      = {"1": {"correct": 3, "pos": 1, "neg": 0, "si": 0}, "2": {"correct": 2, "pos": 1, "neg": 0, "si": 0}, "3": {"correct": 2, "pos": 1, "neg": 0, "si": 0}, "4": {"correct": 2, "pos": 1, "neg": 0, "si": 0}, "5": {"correct": 1, "pos": 1, "neg": 0, "si": 0}, "6": {"correct": 0, "pos": 1, "neg": 0, "si": 0}, "7": {"correct": 3, "pos": 1, "neg": 0, "si": 0}, "8": {"correct": 3, "pos": 1, "neg": 0, "si": 0}, "9": {"correct": 0, "pos": 1, "neg": 0, "si": 0}, "10": {"correct": 2, "pos": 1, "neg": 0, "si": 0}, "11": {"correct": 0, "pos": 1, "neg": 0, "si": 0}, "12": {"correct": 3, "pos": 1, "neg": 0, "si": 0}, "13": {"correct": 0, "pos": 1, "neg": 0, "si": 0}, "14": {"correct": 2, "pos": 1, "neg": 0, "si": 0}, "15": {"correct": 0, "pos": 1, "neg": 0, "si": 0}, "16": {"correct": 0, "pos": 1, "neg": 0, "si": 0}, "17": {"correct": 0, "pos": 1, "neg": 0, "si": 0}, "18": {"correct": 2, "pos": 1, "neg": 0, "si": 0}, "19": {"correct": 2, "pos": 1, "neg": 0, "si": 0}, "20": {"correct": 2, "pos": 1, "neg": 0, "si": 0}, "21": {"correct": 1, "pos": 1, "neg": 0, "si": 0}, "22": {"correct": 0, "pos": 1, "neg": 0, "si": 0}, "23": {"correct": 2, "pos": 1, "neg": 0, "si": 0}, "24": {"correct": 1, "pos": 1, "neg": 0, "si": 0}, "25": {"correct": 2, "pos": 1, "neg": 0, "si": 0}};
+var Q_DATA     = [{"n": 1, "si": 0, "text": "Select the most appropriate option that can substitute the underlined segment in the given sentence.<br />\n<br />\nAlways keep in mind leaner bodies need more calories than <u>fattest</u> ones.", "comp": "", "opts": ["fat", "more fatter", "the fattest", "fatter"], "cidx": 3, "sol": "<div><span style=\"\">The correct answer is <strong>Option 4: fatter</strong>.</span></div>\n\n<div>&nbsp;</div>\n\n<div><span style=\"\"><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/key-point-image.png\" width=\"26px\" /><strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Key Points</u></span></strong></span></span></div>\n\n<ul>\n\t<li><span style=\"\">The word <strong>&quot;fatter&quot;</strong> is the correct comparative form of &quot;fat&quot; and is appropriate here to compare leaner bodies with those that have more fat.</span>\n\n\t<ul>\n\t\t<li><strong>Example:</strong> Always keep in mind leaner bodies need more calories than fatter ones.</li>\n\t</ul>\n\t</li>\n\t<li><strong>&quot;Fatter&quot;</strong> is the correct word here because it is a comparative adjective, comparing leaner bodies to those with more fat.</li>\n</ul>\n\n<p>Therefore, the correct answer is: <strong>Option 4: fatter</strong>.</p>\n\n<div>&nbsp;</div>\n\n<div><span style=\"\"><strong>Complete Sentence:</strong> <em>Always keep in mind leaner bodies need more calories than <u><span style=\"font-weight: bolder;\">fatter</span></u> ones.</em></span></div>\n\n<div>&nbsp;</div>\n", "pos": 0, "neg": 0}, {"n": 2, "si": 0, "text": "Select the most appropriate synonym of the underlined word.<br />\nI did not like his <u>bossy</u> attitude.", "comp": "", "opts": ["idiosyncratic", "sensible", "controlling", "benevolent"], "cidx": 2, "sol": "<p>The correct answer is: <b>Option 3</b>.</p>\n\n<p><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/key-point-image.png\" width=\"26px\" /><strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Key Points</u></span></strong></span></p>\n\n<ul>\n\t<li>The word <strong>&quot;bossy&quot;</strong> means someone who likes to give orders in a domineering or authoritarian manner. (\u0906\u0927\u093f\u0915\u093e\u0930\u093f\u0915/\u0939\u0941\u0915\u094d\u092e \u091a\u0932\u093e\u0928\u0947 \u0935\u093e\u0932\u093e)\n\n\t<ul>\n\t\t<li><strong>Example:</strong> She can be bossy at times, always telling her teammates what to do.</li>\n\t</ul>\n\t</li>\n\t<li><strong>&quot;Controlling&quot;</strong> refers to a person who seeks to dominate or direct the behavior of others, often in a way that is excessive or unwelcome. (\u0928\u093f\u092f\u0902\u0924\u094d\u0930\u0923 \u0915\u0930\u0928\u0947 \u0935\u093e\u0932\u093e)\n\t<ul>\n\t\t<li><strong>Example:</strong> His controlling behavior made it difficult for others to express their opinions freely.</li>\n\t</ul>\n\t</li>\n</ul>\n\n<p>Therefore, the correct answer is: <strong>Option 3</strong>.</p>\n\n<p><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/additional-information-image.png\" width=\"26px\" /><strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Additional Information</u></span></strong></span></p>\n\n<p>Here are the other options explained along with their Hindi meanings and example sentences:</p>\n\n<ul>\n\t<li><strong>Idiosyncratic</strong> (\u0905\u0928\u094b\u0916\u093e): Something peculiar or distinctive to an individual.\n\n\t<ul>\n\t\t<li><strong>Example:</strong> His idiosyncratic style of painting makes him stand out in the art community.</li>\n\t</ul>\n\t</li>\n\t<li><strong>Sensible</strong> (\u0938\u092e\u091d\u0926\u093e\u0930): Showing good judgment or practicality.\n\t<ul>\n\t\t<li><strong>Example:</strong> It was a sensible decision to carry an umbrella on such a cloudy day.</li>\n\t</ul>\n\t</li>\n\t<li><strong>Benevolent</strong> (\u0926\u092f\u093e\u0932\u0941): Well-meaning and kindly.\n\t<ul>\n\t\t<li><strong>Example:</strong> The benevolent woman donated generously to the orphanage.</li>\n\t</ul>\n\t</li>\n</ul>\n", "pos": 0, "neg": 0}, {"n": 3, "si": 0, "text": "Select the correct spelling from the given options to fill in the blank.<br />\nWe _______ to keep you informed of any delay to your expected delivery date.", "comp": "", "opts": ["endevour", "endevor", "endeavour", "endavour"], "cidx": 2, "sol": "<p>The correct answer is: <b>Option 3: endeavour</b>.</p>\n\n<p><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/key-point-image.png\" width=\"26px\" /><strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Key Points</u></span></strong></span></p>\n\n<ul>\n\t<li>The word <strong>&quot;endeavour&quot;</strong> means an attempt or effort to achieve something, especially something difficult. (\u092a\u094d\u0930\u092f\u093e\u0938, \u0915\u094b\u0936\u093f\u0936)\n\n\t<ul>\n\t\t<li><strong>Example:</strong> She made a great endeavour to complete the project on time.</li>\n\t</ul>\n\t</li>\n\t<li><strong>&quot;Endeavour&quot;</strong> is the correct spelling and refers to an earnest or determined effort to do or achieve something. (\u092a\u094d\u0930\u092f\u093e\u0938, \u0915\u094b\u0936\u093f\u0936)\n\t<ul>\n\t\t<li><strong>Example:</strong> The team endeavoured to finish the task before the deadline.</li>\n\t</ul>\n\t</li>\n\t<li>Therefore, the correct answer is: <strong>Option 3: endeavour</strong>.</li>\n</ul>\n\n<p><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/additional-information-image.png\" width=\"26px\" /><strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Additional Information</u></span></strong></span></p>\n\n<p>Here are the other options explained along with their Hindi meanings and example sentences:</p>\n\n<ul>\n\t<li><strong>Option 1: &quot;Endevour&quot;</strong> (<span style=\"color: rgb(33, 37, 41);\">incorrect spelling</span>): A common misspelling of &quot;endeavour.&quot; It does not correctly convey the meaning of an effort or attempt.\n\n\t<ul>\n\t\t<li><strong>Example:</strong> *Incorrect: He made an endevour to complete the task.*</li>\n\t</ul>\n\t</li>\n\t<li><strong>Option 2: &quot;Endevor&quot;</strong> (<span style=\"color: rgb(33, 37, 41);\">incorrect spelling</span>): Another misspelling of &quot;endeavour.&quot; This version omits the extra &#39;u&#39; that is required in British English.\n\t<ul>\n\t\t<li><strong>Example:</strong> *Incorrect: She did not endevor to understand the problem.*</li>\n\t</ul>\n\t</li>\n\t<li><strong>Option 4: &quot;Endavour&quot;</strong> (<span style=\"color: rgb(33, 37, 41);\">incorrect spelling</span>): This is a variant spelling that is not recognized in standard English and is considered incorrect.\n\t<ul>\n\t\t<li><strong>Example:</strong> *Incorrect: His endavour to succeed was commendable.*</li>\n\t</ul>\n\t</li>\n</ul>\n", "pos": 0, "neg": 0}, {"n": 4, "si": 0, "text": "Select the most appropriate option that can substitute the underlined words in the given sentence.<br />\n<br />\nI have <u>never had</u> and never will be dependent on him.", "comp": "", "opts": ["has never been", "never has", "never been", "was never being"], "cidx": 2, "sol": "<div><span style=\"\">The correct answer is <strong>Option 3: never been</strong>.</span></div>\n\n<div>&nbsp;</div>\n\n<div><span style=\"\"><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/key-point-image.png\" width=\"26px\" /><strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Key Points</u></span></strong></span></span></div>\n\n<ul>\n\t<li><span style=\"\">The phrase &quot;<strong>never been</strong>&quot; is the correct form for indicating that something has not occurred in the past and will not happen in the future, which fits the context of the sentence.</span>\n\n\t<ul>\n\t\t<li><strong>Example:</strong> I have never had and never will <strong>been</strong> dependent on him.</li>\n\t</ul>\n\t</li>\n\t<li><strong>&quot;Never been&quot;</strong> correctly connects the two parts of the sentence, indicating that dependence has never existed and will not exist in the future.</li>\n</ul>\n\n<p>Therefore, the correct answer is: <strong>Option 3: never been</strong>.</p>\n\n<div>&nbsp;</div>\n\n<div><span style=\"\"><strong>Complete Sentence:</strong> <em>I have never had and never will <u><span style=\"font-weight: bolder;\">been</span></u> dependent on him.</em></span></div>\n\n<div>&nbsp;</div>\n\n<div><span style=\"\"><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/additional-information-image.png\" width=\"26px\" /><strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Additional Information</u></span></strong></span></span></div>\n\n<ul>\n\t<li><strong>Option 1: &quot;has never been&quot;</strong> (<span style=\"color: rgb(33, 37, 41);\">incorrect</span>): This would be correct in a sentence that focuses on the present, but the structure of the sentence requires &quot;never been&quot; to show both past and future time frames.\n\n\t<ul>\n\t\t<li><strong>Example:</strong> *Incorrect: I have never had and has never been dependent on him.*</li>\n\t</ul>\n\t</li>\n\t<li><strong>Option 2: &quot;never has&quot;</strong> (<span style=\"color: rgb(33, 37, 41);\">incorrect</span>): &quot;Never has&quot; would not be grammatically correct in this context, as it disrupts the sentence structure and verb tense consistency.\n\t<ul>\n\t\t<li><strong>Example:</strong> *Incorrect: Never has been dependent on him.*</li>\n\t</ul>\n\t</li>\n\t<li><strong>Option 4: &quot;was never being&quot;</strong> (<span style=\"color: rgb(33, 37, 41);\">incorrect</span>): &quot;Was never being&quot; is grammatically incorrect because it combines past tense with a progressive form in an inappropriate way for this sentence.\n\t<ul>\n\t\t<li><strong>Example:</strong> *Incorrect: I was never being dependent on him.*</li>\n\t</ul>\n\t</li>\n</ul>\n", "pos": 0, "neg": 0}, {"n": 5, "si": 0, "text": "Select the option that can be used as a one-word substitute for highlighted group of words in the given sentence.<br />\n<br />\nHe devoted his entire life to the study of the human mind.", "comp": "", "opts": ["physics", "psychology", "philology", "physiology"], "cidx": 1, "sol": "<p>The correct answer is: <b>Option 2 (Psychology)</b>.</p>\n\n<p><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/key-point-image.png\" width=\"26px\" /><strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Key Points</u></span></strong></span></p>\n\n<ul>\n\t<li>The word <strong>&quot;Psychology&quot;</strong> refers to the scientific study of the human mind and its functions, especially those affecting behavior in a given context. (\u092e\u0928\u094b\u0935\u093f\u091c\u094d\u091e\u093e\u0928)\n\n\t<ul>\n\t\t<li><strong>Example:</strong> Psychology helps us understand why people behave the way they do and how mental processes influence actions.</li>\n\t</ul>\n\t</li>\n\t<li>In the given sentence, &quot;He devoted his entire life to the study of the human mind,&quot; the term &quot;Psychology&quot; fits perfectly as a one-word substitute for &quot;the study of the human mind.&quot; (\u092e\u0928\u094b\u0935\u093f\u091c\u094d\u091e\u093e\u0928)\n\t<ul>\n\t\t<li><strong>Example:</strong> He pursued psychology to uncover the mysteries of human behavior and cognition.</li>\n\t</ul>\n\t</li>\n</ul>\n\n<p>Therefore, the correct answer is: <strong>Option 2 (Psychology)</strong>.</p>\n\n<p><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/additional-information-image.png\" width=\"26px\" /><strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Additional Information</u></span></strong></span></p>\n\n<p>Here are the other options explained along with their Hindi meanings and example sentences:</p>\n\n<ul>\n\t<li><strong>Physics</strong> (\u092d\u094c\u0924\u093f\u0915\u0940): The branch of science concerned with the nature and properties of matter and energy.\n\n\t<ul>\n\t\t<li><strong>Example:</strong> Physics explains how forces like gravity and magnetism work.</li>\n\t</ul>\n\t</li>\n\t<li><strong>Philology</strong> (\u092d\u093e\u0937\u093e\u0936\u093e\u0938\u094d\u0924\u094d\u0930): The study of language in written historical sources; it is a combination of literary studies, history, and linguistics.\n\t<ul>\n\t\t<li><strong>Example:</strong> Philology helps us decode ancient texts and understand their meanings.</li>\n\t</ul>\n\t</li>\n\t<li><strong>Physiology</strong> (\u0936\u093e\u0930\u0940\u0930\u093f\u0915 \u0935\u093f\u091c\u094d\u091e\u093e\u0928): The branch of biology that deals with the normal functions of living organisms and their parts.\n\t<ul>\n\t\t<li><strong>Example:</strong> Physiology explains how the human body adapts to exercise and stress.</li>\n\t</ul>\n\t</li>\n</ul>\n", "pos": 0, "neg": 0}, {"n": 6, "si": 0, "text": "Select the option that rectifies the INCORRECT spelling in the given sentence.<br />\nIf you try to conwince people that money is not very important, then you are barking up the wrong tree.", "comp": "", "opts": ["convince", "convence", "canvince", "convincee"], "cidx": 0, "sol": "<p>The correct answer is: <b>Option 1</b>.</p>\n\n<p><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/key-point-image.png\" width=\"26px\" /><strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Key Points</u></span></strong></span></p>\n\n<ul>\n\t<li>The word <strong>&quot;convince&quot;</strong> means to persuade someone to do something or believe in something through reasoning or argument. (\u092e\u0928\u093e\u0928\u093e)\n\n\t<ul>\n\t\t<li><strong>Example: </strong>She tried to convince her friends to join her on the trip.</li>\n\t</ul>\n\t</li>\n\t<li><strong>&quot;Convince&quot;</strong> is the correct spelling and is widely used in both written and spoken English to express the act of persuading someone. (\u092e\u0928\u093e\u0928\u093e)\n\t<ul>\n\t\t<li><strong>Example: </strong>The lawyer managed to convince the jury of his client&#39;s innocence.</li>\n\t</ul>\n\t</li>\n</ul>\n\n<p>Therefore, the correct answer is: <strong>Option 1</strong>.</p>\n\n<p><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/additional-information-image.png\" width=\"26px\" /><strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Additional Information</u></span></strong></span></p>\n\n<p>Here are the other options explained along with their Hindi meanings and example sentences:</p>\n\n<ul>\n\t<li><strong>Option 2: Convence</strong> (\u0905\u092e\u093e\u0928\u094d\u092f): This is an incorrect spelling of &quot;convince&quot; and does not have any meaning in English.\n\n\t<ul>\n\t\t<li><strong>Example: </strong>This word does not exist and should not be used.</li>\n\t</ul>\n\t</li>\n\t<li><strong>Option 3: Canvince</strong> (\u0905\u092e\u093e\u0928\u094d\u092f): This is another incorrect spelling of &quot;convince&quot; and is not recognized in English.\n\t<ul>\n\t\t<li><strong>Example: </strong>This word does not exist and should not be used.</li>\n\t</ul>\n\t</li>\n\t<li><strong>Option 4: Convincee</strong> (\u0905\u092e\u093e\u0928\u094d\u092f): This is an incorrect variation of &quot;convince&quot; and is not a valid word in English.\n\t<ul>\n\t\t<li><strong>Example: </strong>This word does not exist and should not be used.</li>\n\t</ul>\n\t</li>\n</ul>\n", "pos": 0, "neg": 0}, {"n": 7, "si": 0, "text": "The following sentence has been split into four segments. Identify the segment that contains a grammatical error.<br />\nIf I wrote an email / to my boss now, / he will react / by yelling at me tomorrow in the morning.", "comp": "", "opts": ["to my boss now,", "he will react", "by yelling at me tomorrow in the morning.", "If I wrote an email"], "cidx": 3, "sol": "<div><span style=\"\">The correct answer is <strong>Option 4: If I wrote an email</strong>.</span></div>\n\n<div>&nbsp;</div>\n\n<div><span style=\"\"><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/key-point-image.png\" width=\"26px\" /><strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Key Points</u></span></strong></span></span></div>\n\n<ul>\n\t<li><span style=\"\">The error lies in the phrase &quot;<strong>If I wrote an email</strong>.&quot; The conditional sentence is in the past tense (&quot;wrote&quot;), but the result clause is in the future tense (&quot;will react&quot;), which creates a mismatch in verb tenses.</span>\n\n\t<ul>\n\t\t<li><strong>Correct form:</strong> &quot;If I <strong>were</strong> to write an email&quot; (using the past subjunctive form &quot;were&quot; to indicate a hypothetical situation).</li>\n\t</ul>\n\t</li>\n\t<li><strong>&quot;If I were to write an email&quot;</strong> correctly uses the past subjunctive (&quot;were&quot;) in a hypothetical situation, as we are discussing a potential event in the future, not something that already happened.</li>\n</ul>\n\n<p>Therefore, the correct answer is: <strong>Option 4: If I wrote an email</strong>.</p>\n\n<div>&nbsp;</div>\n\n<div><span style=\"\"><strong>Complete Sentence:</strong> <em>If I <u><span style=\"font-weight: bolder;\">were</span></u> to write an email to my boss now, he will react by yelling at me tomorrow in the morning.</em></span></div>\n\n<div>&nbsp;</div>\n\n<div><span style=\"\"><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/additional-information-image.png\" width=\"26px\" /><strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Additional Information</u></span></strong></span></span></div>\n\n<ul>\n\t<li><strong>Option 1: &quot;to my boss now,&quot;</strong> (<span style=\"color: rgb(33, 37, 41);\">no error</span>): This segment is correct as it clearly indicates the intended recipient of the email.</li>\n\t<li><strong>Option 2: &quot;he will react&quot;</strong> (<span style=\"color: rgb(33, 37, 41);\">no error</span>): This segment correctly uses the future tense, which is appropriate for the reaction to the hypothetical email.</li>\n\t<li><strong>Option 3: &quot;by yelling at me tomorrow in the morning.&quot;</strong> (<span style=\"color: rgb(33, 37, 41);\">no error</span>): This segment is grammatically correct and properly indicates the manner of reaction (yelling) along with the time frame (&quot;tomorrow in the morning&quot;).</li>\n</ul>\n", "pos": 0, "neg": 0}, {"n": 8, "si": 0, "text": "Select the most appropriate option that can substitute the underlined segment in the given sentence.<br />\n<br />\nRahul was angry <u>of</u> his brother as he broke his pen.", "comp": "", "opts": ["from", "of", "on", "at"], "cidx": 3, "sol": "<div><span style=\"\">The correct answer is <strong>Option 4: at</strong>.</span></div>\n\n<div>&nbsp;</div>\n\n<div><span style=\"\"><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/key-point-image.png\" width=\"26px\" /><strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Key Points</u></span></strong></span></span></div>\n\n<ul>\n\t<li><span style=\"\">The correct preposition to use with &quot;angry&quot; when referring to a person is &quot;<strong>at</strong>,&quot; which indicates the target of the anger.</span>\n\n\t<ul>\n\t\t<li><strong>Example:</strong> Rahul was angry <strong>at</strong> his brother because he broke his pen.</li>\n\t</ul>\n\t</li>\n\t<li><strong>&quot;At&quot;</strong> is the proper preposition used to describe someone or something that causes anger. It is used in standard expressions like &quot;angry at someone.&quot;</li>\n</ul>\n\n<p>Therefore, the correct answer is: <strong>Option 4: at</strong>.</p>\n\n<div>&nbsp;</div>\n\n<div><span style=\"\"><strong>Complete Sentence:</strong> <em>Rahul was angry <u><span style=\"font-weight: bolder;\">at</span></u> his brother as he broke his pen.</em></span></div>\n\n<div>&nbsp;</div>\n\n<div><span style=\"\"><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/additional-information-image.png\" width=\"26px\" /><strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Additional Information</u></span></strong></span></span></div>\n\n<ul>\n\t<li><strong>Option 1: &quot;from&quot;</strong> (<span style=\"color: rgb(33, 37, 41);\">incorrect</span>): &quot;Angry from&quot; is not a grammatically correct phrase. &quot;From&quot; is not used in this context.\n\n\t<ul>\n\t\t<li><strong>Example:</strong> *Incorrect: Rahul was angry <strong>from</strong> his brother.</li>\n\t</ul>\n\t</li>\n\t<li><strong>Option 2: &quot;of&quot;</strong> (<span style=\"color: rgb(33, 37, 41);\">incorrect</span>): &quot;Angry of&quot; is not a standard expression in English.\n\t<ul>\n\t\t<li><strong>Example:</strong> *Incorrect: Rahul was angry <strong>of</strong> his brother.</li>\n\t</ul>\n\t</li>\n\t<li><strong>Option 3: &quot;on&quot;</strong> (<span style=\"color: rgb(33, 37, 41);\">incorrect</span>): &quot;Angry on&quot; is not the correct usage for expressing anger towards someone.\n\t<ul>\n\t\t<li><strong>Example:</strong> *Incorrect: Rahul was angry <strong>on</strong> his brother.</li>\n\t</ul>\n\t</li>\n</ul>\n", "pos": 0, "neg": 0}, {"n": 9, "si": 0, "text": "<p>Select the most appropriate idiom that can substitute the underlined segment in the given sentence.</p>\n\n<p>We often go camping, but I have never been to that <u>particular part of town or country</u> before.</p>\n", "comp": "", "opts": ["neck of the woods", "knock on wood", "get it in the neck", "risk one&#39;s neck"], "cidx": 0, "sol": "<p>The correct answer is: <b>Option 1</b>, i.e., &quot;neck of the woods.&quot;</p>\n\n<p><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/key-point-image.png\" width=\"26px\" /><strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Key Points</u></span></strong></span></p>\n\n<ul>\n\t<li>The phrase <strong>&quot;neck of the woods&quot;</strong> refers to a specific area or locality, often where someone lives or is familiar with. (\u0915\u094d\u0937\u0947\u0924\u094d\u0930 \u092f\u093e \u0907\u0932\u093e\u0915\u093e)\n\n\t<ul>\n\t\t<li><strong>Example:</strong> We haven&#39;t seen much wildlife in this neck of the woods.</li>\n\t</ul>\n\t</li>\n\t<li>The idiom used in the sentence emphasizes that the speaker has never visited that particular locality before.</li>\n</ul>\n\n<p>Therefore, the correct answer is: <strong>Option 1</strong>, i.e., &quot;neck of the woods.&quot;</p>\n\n<p><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/additional-information-image.png\" width=\"26px\" /><strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Additional Information</u></span></strong></span></p>\n\n<p>Here are the other options explained along with their Hindi meanings and example sentences:</p>\n\n<ul>\n\t<li><strong>Knock on wood</strong> (<span style=\"color: rgb(33, 37, 41);\">\u0932\u0915\u0921\u093c\u0940 \u092a\u0930 \u0926\u0938\u094d\u0924\u0915 \u0926\u0947\u0928\u093e</span>): A superstition to avoid bad luck by tapping on wood.\n\n\t<ul>\n\t\t<li><strong>Example:</strong> I haven&rsquo;t caught a cold this winter&mdash;knock on wood!</li>\n\t</ul>\n\t</li>\n\t<li><strong>Get it in the neck</strong> (<span style=\"color: rgb(33, 37, 41);\">\u0938\u091c\u093e \u092d\u0941\u0917\u0924\u0928\u093e</span>): To be punished or criticized severely.\n\t<ul>\n\t\t<li><strong>Example:</strong> He got it in the neck for forgetting his boss&rsquo;s instructions.</li>\n\t</ul>\n\t</li>\n\t<li><strong>Risk one&#39;s neck</strong> (<span style=\"color: rgb(33, 37, 41);\">\u0905\u092a\u0928\u093e \u091c\u0940\u0935\u0928 \u0916\u0924\u0930\u0947 \u092e\u0947\u0902 \u0921\u093e\u0932\u0928\u093e</span>): To take significant risks, often involving danger.\n\t<ul>\n\t\t<li><strong>Example:</strong> He risked his neck climbing the mountain without proper equipment.</li>\n\t</ul>\n\t</li>\n</ul>\n", "pos": 0, "neg": 0}, {"n": 10, "si": 0, "text": "Select the most appropriate option to fill in the blank.<br />\n<br />\nThe company&#39;s decision to relocate had a negative __________ on its employees.", "comp": "", "opts": ["accommodation", "establish", "effect", "conclusion"], "cidx": 2, "sol": "<div><span style=\"\">The correct answer is &#39;<strong>effect</strong>&#39;.</span></div>\n\n<div>&nbsp;</div>\n\n<div><span style=\"\"><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/key-point-image.png\" width=\"26px\" /><strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Key Points</u></span></strong></span></span></div>\n\n<ul>\n\t<li><span style=\"\">The word &quot;<strong>effect</strong>&quot; fits in the context of the sentence as it refers to the result or consequence of an action, such as the company&#39;s decision to relocate.</span></li>\n\t<li><span style=\"\">&quot;Effect&quot; is commonly used in this context to describe the impact something has, in this case, the company&#39;s decision on its employees.</span></li>\n\t<li><span style=\"\">Other options like &quot;<strong>accommodation</strong>,&quot; &quot;<strong>establish</strong>,&quot; and &quot;<strong>conclusion</strong>&quot; do not fit the context as they do not describe the result or consequence of a decision.</span></li>\n</ul>\n\n<p><span style=\"\">\u200bTherefore, the correct answer is &#39;<strong>Option 3</strong>&#39;.</span></p>\n\n<p><span style=\"\"><strong>Complete Sentence:</strong>&nbsp;</span><em>The company&#39;s decision to relocate had a negative <u><span style=\"font-weight: bolder;\">effect</span></u> on its employees.</em></p>\n\n<div><span style=\"\"><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/additional-information-image.png\" width=\"26px\" /><strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Additional Information</u></span></strong></span></span></div>\n\n<ul>\n\t<li><span style=\"\"><strong>Accommodation (\u0906\u0935\u093e\u0938)</strong>: refers to a place to live, which does not fit the context of a decision having a negative result.</span></li>\n\t<li><span style=\"\"><strong>Establish (\u0938\u094d\u0925\u093e\u092a\u093f\u0924 \u0915\u0930\u0928\u093e)</strong>: means to set up or create something, which does not align with the context of describing the consequence of a decision.</span></li>\n\t<li><span style=\"\"><strong>Conclusion (\u0928\u093f\u0937\u094d\u0915\u0930\u094d\u0937)</strong>: refers to an ending or decision, but it doesn&#39;t fit as a description of the impact of a decision on employees.</span></li>\n</ul>\n", "pos": 0, "neg": 0}, {"n": 11, "si": 0, "text": "Select the most appropriate meaning of the underlined idiom from the alternatives.<br />\n<br />\nRajiv will understand some day that all his friends are <u>fair weather friends</u>.", "comp": "", "opts": ["A friend who stays only when times are convenient", "True friends help you when you need them", "A friend who meets you only during pleasant weather", "Friends generally have similar characteristics"], "cidx": 0, "sol": "<p>The correct answer is: <b>Option 1</b> i.e. &quot;A friend who stays only when times are convenient&quot;.</p>\n\n<p><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/key-point-image.png\" width=\"26px\" /><strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Key Points</u></span></strong></span></p>\n\n<ul>\n\t<li>The idiom <strong>&quot;fair weather friends&quot;</strong> refers to people who are your friends only during good times and abandon you during tough times. (\u0938\u0941\u0935\u093f\u0927\u093e\u091c\u0928\u0915 \u0938\u092e\u092f \u0915\u0947 \u0926\u094b\u0938\u094d\u0924)\n\n\t<ul>\n\t\t<li><strong>Example:</strong> When Raj faced financial troubles, all his fair weather friends disappeared.</li>\n\t</ul>\n\t</li>\n\t<li><strong>&quot;Fair weather friends&quot;</strong> emphasizes the unreliability of such friendships, highlighting how they lack true loyalty. (\u0905\u0938\u094d\u0925\u093e\u092f\u0940 \u0926\u094b\u0938\u094d\u0924)\n\t<ul>\n\t\t<li><strong>Example:</strong> She thought they would support her in her struggles, but they turned out to be just fair weather friends.</li>\n\t</ul>\n\t</li>\n</ul>\n\n<p>Therefore, the correct answer is: <strong>Option 1</strong>.</p>\n\n<p><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/additional-information-image.png\" width=\"26px\" /><strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Additional Information</u></span></strong></span></p>\n\n<p>Here are the other options explained along with their Hindi meanings and example sentences:</p>\n\n<ul>\n\t<li><strong>Option 2: True friends help you when you need them</strong> (\u0938\u091a\u094d\u091a\u0947 \u0926\u094b\u0938\u094d\u0924 \u0906\u092a\u0915\u0940 \u091c\u0930\u0942\u0930\u0924 \u0915\u0947 \u0938\u092e\u092f \u092e\u0926\u0926 \u0915\u0930\u0924\u0947 \u0939\u0948\u0902): This option describes the nature of true friendship, which is reliable and loyal.\n\n\t<ul>\n\t\t<li><strong>Example:</strong> True friends stand by your side even in the darkest moments of your life.</li>\n\t</ul>\n\t</li>\n\t<li><strong>Option 3: A friend who meets you only during pleasant weather</strong> (\u0935\u0939 \u0926\u094b\u0938\u094d\u0924 \u091c\u094b \u0915\u0947\u0935\u0932 \u0938\u0941\u0916\u0926 \u092e\u094c\u0938\u092e \u092e\u0947\u0902 \u092e\u093f\u0932\u0924\u093e \u0939\u0948): This option provides a literal interpretation, which is incorrect in the context of the idiom.\n\t<ul>\n\t\t<li><strong>Example:</strong> This explanation does not fit the idiom &quot;fair weather friends&quot;.</li>\n\t</ul>\n\t</li>\n\t<li><strong>Option 4: Friends generally have similar characteristics</strong> (\u0926\u094b\u0938\u094d\u0924\u094b\u0902 \u092e\u0947\u0902 \u0906\u092e \u0924\u094c\u0930 \u092a\u0930 \u0938\u092e\u093e\u0928 \u0935\u093f\u0936\u0947\u0937\u0924\u093e\u090f\u0902 \u0939\u094b\u0924\u0940 \u0939\u0948\u0902): This option is unrelated to the idiom and talks about the nature of friendships in general.\n\t<ul>\n\t\t<li><strong>Example:</strong> Friends with similar characteristics often share common interests.</li>\n\t</ul>\n\t</li>\n</ul>\n", "pos": 0, "neg": 0}, {"n": 12, "si": 0, "text": "Select the most appropriate synonym of the given word.<br />\nCollapse", "comp": "", "opts": ["Surprise", "Jump", "Side", "Fall"], "cidx": 3, "sol": "<p>The correct answer is: <b>Option 4 (Fall)</b>.</p>\n\n<p><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/key-point-image.png\" width=\"26px\" /><strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Key Points</u></span></strong></span></p>\n\n<ul>\n\t<li>The word <strong>&quot;Collapse&quot;</strong> means to fall down suddenly due to loss of support, energy, or strength; it can refer to a physical structure, a person, or even an abstract concept like a system. (\u0922\u0939\u0928\u093e/\u0917\u093f\u0930\u0928\u093e)\n\n\t<ul>\n\t\t<li><strong>Example:</strong> The old bridge started to collapse during the heavy storm.</li>\n\t</ul>\n\t</li>\n\t<li><strong>&quot;Fall&quot;</strong> refers to coming down freely under the influence of gravity or a sudden drop in position, condition, or strength. (\u0917\u093f\u0930\u0928\u093e)\n\t<ul>\n\t\t<li><strong>Example:</strong> The child tripped on the stairs and had a bad fall.</li>\n\t</ul>\n\t</li>\n\t<li>Hence, we can infer that the synonym of <strong>&#39;Collapse&#39;</strong> is <strong>&#39;Fall&#39;</strong>.</li>\n</ul>\n\n<p>Therefore, the correct answer is: <strong>Option 4 (Fall)</strong>.</p>\n\n<p><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/additional-information-image.png\" width=\"26px\" /><strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Additional Information</u></span></strong></span></p>\n\n<p>Here are the other options explained along with their Hindi meanings and example sentences:</p>\n\n<ul>\n\t<li><strong>Surprise</strong> (<span style=\"color: rgb(33, 37, 41);\">\u0906\u0936\u094d\u091a\u0930\u094d\u092f</span>): A feeling of wonder or amazement caused by something unexpected.\n\n\t<ul>\n\t\t<li><strong>Example:</strong> The surprise party for her birthday made her extremely happy.</li>\n\t</ul>\n\t</li>\n\t<li><strong>Jump</strong> (<span style=\"color: rgb(33, 37, 41);\">\u0915\u0942\u0926\u0928\u093e</span>): To push oneself off a surface and into the air.\n\t<ul>\n\t\t<li><strong>Example:</strong> The athlete jumped over the hurdles effortlessly.</li>\n\t</ul>\n\t</li>\n\t<li><strong>Side</strong> (<span style=\"color: rgb(33, 37, 41);\">\u0924\u0930\u092b</span>): One of the surfaces or positions of an object or area.\n\t<ul>\n\t\t<li><strong>Example:</strong> Please move to the side to let others pass.</li>\n\t</ul>\n\t</li>\n</ul>\n", "pos": 0, "neg": 0}, {"n": 13, "si": 0, "text": "Select the sentence that has a grammatical error.", "comp": "", "opts": ["They have an information about the event.", "The cat is sleeping on a mat.", "She is an artist at a local gallery.", "Can you bring me the keys to the car?"], "cidx": 0, "sol": "<div><span style=\"\">The correct answer is: <strong>Option 1: They have an information about the event.</strong></span></div>\n\n<div>&nbsp;</div>\n\n<div><span style=\"\"><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/key-point-image.png\" width=\"26px\" /><strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Key Points</u></span></strong></span></span></div>\n\n<ul>\n\t<li><span style=\"\">The error in Option 1 is the incorrect use of the article &quot;an&quot; with the uncountable noun &quot;information.&quot; The word &quot;information&quot; is an uncountable noun and should not take the indefinite article &quot;an.&quot; The correct sentence would be: &quot;They have information about the event.&quot;</span>\n\n\t<ul>\n\t\t<li><strong>Correct sentence:</strong> They have information about the event.</li>\n\t</ul>\n\t</li>\n\t<li><span style=\"\"><strong>&ldquo;Information&rdquo;</strong> is uncountable and cannot be used with &quot;an&quot; or &quot;a.&quot; Instead, we use &quot;some&quot; or no article at all when referring to it in a general sense.</span></li>\n</ul>\n\n<p>Therefore, the correct answer is: <strong>Option 1: They have an information about the event.</strong></p>\n\n<div>&nbsp;</div>\n\n<div><span style=\"\"><strong>Complete Sentence:</strong> <em>They have <u><span style=\"font-weight: bolder;\">information</span></u> about the event.</em></span></div>\n\n<div>&nbsp;</div>\n\n<div><span style=\"\"><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/additional-information-image.png\" width=\"26px\" /><strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Additional Information</u></span></strong></span></span></div>\n\n<ul>\n\t<li><strong>Option 2: &quot;The cat is sleeping on a mat.&quot;</strong> (<span style=\"color: rgb(33, 37, 41);\">no error</span>): This sentence is grammatically correct and does not need any changes.</li>\n\t<li><strong>Option 3: &quot;She is an artist at a local gallery.&quot;</strong> (<span style=\"color: rgb(33, 37, 41);\">no error</span>): This sentence is grammatically correct and does not contain any mistakes.</li>\n\t<li><strong>Option 4: &quot;Can you bring me the keys to the car?&quot;</strong> (<span style=\"color: rgb(33, 37, 41);\">no error</span>): This sentence is grammatically correct and does not need any corrections.</li>\n</ul>\n", "pos": 0, "neg": 0}, {"n": 14, "si": 0, "text": "Select the option that can be used as a one-word substitute for the underlined word.<br />\nThe old library had a <u>musty</u> smell from years of neglect.", "comp": "", "opts": ["casual", "foggy", "stale", "fresh"], "cidx": 2, "sol": "<p>The correct answer is: <b>Option 3 (Stale)</b>.</p>\n\n<p><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/key-point-image.png\" width=\"26px\" /><strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Key Points</u></span></strong></span></p>\n\n<ul>\n\t<li>The word <strong>&quot;musty&quot;</strong> means having a stale, moldy, or damp smell, often associated with places that have been neglected or unused for a long time. (\u092c\u093e\u0938\u0940/\u0938\u0921\u093c\u093e \u0939\u0941\u0906)\n\n\t<ul>\n\t\t<li><strong>Example: </strong>The basement had a musty odor due to water leakage and lack of ventilation.</li>\n\t</ul>\n\t</li>\n\t<li><strong>&quot;Stale&quot;</strong> refers to something that is no longer fresh, often used to describe food, air, or smells that have become unpleasant due to age or neglect. (\u092c\u093e\u0938\u0940)\n\t<ul>\n\t\t<li><strong>Example: </strong>The bread was stale because it had been left out for days.</li>\n\t</ul>\n\t</li>\n\t<li>Hence, the word &quot;stale&quot; is the best one-word substitute for &quot;musty.&quot;</li>\n</ul>\n\n<p>Therefore, the correct answer is: <strong>Option 3 (Stale)</strong>.</p>\n\n<p><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/additional-information-image.png\" width=\"26px\" /><strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Additional Information</u></span></strong></span></p>\n\n<p>Here are the other options explained along with their Hindi meanings and example sentences:</p>\n\n<ul>\n\t<li><strong>Casual</strong> (\u0905\u0928\u094c\u092a\u091a\u093e\u0930\u093f\u0915): Relaxed and unconcerned; without formality or seriousness.\n\n\t<ul>\n\t\t<li><strong>Example:</strong> He wore casual clothes to the party instead of formal attire.</li>\n\t</ul>\n\t</li>\n\t<li><strong>Foggy</strong> (\u0927\u0941\u0902\u0927\u0932\u093e): Filled with fog; unclear or lacking clarity.\n\t<ul>\n\t\t<li><strong>Example:</strong> The road was hard to see because of the foggy weather.</li>\n\t</ul>\n\t</li>\n\t<li><strong>Fresh</strong> (\u0924\u093e\u091c\u093e): Something new, clean, or recently made.\n\t<ul>\n\t\t<li><strong>Example:</strong> She bought fresh vegetables from the local market.</li>\n\t</ul>\n\t</li>\n</ul>\n", "pos": 0, "neg": 0}, {"n": 15, "si": 0, "text": "Select the most appropriate ANTONYM of the given word.<br />\n<br />\ncompassionate", "comp": "", "opts": ["cruel", "confident", "hardworking", "disciplined"], "cidx": 0, "sol": "<p>The correct answer is: <b>Cruel</b>.</p>\n\n<p><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/key-point-image.png\" width=\"26px\" /><strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Key Points</u></span></strong></span></p>\n\n<ul>\n\t<li>The word <strong>&quot;compassionate&quot;</strong> means someone who feels or shows sympathy and concern for others. (\u0926\u092f\u093e\u0932\u0941)\n\n\t<ul>\n\t\t<li><strong>Example:</strong> The compassionate nurse comforted the injured child after the accident.</li>\n\t</ul>\n\t</li>\n\t<li><strong>&quot;Cruel&quot;</strong> refers to someone who causes pain or suffering intentionally and lacks empathy or mercy. (\u0915\u094d\u0930\u0942\u0930)\n\t<ul>\n\t\t<li><strong>Example:</strong> The cruel king punished his subjects without any reason.</li>\n\t</ul>\n\t</li>\n\t<li>Hence, we can infer that the opposite of <strong>&#39;compassionate&#39;</strong> is <strong>&#39;cruel&#39;</strong>.</li>\n</ul>\n\n<p>Therefore, the correct answer is: <strong>Cruel</strong>.</p>\n\n<p><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/additional-information-image.png\" width=\"26px\" /><strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Additional Information</u></span></strong></span></p>\n\n<p>Here are the other options explained along with their Hindi meanings and example sentences:</p>\n\n<ul>\n\t<li><strong>Confident</strong> (<span style=\"color: rgb(33, 37, 41);\">\u0906\u0924\u094d\u092e\u0935\u093f\u0936\u094d\u0935\u093e\u0938\u0940</span>): Feeling or showing certainty about something or oneself.\n\n\t<ul>\n\t\t<li><strong>Example:</strong> She was confident about her ability to ace the exam.</li>\n\t</ul>\n\t</li>\n\t<li><strong>Hardworking</strong> (<span style=\"color: rgb(33, 37, 41);\">\u092e\u0947\u0939\u0928\u0924\u0940</span>): Putting consistent effort and dedication into tasks or goals.\n\t<ul>\n\t\t<li><strong>Example:</strong> His hardworking nature earned him a promotion.</li>\n\t</ul>\n\t</li>\n\t<li><strong>Disciplined</strong> (<span style=\"color: rgb(33, 37, 41);\">\u0905\u0928\u0941\u0936\u093e\u0938\u093f\u0924</span>): Showing controlled behavior or adhering to rules and guidelines.\n\t<ul>\n\t\t<li><strong>Example:</strong> A disciplined routine helped her achieve her fitness goals.</li>\n\t</ul>\n\t</li>\n</ul>\n", "pos": 0, "neg": 0}, {"n": 16, "si": 0, "text": "The following sentence has been divided into parts. One of them may contain an error. Select the part that contains the error from the given options. If you don&#39;t find any error, mark &#39;No error&#39; as your answer.<br />\n<br />\nIf the players don&#39;t wear sunscreen, / their faces will / get reddest.", "comp": "", "opts": ["get reddest", "their faces will", "No error", "If the players don&#39;t wear sunscreen,"], "cidx": 0, "sol": "<div><span style=\"\">The correct answer is <strong>Option 1: get reddest</strong>.</span></div>\n\n<div>&nbsp;</div>\n\n<div><span style=\"\"><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/key-point-image.png\" width=\"26px\" /><strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Key Points</u></span></strong></span></span></div>\n\n<ul>\n\t<li><span style=\"\">The error is in the phrase &quot;<strong>get reddest</strong>.&quot; The superlative form &quot;reddest&quot; is incorrect in this context, as it compares the redness of the face among multiple people. Instead, the comparative form &quot;redder&quot; should be used to indicate that one face will be more red than another.</span>\n\n\t<ul>\n\t\t<li><strong>Correct phrase:</strong> &quot;get redder&quot;</li>\n\t</ul>\n\t</li>\n\t<li><strong>&quot;Redder&quot;</strong> is the correct comparative form, used when comparing two or more things, in this case, faces, to indicate a greater degree of redness.</li>\n</ul>\n\n<p>Therefore, the correct answer is: <strong>Option 1: get reddest</strong>.</p>\n\n<div>&nbsp;</div>\n\n<div><span style=\"\"><strong>Complete Sentence:</strong> <em>If the players don&#39;t wear sunscreen, their faces will get <u><span style=\"font-weight: bolder;\">redder</span></u>.</em></span></div>\n\n<div>&nbsp;</div>\n\n<div><span style=\"\"><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/additional-information-image.png\" width=\"26px\" /><strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Additional Information</u></span></strong></span></span></div>\n\n<ul>\n\t<li><strong>Option 2: &quot;their faces will&quot;</strong> (<span style=\"color: rgb(33, 37, 41);\">no error</span>): This part is grammatically correct and does not require any changes.</li>\n\t<li><strong>Option 3: &quot;No error&quot;</strong> (<span style=\"color: rgb(33, 37, 41);\">incorrect</span>): This option is incorrect because the phrase &quot;get reddest&quot; is a grammatical error and needs to be corrected to &quot;get redder.&quot;</li>\n\t<li><strong>Option 4: &quot;If the players don&#39;t wear sunscreen,&quot;</strong> (<span style=\"color: rgb(33, 37, 41);\">no error</span>): This part is correct as it sets the conditional statement properly.</li>\n</ul>\n", "pos": 0, "neg": 0}, {"n": 17, "si": 0, "text": "Select the most appropriate option that can substitute the underlined segment in the given sentence.<br />\n<br />\nEffective <u>responses of climate change</u> are imperative to protect the world&#39;s children and fulfil their rights.", "comp": "", "opts": ["responses to climate change", "responses from climate change", "responses at climate change", "responses with climate change"], "cidx": 0, "sol": "<div><span style=\"\">The correct answer is <strong>Option 1: responses to climate change</strong>.</span></div>\n\n<div>&nbsp;</div>\n\n<div><span style=\"\"><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/key-point-image.png\" width=\"26px\" /><strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Key Points</u></span></strong></span></span></div>\n\n<ul>\n\t<li><span style=\"\">The phrase &quot;<strong>responses to climate change</strong>&quot; is the most appropriate because it implies actions or measures taken in reaction to the issue of climate change.</span>\n\n\t<ul>\n\t\t<li><strong>Example:</strong> Effective responses to climate change are crucial to safeguard the future of the planet.</li>\n\t</ul>\n\t</li>\n\t<li><strong>&quot;Responses to&quot;</strong> is the correct collocation when referring to actions or measures addressing or reacting to a problem like climate change.</li>\n</ul>\n\n<p>Therefore, the correct answer is: <strong>Option 1: responses to climate change</strong>.</p>\n\n<div>&nbsp;</div>\n\n<div><span style=\"\"><strong>Complete Sentence:</strong> <em>Effective responses <u><span style=\"font-weight: bolder;\">to</span></u> climate change are imperative to protect the world&#39;s children and fulfil their rights.</em></span></div>\n\n<div>&nbsp;</div>\n\n<div><span style=\"\"><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/additional-information-image.png\" width=\"26px\" /><strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Additional Information</u></span></strong></span></span></div>\n\n<ul>\n\t<li><strong>Option 2: &quot;responses from climate change&quot;</strong> (<span style=\"color: rgb(33, 37, 41);\">incorrect</span>): This suggests that climate change itself is providing responses, which does not fit the intended meaning. We are referring to responses addressing climate change, not coming from it.\n\n\t<ul>\n\t\t<li><strong>Example:</strong> *Incorrect: The responses from climate change have been unpredictable.*</li>\n\t</ul>\n\t</li>\n\t<li><strong>Option 3: &quot;responses at climate change&quot;</strong> (<span style=\"color: rgb(33, 37, 41);\">incorrect</span>): &quot;At&quot; is not the appropriate preposition in this context. We use &quot;to&quot; when referring to responses or actions directed at an issue.\n\t<ul>\n\t\t<li><strong>Example:</strong> *Incorrect: Responses at climate change have been insufficient.*</li>\n\t</ul>\n\t</li>\n\t<li><strong>Option 4: &quot;responses with climate change&quot;</strong> (<span style=\"color: rgb(33, 37, 41);\">incorrect</span>): &quot;With&quot; is incorrect here, as it does not convey the correct meaning. We respond to climate change, not with it.\n\t<ul>\n\t\t<li><strong>Example:</strong> *Incorrect: Responses with climate change are essential to address its effects.*</li>\n\t</ul>\n\t</li>\n</ul>\n", "pos": 0, "neg": 0}, {"n": 18, "si": 0, "text": "Select the most appropriate option to fill in the blank.<br />\nWhen we ________ ourselves, we activate a variety of psychological processes that help us achieve our objectives and improve our overall well-being.", "comp": "", "opts": ["doubt", "demolish", "believe in", "linger"], "cidx": 2, "sol": "<div><span style=\"\">The correct answer is &#39;<strong>believe in</strong>&#39;.</span></div>\n\n<div>&nbsp;</div>\n\n<div><span style=\"\"><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/key-point-image.png\" width=\"26px\" /><strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Key Points</u></span></strong></span></span></div>\n\n<ul>\n\t<li><span style=\"\">The phrase &quot;<strong>believe in</strong>&quot; is commonly used to refer to having faith in oneself, which fits the context of activating psychological processes to achieve goals and improve well-being.</span></li>\n\t<li><span style=\"\">Believing in oneself is essential for motivating psychological processes that contribute to personal growth, success, and well-being.</span></li>\n\t<li><span style=\"\">Other options like &quot;<strong>doubt</strong>,&quot; &quot;<strong>demolish</strong>,&quot; and &quot;<strong>linger</strong>&quot; do not convey the positive and supportive action required to achieve objectives or improve well-being.</span></li>\n</ul>\n\n<p><span style=\"\">\u200bTherefore, the correct answer is &#39;<strong>Option 3</strong>&#39;.</span></p>\n\n<p><span style=\"\"><strong>Complete Sentence:</strong>&nbsp;</span><em>When we <u><span style=\"font-weight: bolder;\">believe in</span></u> ourselves, we activate a variety of psychological processes that help us achieve our objectives and improve our overall well-being.</em></p>\n\n<div><span style=\"\"><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/additional-information-image.png\" width=\"26px\" /><strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Additional Information</u></span></strong></span></span></div>\n\n<ul>\n\t<li><span style=\"\"><strong>Doubt (\u0938\u0902\u0926\u0947\u0939)</strong>: refers to a lack of confidence, which does not fit the context of promoting positive psychological processes.</span></li>\n\t<li><span style=\"\"><strong>Demolish (\u0928\u0937\u094d\u091f \u0915\u0930\u0928\u093e)</strong>: means to destroy, which is the opposite of supporting oneself to achieve goals and improve well-being.</span></li>\n\t<li><span style=\"\"><strong>Linger (\u0930\u0941\u0915\u0928\u093e)</strong>: means to stay longer or delay, which does not align with activating positive processes for achieving goals.</span></li>\n</ul>\n", "pos": 0, "neg": 0}, {"n": 19, "si": 0, "text": "Select the INCORRECTLY spelt word from the given sentence.<br />\n<br />\nThe kitten&#39;s playful behavior brought joy to the entire family.", "comp": "", "opts": ["Kitten&#39;s", "Joy", "Behavior", "Playful"], "cidx": 2, "sol": "<p>The correct answer is: <b>Option 3</b>.</p>\n\n<p><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/key-point-image.png\" width=\"26px\" /><strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Key Points</u></span></strong></span></p>\n\n<ul>\n\t<li>The word <strong>&quot;Behavior&quot;</strong> is incorrectly spelt in the context of British English. In British English, it should be written as <strong>&quot;Behaviour&quot;</strong>. (\u0935\u094d\u092f\u0935\u0939\u093e\u0930)\n\n\t<ul>\n\t\t<li><strong>Meaning:</strong> The way in which one acts or conducts oneself, especially towards others. (\u0939\u093f\u0902\u0926\u0940 \u0905\u0930\u094d\u0925: \u0935\u094d\u092f\u0935\u0939\u093e\u0930)</li>\n\t\t<li><strong>Example:</strong> The child&#39;s behaviour at school was praised by all the teachers.</li>\n\t</ul>\n\t</li>\n\t<li>The correct spelling is <strong>&quot;Behaviour&quot;</strong> (British English). (\u0935\u094d\u092f\u0935\u0939\u093e\u0930)\n\t<ul>\n\t\t<li><strong>Meaning:</strong> The same as &quot;Behavior,&quot; used in American English but spelled differently in British English. (\u0939\u093f\u0902\u0926\u0940 \u0905\u0930\u094d\u0925: \u0935\u094d\u092f\u0935\u0939\u093e\u0930)</li>\n\t\t<li><strong>Example:</strong> Good behaviour is rewarded in the classroom environment.</li>\n\t</ul>\n\t</li>\n\t<li>Hence, the incorrect spelling is &quot;Behavior,&quot; which is the American variant, whereas &quot;Behaviour&quot; is the British English equivalent.</li>\n</ul>\n\n<p>Therefore, the correct answer is: <strong>Option 3</strong>.</p>\n\n<p><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/additional-information-image.png\" width=\"26px\" /><strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Additional Information</u></span></strong></span></p>\n\n<p>Here are the other options explained along with their Hindi meanings and example sentences:</p>\n\n<ul>\n\t<li><strong>Option 1: Kitten&#39;s</strong> (\u092c\u093f\u0932\u094d\u0932\u0940 \u0915\u0947 \u092c\u091a\u094d\u091a\u0947 \u0915\u093e): Refers to something that belongs to or is associated with a kitten.\n\n\t<ul>\n\t\t<li><strong>Example:</strong> The kitten&#39;s fur was soft and fluffy.</li>\n\t</ul>\n\t</li>\n\t<li><strong>Option 2: Joy</strong> (\u0916\u0941\u0936\u0940): A feeling of great pleasure and happiness.\n\t<ul>\n\t\t<li><strong>Example:</strong> She cried tears of joy when she received the good news.</li>\n\t</ul>\n\t</li>\n\t<li><strong>Option 4: Playful</strong> (\u091a\u0902\u091a\u0932): Full of fun and high spirits, often showing a sense of humor.\n\t<ul>\n\t\t<li><strong>Example:</strong> The puppy was in a playful mood, chasing after its tail.</li>\n\t</ul>\n\t</li>\n</ul>\n", "pos": 0, "neg": 0}, {"n": 20, "si": 0, "text": "Select the most appropriate ANTONYM of the given word.<br />\n<br />\nBrave", "comp": "", "opts": ["Boundless", "Dim", "Cowardly", "Earthly"], "cidx": 2, "sol": "<p>The correct answer is: <b>Cowardly</b>.</p>\n\n<p><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/key-point-image.png\" width=\"26px\" /><strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Key Points</u></span></strong></span></p>\n\n<ul>\n\t<li>The word <strong>&quot;Brave&quot;</strong> means showing courage and not being afraid to face danger or difficulties. (\u0938\u093e\u0939\u0938\u0940)\n\n\t<ul>\n\t\t<li><strong>Example:</strong> The firefighter was brave as he rescued the children from the burning building.</li>\n\t</ul>\n\t</li>\n\t<li><strong>&quot;Cowardly&quot;</strong> refers to a lack of courage or being excessively afraid to confront danger, difficulties, or challenges. (\u0915\u093e\u092f\u0930)\n\t<ul>\n\t\t<li><strong>Example:</strong> He acted cowardly and avoided standing up for his friend during the argument.</li>\n\t</ul>\n\t</li>\n\t<li>Hence, we can infer that the opposite of <strong>&#39;Brave&#39;</strong> is <strong>&#39;Cowardly&#39;</strong>.</li>\n</ul>\n\n<p>Therefore, the correct answer is: <strong>Cowardly</strong>.</p>\n\n<p><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/additional-information-image.png\" width=\"26px\" /><strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Additional Information</u></span></strong></span></p>\n\n<p>Here are the other options explained along with their Hindi meanings and example sentences:</p>\n\n<ul>\n\t<li><strong>Boundless</strong> (<span style=\"color: rgb(33, 37, 41);\">\u0905\u0938\u0940\u092e</span>): Something that is limitless or without boundaries.\n\n\t<ul>\n\t\t<li><strong>Example:</strong> Her boundless enthusiasm inspired everyone in the team.</li>\n\t</ul>\n\t</li>\n\t<li><strong>Dim</strong> (<span style=\"color: rgb(33, 37, 41);\">\u092e\u0902\u0926</span>): Something that is not bright or clear, often referring to light or understanding.\n\t<ul>\n\t\t<li><strong>Example:</strong> The room was dimly lit, creating a serene ambiance.</li>\n\t</ul>\n\t</li>\n\t<li><strong>Earthly</strong> (<span style=\"color: rgb(33, 37, 41);\">\u0938\u093e\u0902\u0938\u093e\u0930\u093f\u0915</span>): Relating to the physical world rather than the spiritual one.\n\t<ul>\n\t\t<li><strong>Example:</strong> He was more concerned with earthly matters than with spiritual growth.</li>\n\t</ul>\n\t</li>\n</ul>\n", "pos": 0, "neg": 0}, {"n": 21, "si": 0, "text": "Select the most appropriate op on to fill in blank number 1.", "comp": "In the following passage, some words have been deleted. Read the passage carefully and select the most appropriate option to fill in each blank.<br />\nIn the contemporary times, sports and games are emerging as one of the brightest careers. It expects to ___1___ at a very high moral plane. It demands honesty and transparency. Sports further demand continuous practice, hard work and ___2___ training. One must understand that sport not only has physical benefits but also ___3___ concentration and inner strength. Not only this, one who plays feels that ____4___ overall personality has undergone a change for better. Besides, social connectivity or networking, games develop ___5___ spirit in players.", "opts": ["dwell", "operate", "desynchronise", "decide"], "cidx": 1, "sol": "<div><span style=\"\">The correct answer is &#39;<strong>operate</strong>&#39;.</span></div>\n\n<div>&nbsp;</div>\n\n<div><span style=\"\"><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/key-point-image.png\" width=\"26px\" /><strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Key Points</u></span></strong></span></span></div>\n\n<ul>\n\t<li><span style=\"\">The context of the passage suggests that sports and games are expected to function or perform at a high moral standard, making &quot;operate&quot; the most appropriate word to use.</span></li>\n\t<li><span style=\"\">&quot;Operate&quot; conveys the idea of performing or functioning, which aligns with the overall tone of the passage regarding sports as a career that functions at a high moral level.</span></li>\n\t<li><span style=\"\">Other options such as &quot;dwell,&quot; &quot;desynchronise,&quot; and &quot;decide&quot; do not fit the context as they do not suggest the idea of functioning or performing at a high moral level.</span></li>\n</ul>\n\n<div><span style=\"\">Therefore, the correct answer is &#39;<strong>Option 2</strong>&#39;.</span></div>\n\n<div>&nbsp;</div>\n\n<div><span style=\"color: rgb(33, 37, 41);\"><span style=\"font-weight: bolder;\">Complete Passage: </span><em>In the contemporary times, sports and games are emerging as one of the brightest careers. It expects to <u><span style=\"font-weight: bolder;\">operate</span></u> at a very high moral plane. It demands honesty and transparency. Sports further demand continuous practice, hard work and ___2___ training. One must understand that sport not only has physical benefits but also ___3___ concentration and inner strength. Not only this, one who plays feels that ____4___ overall personality has undergone a change for better. Besides, social connectivity or networking, games develop ___5___ spirit in players.</em></span></div>\n\n<div>&nbsp;</div>\n\n<div><span style=\"\"><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/additional-information-image.png\" width=\"26px\" /><strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Additional Information</u></span></strong></span></span></div>\n\n<ul>\n\t<li><span style=\"\">Dwell (\u0935\u093f\u0915\u0938\u093f\u0924 \u0939\u094b\u0928\u093e): &quot;Dwell&quot; refers to living or staying in a place, which does not fit the context of sports operating at a high moral level.</span></li>\n\t<li><span style=\"\">Desynchronise (\u0935\u093f\u0915\u0943\u0924 \u0915\u0930\u0928\u093e): &quot;Desynchronise&quot; means to cause something to be out of sync, which does not match the intended meaning of performing at a high moral standard.</span></li>\n\t<li><span style=\"\">Decide (\u0928\u093f\u0930\u094d\u0923\u092f \u0932\u0947\u0928\u093e): &quot;Decide&quot; refers to making a choice, which does not fit in the context of sports being expected to function at a high moral plane.</span></li>\n</ul>\n", "pos": 0, "neg": 0}, {"n": 22, "si": 0, "text": "Select the most appropriate op on to fill in blank number 2.", "comp": "In the following passage, some words have been deleted. Read the passage carefully and select the most appropriate option to fill in each blank.<br />\nIn the contemporary times, sports and games are emerging as one of the brightest careers. It expects to ___1___ at a very high moral plane. It demands honesty and transparency. Sports further demand continuous practice, hard work and ___2___ training. One must understand that sport not only has physical benefits but also ___3___ concentration and inner strength. Not only this, one who plays feels that ____4___ overall personality has undergone a change for better. Besides, social connectivity or networking, games develop ___5___ spirit in players.", "opts": ["relentless", "paltry", "abated", "faltering"], "cidx": 0, "sol": "<div><span style=\"\">The correct answer is &#39;<strong>relentless</strong>&#39;.</span></div>\n\n<div>&nbsp;</div>\n\n<div><span style=\"\"><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/key-point-image.png\" width=\"26px\" /><strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Key Points</u></span></strong></span></span></div>\n\n<ul>\n\t<li><span style=\"\">The passage highlights that sports require continuous practice and hard work. &quot;Relentless&quot; fits best as it means continuous or persistent, which aligns with the idea of demanding ongoing effort in sports training.</span></li>\n\t<li><span style=\"\">&quot;Relentless&quot; implies that the training is never-ending and requires unwavering dedication, which is consistent with the context of sports requiring constant effort and commitment.</span></li>\n\t<li><span style=\"\">Other options like &quot;paltry&quot; (insignificant), &quot;abated&quot; (reduced), and &quot;faltering&quot; (weak or hesitating) do not align with the idea of demanding continuous and unyielding training.</span></li>\n</ul>\n\n<div><span style=\"\">Therefore, the correct answer is &#39;<strong>Option 1</strong>&#39;.</span></div>\n\n<div>&nbsp;</div>\n\n<div><span style=\"color: rgb(33, 37, 41);\"><span style=\"font-weight: bolder;\">Complete Passage: </span><em>In the contemporary times, sports and games are emerging as one of the brightest careers. It expects to ___1___ at a very high moral plane. It demands honesty and transparency. Sports further demand continuous practice, hard work and <u><span style=\"font-weight: bolder;\">relentless</span></u> training. One must understand that sport not only has physical benefits but also ___3___ concentration and inner strength. Not only this, one who plays feels that ____4___ overall personality has undergone a change for better. Besides, social connectivity or networking, games develop ___5___ spirit in players.</em></span></div>\n\n<div>&nbsp;</div>\n\n<div><span style=\"\"><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/additional-information-image.png\" width=\"26px\" /><strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Additional Information</u></span></strong></span></span></div>\n\n<ul>\n\t<li><span style=\"\">Paltry (\u0925\u094b\u0921\u093c\u093e): &quot;Paltry&quot; means small or insignificant, which does not fit the context of demanding hard and continuous training.</span></li>\n\t<li><span style=\"\">Abated (\u0915\u092e \u0939\u094b\u0928\u093e): &quot;Abated&quot; refers to a decrease or reduction, which contradicts the idea of relentless, ongoing effort required in training.</span></li>\n\t<li><span style=\"\">Faltering (\u0932\u0921\u093c\u0916\u0921\u093c\u093e\u0928\u093e): &quot;Faltering&quot; suggests weakness or hesitation, which does not align with the context of strong and persistent training in sports.</span></li>\n</ul>\n", "pos": 0, "neg": 0}, {"n": 23, "si": 0, "text": "Select the most appropriate op on to fill in blank number 3.", "comp": "In the following passage, some words have been deleted. Read the passage carefully and select the most appropriate option to fill in each blank.<br />\nIn the contemporary times, sports and games are emerging as one of the brightest careers. It expects to ___1___ at a very high moral plane. It demands honesty and transparency. Sports further demand continuous practice, hard work and ___2___ training. One must understand that sport not only has physical benefits but also ___3___ concentration and inner strength. Not only this, one who plays feels that ____4___ overall personality has undergone a change for better. Besides, social connectivity or networking, games develop ___5___ spirit in players.", "opts": ["deteriorates", "controls", "boosts", "underlines"], "cidx": 2, "sol": "<div><span style=\"\">The correct answer is &#39;<strong>boosts</strong>&#39;.</span></div>\n\n<div>&nbsp;</div>\n\n<div><span style=\"\"><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/key-point-image.png\" width=\"26px\" /><strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Key Points</u></span></strong></span></span></div>\n\n<ul>\n\t<li><span style=\"\">The passage emphasizes the positive impact sports have, not only on physical fitness but also on mental attributes like concentration and inner strength. &quot;Boosts&quot; fits perfectly as it indicates improvement or enhancement.</span></li>\n\t<li><span style=\"\">&quot;Boosts&quot; means to increase or strengthen, which aligns with the idea that sports help improve concentration and inner strength.</span></li>\n\t<li><span style=\"\">Other options such as &quot;deteriorates&quot; (weakens), &quot;controls&quot; (manages), and &quot;underlines&quot; (highlights) do not fit with the context of enhancing mental and physical capabilities through sports.</span></li>\n</ul>\n\n<div><span style=\"\">Therefore, the correct answer is &#39;<strong>Option 3</strong>&#39;.</span></div>\n\n<div>&nbsp;</div>\n\n<div><span style=\"color: rgb(33, 37, 41);\"><span style=\"font-weight: bolder;\">Complete Passage: </span><em>In the contemporary times, sports and games are emerging as one of the brightest careers. It expects to ___1___ at a very high moral plane. It demands honesty and transparency. Sports further demand continuous practice, hard work and ___2___ training. One must understand that sport not only has physical benefits but also <u><span style=\"font-weight: bolder;\">boosts</span></u> concentration and inner strength. Not only this, one who plays feels that ____4___ overall personality has undergone a change for better. Besides, social connectivity or networking, games develop ___5___ spirit in players.</em></span></div>\n\n<div>&nbsp;</div>\n\n<div><span style=\"\"><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/additional-information-image.png\" width=\"26px\" /><strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Additional Information</u></span></strong></span></span></div>\n\n<ul>\n\t<li><span style=\"\">Deteriorates (\u092c\u093f\u0917\u0921\u093c\u0928\u093e): &quot;Deteriorates&quot; means to worsen, which contradicts the context of enhancing concentration and strength through sports.</span></li>\n\t<li><span style=\"\">Controls (\u0928\u093f\u092f\u0902\u0924\u094d\u0930\u093f\u0924 \u0915\u0930\u0928\u093e): &quot;Controls&quot; means to regulate, which does not convey the idea of improvement or enhancement as well as &quot;boosts&quot; does.</span></li>\n\t<li><span style=\"\">Underlines (\u0930\u0947\u0916\u093e\u0902\u0915\u093f\u0924 \u0915\u0930\u0928\u093e): &quot;Underlines&quot; means to emphasize, but it does not suggest the positive enhancement of concentration and strength that sports provide.</span></li>\n</ul>\n", "pos": 0, "neg": 0}, {"n": 24, "si": 0, "text": "Select the most appropriate op on to fill in blank number 4.", "comp": "In the following passage, some words have been deleted. Read the passage carefully and select the most appropriate option to fill in each blank.<br />\nIn the contemporary times, sports and games are emerging as one of the brightest careers. It expects to ___1___ at a very high moral plane. It demands honesty and transparency. Sports further demand continuous practice, hard work and ___2___ training. One must understand that sport not only has physical benefits but also ___3___ concentration and inner strength. Not only this, one who plays feels that ____4___ overall personality has undergone a change for better. Besides, social connectivity or networking, games develop ___5___ spirit in players.", "opts": ["their", "one&#39;s", "it&#39;s", "his"], "cidx": 1, "sol": "<div><span style=\"\">The correct answer is &#39;<strong>one&#39;s</strong>&#39;.</span></div>\n\n<div>&nbsp;</div>\n\n<div><span style=\"\"><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/key-point-image.png\" width=\"26px\" /><strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Key Points</u></span></strong></span></span></div>\n\n<ul>\n\t<li><span style=\"\">The passage uses a more formal and universal tone, and &quot;one&#39;s&quot; is the most appropriate possessive pronoun here, indicating that the change in personality applies to any individual.</span></li>\n\t<li><span style=\"\">&quot;One&#39;s&quot; is a neutral possessive pronoun that refers to an individual in a general sense, which fits the tone of the passage about personal development and growth.</span></li>\n\t<li><span style=\"\">&quot;Their&quot; is plural and would not fit with the singular context of &quot;one,&quot; while &quot;it&#39;s&quot; (a contraction for &quot;it is&quot;) and &quot;his&quot; are less appropriate in this context.</span></li>\n</ul>\n\n<div><span style=\"\">Therefore, the correct answer is &#39;<strong>Option 2</strong>&#39;.</span></div>\n\n<div>&nbsp;</div>\n\n<div><span style=\"color: rgb(33, 37, 41);\"><span style=\"font-weight: bolder;\">Complete Passage: </span><em>In the contemporary times, sports and games are emerging as one of the brightest careers. It expects to ___1___ at a very high moral plane. It demands honesty and transparency. Sports further demand continuous practice, hard work and ___2___ training. One must understand that sport not only has physical benefits but also ___3___ concentration and inner strength. Not only this, one who plays feels that <u><span style=\"font-weight: bolder;\">one&#39;s</span></u> overall personality has undergone a change for better. Besides, social connectivity or networking, games develop ___5___ spirit in players.</em></span></div>\n\n<div>&nbsp;</div>\n\n<div><span style=\"\"><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/additional-information-image.png\" width=\"26px\" /><strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Additional Information</u></span></strong></span></span></div>\n\n<ul>\n\t<li><span style=\"\">Their (\u0909\u0928\u0915\u093e): &quot;Their&quot; is plural and would not align with the singular &quot;one&quot; in this context.</span></li>\n\t<li><span style=\"\">It&#39;s (\u092f\u0939 \u0939\u0948): &quot;It&#39;s&quot; is a contraction for &quot;it is&quot; or &quot;it has,&quot; which does not fit the context here, as the possessive form is required.</span></li>\n\t<li><span style=\"\">His (\u0909\u0938\u0915\u093e): &quot;His&quot; is gender-specific, and since the passage uses a neutral tone, &quot;one&#39;s&quot; is more suitable.</span></li>\n</ul>\n", "pos": 0, "neg": 0}, {"n": 25, "si": 0, "text": "Select the most appropriate op on to fill in blank number 5.", "comp": "In the following passage, some words have been deleted. Read the passage carefully and select the most appropriate option to fill in each blank.<br />\nIn the contemporary times, sports and games are emerging as one of the brightest careers. It expects to ___1___ at a very high moral plane. It demands honesty and transparency. Sports further demand continuous practice, hard work and ___2___ training. One must understand that sport not only has physical benefits but also ___3___ concentration and inner strength. Not only this, one who plays feels that ____4___ overall personality has undergone a change for better. Besides, social connectivity or networking, games develop ___5___ spirit in players.", "opts": ["captaincy", "companionship", "sportsmanship", "leadership"], "cidx": 2, "sol": "<div><span style=\"\">The correct answer is &#39;<strong>sportsmanship</strong>&#39;.</span></div>\n\n<div>&nbsp;</div>\n\n<div><span style=\"\"><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/key-point-image.png\" width=\"26px\" /><strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Key Points</u></span></strong></span></span></div>\n\n<ul>\n\t<li><span style=\"\">The passage highlights the development of personal traits such as concentration, inner strength, and personality through sports, suggesting the importance of a positive and fair approach to competition. &quot;Sportsmanship&quot; refers to fairness, respect, and ethical behavior in sports, making it the most appropriate word for this context.</span></li>\n\t<li><span style=\"\">&quot;Sportsmanship&quot; perfectly fits the idea of developing a spirit in players, aligning with the passage&#39;s discussion of personal growth through sports.</span></li>\n\t<li><span style=\"\">Other options like &quot;captaincy,&quot; &quot;companionship,&quot; and &quot;leadership&quot; refer to specific roles or relationships, which do not fit the general concept of a positive competitive spirit in sports.</span></li>\n</ul>\n\n<div><span style=\"\">Therefore, the correct answer is &#39;<strong>Option 3</strong>&#39;.</span></div>\n\n<div>&nbsp;</div>\n\n<div><span style=\"color: rgb(33, 37, 41);\"><span style=\"font-weight: bolder;\">Complete Passage: </span><em>In the contemporary times, sports and games are emerging as one of the brightest careers. It expects to ___1___ at a very high moral plane. It demands honesty and transparency. Sports further demand continuous practice, hard work and ___2___ training. One must understand that sport not only has physical benefits but also ___3___ concentration and inner strength. Not only this, one who plays feels that ____4___ overall personality has undergone a change for better. Besides, social connectivity or networking, games develop <u><span style=\"font-weight: bolder;\">sportsmanship</span></u> spirit in players.</em></span></div>\n\n<div>&nbsp;</div>\n\n<div><span style=\"\"><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/additional-information-image.png\" width=\"26px\" /><strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Additional Information</u></span></strong></span></span></div>\n\n<ul>\n\t<li><span style=\"\">Captaincy (\u0915\u092a\u094d\u0924\u093e\u0928\u0940): &quot;Captaincy&quot; refers to being a captain, which is a specific role in sports and does not align with the broader concept of developing a positive spirit in players.</span></li>\n\t<li><span style=\"\">Companionship (\u092e\u093f\u0924\u094d\u0930\u0924\u093e): &quot;Companionship&quot; refers to friendship or companionship, which is related to relationships but does not fit the context of competitive spirit in sports.</span></li>\n\t<li><span style=\"\">Leadership (\u0928\u0947\u0924\u0943\u0924\u094d\u0935): &quot;Leadership&quot; refers to the ability to guide others, which is important but does not fully capture the idea of developing fair play and ethical conduct in sports as &quot;sportsmanship&quot; does.</span></li>\n</ul>\n", "pos": 0, "neg": 0}];
+var SEC_NAMES  = ["Test"];
+var SEC_QNUMS  = [[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25]];
+var ANALYSIS   = {};   // attempt/rank stats from Testbook (may be empty)
+var TOTAL      = 25;
+var NUM_SECS   = SEC_NAMES.length;
+
+// State
+var answers   = {};  // qnum(str) -> optIdx or -1
+var marked    = {};  // qnum(str) -> bool
+var qTimes    = {};  // qnum(str) -> seconds spent
+var qVisited  = {};  // qnum(str) -> bool
+var submitted = false;
+var reattempt = true;
+
+var curQ   = 1;       // 1-based
+var curSec = 0;
+var curMode = 'attempt'; // 'attempt' | 'view'
+var solFilter = -1;   // -1 = all sections, else section index
+
+// timer
+var timerSecs = 54000;
+var timerInterval = null;
+var paused = false;
+var qStartTime = Date.now();
+
+// init
+Object.keys(Q_MAP).forEach(function(k){
+  answers[k] = -1;
+  marked[k]  = false;
+  qTimes[k]  = 0;
+  qVisited[k] = false;
+});
+
+// ══════════════════════════════════════════
+// BUILD DOM
+// ══════════════════════════════════════════
+function buildAll() {
+  buildSecTabs();
+  buildAttemptCards();
+  buildSidePanel();
+  buildSolQRow();
+  buildSolSecCircles();
+  buildViewCards();
+  goToQ(1);
+  startTimer();
+}
+
+function buildSecTabs() {
+  var t = document.getElementById('sec-tabs');
+  t.innerHTML = '';
+  SEC_NAMES.forEach(function(name, i) {
+    var b = document.createElement('button');
+    b.className = 'stab' + (i===0?' active':'');
+    b.textContent = name;
+    b.onclick = function(){ secTabClick(i); };
+    t.appendChild(b);
+  });
+}
+
+function buildAttemptCards() {
+  var body = document.getElementById('attempt-body');
+  body.innerHTML = '';
+  Q_DATA.forEach(function(q) {
+    var div = document.createElement('div');
+    div.className = 'qcard-attempt';
+    div.id = 'acard' + q.n;
+    div.innerHTML = buildAttemptCard(q);
+    body.appendChild(div);
+  });
+}
+
+function buildAttemptCard(q) {
+  var pos = q.pos || ''; var neg = q.neg || '';
+  var badges = '';
+  if(pos) badges += '<span class="badge-pos">+ ' + pos + '</span>';
+  if(neg) badges += '<span class="badge-neg">- ' + neg + '</span>';
+
+  var comp = q.comp ? '<div class="passage">' + q.comp + '</div>' : '';
+
+  var opts = '';
+  q.opts.forEach(function(ot, oi) {
+    opts += '<div class="opt-a" id="opta_' + q.n + '_' + oi + '" onclick="selectOpt(' + q.n + ',' + oi + ')">' +
+      '<span class="opt-num">' + (oi+1) + '.</span>' +
+      '<span class="opt-body-a">' + ot + '</span>' +
+      '<span class="opt-icon" id="oicon_' + q.n + '_' + oi + '"></span>' +
+      '</div>';
+  });
+
+  return '<div class="qrow-hdr">' +
+    '<div class="qnum-circle" id="qnc' + q.n + '">' + q.n + '</div>' +
+    '<div class="qtimer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span id="qt' + q.n + '">00:00</span></div>' +
+    badges +
+    '<div class="qicons">' +
+      '<button class="qicon-btn" id="qibookmark' + q.n + '" onclick="toggleBookmark(' + q.n + ',event)" title="Bookmark">🔖</button>' +
+      '<button class="qicon-btn" id="qistar' + q.n + '" onclick="toggleStar(' + q.n + ',event)" title="Mark">☆</button>' +
+    '</div>' +
+    '</div>' +
+    '<div class="qcard-body-a">' +
+    comp +
+    '<div class="qtext">' + q.text + '</div>' +
+    '<div class="opts-wrap">' + opts + '</div>' +
+    '</div>';
+}
+
+function buildSidePanel() {
+  var sp = document.getElementById('sp-sections');
+  sp.innerHTML = '';
+  SEC_NAMES.forEach(function(name, si) {
+    var block = document.createElement('div');
+    block.className = 'sp-sec-block';
+    block.id = 'spblock' + si;
+    block.innerHTML =
+      '<div class="sp-sec-hdr" onclick="toggleSpSec(' + si + ')">' +
+        '<span>' + name + '</span>' +
+        '<span id="sp-arrow' + si + '">∧</span>' +
+      '</div>' +
+      '<div class="sp-sec-stats" id="spstats' + si + '"></div>' +
+      '<div class="sp-pal" id="sppal' + si + '"></div>';
+    sp.appendChild(block);
+  });
+  // Build palette buttons
+  Q_DATA.forEach(function(q) {
+    var btn = document.createElement('button');
+    btn.className = 'pal-btn';
+    btn.id = 'palbtn' + q.n;
+    btn.textContent = q.n;
+    btn.onclick = function(){ goToQ(q.n); closePanel(); };
+    document.getElementById('sppal' + q.si).appendChild(btn);
+  });
+  refreshPalette();
+}
+
+function buildSolQRow() {
+  var row = document.getElementById('sol-qrow');
+  row.innerHTML = '';
+  Q_DATA.forEach(function(q) {
+    var btn = document.createElement('button');
+    btn.className = 'sol-qbtn';
+    btn.id = 'sqbtn' + q.n;
+    btn.textContent = q.n;
+    btn.onclick = function(){ solScrollToQ(q.n); };
+    row.appendChild(btn);
+  });
+}
+
+function buildViewCards() {
+  var body = document.getElementById('view-body');
+  body.innerHTML = '';
+  Q_DATA.forEach(function(q) {
+    var div = document.createElement('div');
+    div.className = 'sol-card';
+    div.id = 'vcard' + q.n;
+    div.innerHTML = buildViewCard(q);
+    body.appendChild(div);
+  });
+}
+
+function buildViewCard(q) {
+  var pos = q.pos||''; var neg = q.neg||'';
+  var badges = '';
+
+  var myAns   = answers[String(q.n)];
+  var correct = q.cidx;
+
+  // Status badge — show whether the user skipped / got it right / got it wrong
+  if(myAns === -1 || myAns === undefined) {
+    badges += '<span class="status-badge status-skip">⏭ Skipped</span>';
+  } else if(myAns === correct) {
+    badges += '<span class="status-badge status-ok">✓ Correct</span>';
+  } else {
+    badges += '<span class="status-badge status-err">✗ Incorrect</span>';
+  }
+
+  if(pos) badges += '<span class="badge-pos">+ '+pos+'</span>';
+  if(neg) badges += '<span class="badge-neg">- '+neg+'</span>';
+
+  var comp = q.comp ? '<div class="passage">'+q.comp+'</div>' : '';
+
+  var opts = '';
+  q.opts.forEach(function(ot, oi) {
+    var cls = 'opt-sol';
+    var icon = '';
+    var youLabel = '';
+    var isCorrect = (oi === correct);
+    var isMine    = (myAns !== -1 && myAns !== undefined && oi === myAns);
+
+    if(isCorrect) {
+      cls += ' sol-correct';
+      icon = '<span class="opt-sol-icon" style="color:#4caf50;font-size:18px">✓</span>';
+    }
+    if(isMine && !isCorrect) {
+      cls += ' sol-wrong-sel';
+      icon = '<span class="opt-sol-icon" style="color:#f44336;font-size:18px">✗</span>';
+    }
+    if(isMine) {
+      youLabel = '<span class="your-answer-badge">Your Answer</span>';
+    }
+
+    opts += '<div class="' + cls + '">' +
+      '<span class="opt-sol-num">' + (oi+1) + '.</span>' +
+      '<span class="opt-sol-body">' + ot + '</span>' +
+      youLabel +
+      icon +
+      '</div>';
+  });
+
+  var correctAns = correct + 1;
+  var pctHtml = '<span class="correct-pct">-- got this right</span>';
+
+  var solHtml = '';
+  if(q.sol) {
+    solHtml = '<div class="solution-section">' +
+      '<div class="sol-heading">Solution</div>' +
+      '<div class="sol-text">' + q.sol + '</div>' +
+      '</div>';
+  }
+
+  var timeSpent = qTimes[String(q.n)] || 0;
+  var ts = timeSpent < 3 ? timeSpent + 'sec' : Math.floor(timeSpent/60) ? Math.floor(timeSpent/60)+'min '+( timeSpent%60)+'sec' : timeSpent+'sec';
+
+  return '<div class="sol-card-hdr">' +
+    '<div class="qnum-circle ' + stateClass(q.n) + '" style="width:28px;height:28px;font-size:12px">' + q.n + '</div>' +
+    '<div class="qtimer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>' + ts + '</div>' +
+    badges +
+    '</div>' +
+    '<div class="sol-card-body">' +
+    comp +
+    '<div class="qtext">' + q.text + '</div>' +
+    '<div class="opts-wrap" style="margin-top:14px">' + opts + '</div>' +
+    '<div class="correct-bar"><span>Correct Answers Is: ' + correctAns + '</span>' + pctHtml + '</div>' +
+    solHtml +
+    '</div>';
+}
+
+// ══════════════════════════════════════════
+// NAVIGATION
+// ══════════════════════════════════════════
+function goToQ(n) {
+  // save time for previous question
+  if(curQ && curMode === 'attempt') {
+    qTimes[String(curQ)] += Math.round((Date.now() - qStartTime) / 1000);
+    qVisited[String(curQ)] = true;
+    // update per-question timer display
+    var ts = qTimes[String(curQ)];
+    var el = document.getElementById('qt' + curQ);
+    if(el) el.textContent = (ts >= 60 ? Math.floor(ts/60)+':'+pad(ts%60) : '00:'+pad(ts));
+  }
+  // hide previous card
+  var prevCard = document.getElementById('acard' + curQ);
+  if(prevCard) prevCard.classList.remove('active-card');
+
+  qStartTime = Date.now();
+  curQ = n;
+  qVisited[String(n)] = true;
+
+  var q = Q_DATA[n-1];
+  curSec = q.si;
+  // update sec tabs
+  document.querySelectorAll('.stab').forEach(function(b,i){
+    b.classList.toggle('active', i === curSec);
+  });
+  // show current card only
+  var card = document.getElementById('acard' + n);
+  if(card) {
+    card.classList.add('active-card');
+    window.scrollTo(0, 0);
+  }
+  refreshPalette();
+}
+
+function secTabClick(si) {
+  curSec = si;
+  document.querySelectorAll('.stab').forEach(function(b,i){
+    b.classList.toggle('active', i===si);
+  });
+  // go to first q of this section
+  if(SEC_QNUMS[si] && SEC_QNUMS[si].length) goToQ(SEC_QNUMS[si][0]);
+}
+
+function saveAndNext() {
+  // just advance
+  nextQ();
+}
+
+function markAndNext() {
+  marked[String(curQ)] = true;
+  refreshPalette();
+  updateQCircle(curQ);
+  nextQ();
+}
+
+function clearCurrent() {
+  answers[String(curQ)] = -1;
+  marked[String(curQ)] = false;
+  renderOpts(curQ);
+  updateQCircle(curQ);
+  refreshPalette();
+}
+
+function nextQ() {
+  if(curQ < TOTAL) goToQ(curQ + 1);
+}
+
+function prevQ() {
+  if(curQ > 1) goToQ(curQ - 1);
+}
+
+// ══════════════════════════════════════════
+// OPTION SELECT
+// ══════════════════════════════════════════
+function selectOpt(qn, oi) {
+  if(submitted && !reattempt) return;
+  if(submitted && reattempt) {
+    // reattempt mode: allow re-selection
+    answers[String(qn)] = oi;
+    renderOpts(qn);
+    return;
+  }
+  // toggle
+  if(answers[String(qn)] === oi) {
+    answers[String(qn)] = -1;
+  } else {
+    answers[String(qn)] = oi;
+  }
+  renderOpts(qn);
+  updateQCircle(qn);
+  refreshPalette();
+}
+
+function renderOpts(qn) {
+  var q = Q_DATA[qn-1];
+  q.opts.forEach(function(_, oi) {
+    var el = document.getElementById('opta_' + qn + '_' + oi);
+    if(!el) return;
+    el.classList.remove('sel','reveal-correct','reveal-wrong');
+    var icon = document.getElementById('oicon_' + qn + '_' + oi);
+    if(icon) icon.innerHTML = '';
+
+    if(submitted && !reattempt) {
+      if(oi === q.cidx) {
+        el.classList.add('reveal-correct');
+        if(icon) icon.innerHTML = '<span style="color:#4caf50;font-size:18px">✓</span>';
+      } else if(oi === answers[String(qn)] && answers[String(qn)] !== q.cidx) {
+        el.classList.add('reveal-wrong');
+        if(icon) icon.innerHTML = '<span style="color:#f44336">✗ <span style="color:#aaa;font-size:12px">○</span> <span style="color:#4caf50">↺</span></span>';
+      }
+    } else if(answers[String(qn)] === oi) {
+      el.classList.add('sel');
+    }
+  });
+}
+
+// ══════════════════════════════════════════
+// Q CIRCLE / PALETTE
+// ══════════════════════════════════════════
+function stateClass(qn) {
+  if(submitted) {
+    var ans = answers[String(qn)];
+    var correct = Q_MAP[String(qn)].correct;
+    if(ans === -1) return '';
+    return ans === correct ? 'correct' : 'wrong';
+  }
+  if(marked[String(qn)]) return 'marked';
+  if(answers[String(qn)] !== -1) return 'attempted';
+  return '';
+}
+
+function updateQCircle(qn) {
+  var el = document.getElementById('qnc' + qn);
+  if(!el) return;
+  el.className = 'qnum-circle ' + stateClass(qn);
+}
+
+function refreshPalette() {
+  // update palette buttons
+  Q_DATA.forEach(function(q) {
+    var btn = document.getElementById('palbtn' + q.n);
+    if(!btn) return;
+    btn.className = 'pal-btn';
+    var sc = stateClass(q.n);
+    if(sc === 'attempted') btn.classList.add('p-attempted');
+    else if(sc === 'marked') btn.classList.add('p-marked');
+    else if(sc === 'correct') btn.classList.add('p-correct');
+    else if(sc === 'wrong') btn.classList.add('p-wrong');
+    if(q.n === curQ) btn.classList.add('p-current');
+  });
+  // update section stats
+  SEC_NAMES.forEach(function(_, si) {
+    var qns = SEC_QNUMS[si];
+    var att=0, mrk=0, unatt=0, unseen=0;
+    qns.forEach(function(qn) {
+      if(marked[String(qn)]) mrk++;
+      else if(answers[String(qn)] !== -1) att++;
+      else if(!qVisited[String(qn)]) unseen++;
+      else unatt++;
+    });
+    var el = document.getElementById('spstats' + si);
+    if(el) el.innerHTML =
+      '<div class="sp-stat"><div class="dot" style="background:#f44336"></div><span style="color:#f44336">★ '+mrk+'</span></div>' +
+      '<div class="sp-stat"><div class="dot" style="background:#2196f3"></div><span>'+att+'</span></div>' +
+      '<div class="sp-stat"><div class="dot" style="background:#bbb"></div><span>'+unatt+'</span></div>' +
+      '<div class="sp-stat"><div class="dot" style="border:1.5px solid #ccc;background:#fff"></div><span>'+unseen+'</span></div>';
+  });
+  // update q circles for all
+  Q_DATA.forEach(function(q) { updateQCircle(q.n); });
+}
+
+function toggleSpSec(si) {
+  var pal = document.getElementById('sppal'+si);
+  var arrow = document.getElementById('sp-arrow'+si);
+  if(!pal) return;
+  if(pal.style.display === 'none') {
+    pal.style.display = '';
+    if(arrow) arrow.textContent = '∧';
+  } else {
+    pal.style.display = 'none';
+    if(arrow) arrow.textContent = '∨';
+  }
+}
+
+// ══════════════════════════════════════════
+// BOOKMARK / STAR
+// ══════════════════════════════════════════
+function toggleBookmark(qn, e) {
+  e.stopPropagation();
+  var btn = document.getElementById('qibookmark'+qn);
+  if(!btn) return;
+  btn.classList.toggle('bookmark-on');
+}
+function toggleStar(qn, e) {
+  e.stopPropagation();
+  marked[String(qn)] = !marked[String(qn)];
+  var btn = document.getElementById('qistar'+qn);
+  if(btn) { btn.classList.toggle('star-on', marked[String(qn)]); btn.textContent = marked[String(qn)] ? '★' : '☆'; }
+  updateQCircle(qn);
+  refreshPalette();
+}
+
+// ══════════════════════════════════════════
+// PANEL
+// ══════════════════════════════════════════
+function openPanel() {
+  document.getElementById('side-overlay').style.display = 'block';
+  document.getElementById('side-panel').classList.add('open');
+  refreshPalette();
+}
+function closePanel() {
+  document.getElementById('side-overlay').style.display = 'none';
+  document.getElementById('side-panel').classList.remove('open');
+}
+function spTab(i) {
+  document.querySelectorAll('.sp-tab').forEach(function(b,idx){ b.classList.toggle('active',idx===i); });
+}
+
+// ══════════════════════════════════════════
+// SUBMIT
+// ══════════════════════════════════════════
+function openSubmitModal() {
+  var att=0, mrk=0;
+  Object.keys(answers).forEach(function(k){ if(answers[k]!==-1) att++; if(marked[k]) mrk++; });
+  document.getElementById('modal-attempted').textContent    = att;
+  document.getElementById('modal-unattempted').textContent  = TOTAL - att;
+  document.getElementById('modal-marked').textContent       = mrk;
+  document.getElementById('modal-timer').textContent        = document.getElementById('hdr-timer').textContent;
+  document.getElementById('submit-modal').classList.add('show');
+  closePanel();
+}
+function closeSubmitModal() {
+  document.getElementById('submit-modal').classList.remove('show');
+}
+function confirmSubmit() {
+  closeSubmitModal();
+  submitted = true;
+  clearInterval(timerInterval);
+  // reveal all opts in attempt mode
+  Q_DATA.forEach(function(q) { renderOpts(q.n); });
+  refreshPalette();
+  // show analysis page
+  showAnalysis();
+}
+
+function normCdf(z) {
+  // Abramowitz-Stegun approximation of the standard normal CDF.
+  var t = 1/(1+0.2316419*Math.abs(z));
+  var d = 0.3989423*Math.exp(-z*z/2);
+  var p = d*t*(0.3193815+t*(-0.3565638+t*(1.781478+t*(-1.821256+t*1.330274))));
+  return z>0 ? 1-p : p;
+}
+
+function renderRank(score, maxScore) {
+  var card = document.getElementById('ana-rank-card');
+  var A = ANALYSIS || {};
+  var attempts = A.attempts || 0;
+  var maxMarks = A.maxMarks || maxScore || 0;
+  var topper   = A.topperMarks || 0;
+  var avg      = A.avgMarks;
+  // Nothing useful to estimate from → hide the card entirely.
+  if(!attempts && (avg===undefined||avg===null) && !topper) { card.style.display='none'; return; }
+  // Approximate the score distribution as a normal curve.
+  if(avg===undefined||avg===null) avg = topper ? topper*0.45 : maxMarks*0.35;
+  var std = (topper && topper>avg) ? (topper-avg)/3 : Math.max(1,(maxMarks||1)*0.15);
+  if(std<=0) std = Math.max(1,(maxMarks||1)*0.15);
+  var z = (score-avg)/std;
+  var pct = normCdf(z)*100;
+  if(topper && score>=topper) pct = 99.9;
+  pct = Math.max(0.1, Math.min(99.9, pct));
+  document.getElementById('ana-percentile').textContent = pct.toFixed(1) + ' %ile';
+  if(attempts) {
+    var rank = Math.max(1, Math.round((1-pct/100)*attempts));
+    if(topper && score>=topper) rank = 1;
+    document.getElementById('ana-rank').textContent = '#' + rank.toLocaleString();
+    document.getElementById('ana-attempts').textContent = attempts.toLocaleString();
+  } else {
+    document.getElementById('ana-rank').textContent = '-';
+    document.getElementById('ana-attempts').textContent = '-';
+  }
+  var meta = [];
+  if(topper) meta.push('Topper: ' + (topper%1===0?topper:topper.toFixed(1)) + ' / ' + maxMarks);
+  if(A.avgMarks!==undefined && A.avgMarks!==null) meta.push('Avg: ' + (A.avgMarks%1===0?A.avgMarks:A.avgMarks.toFixed(1)));
+  if(A.cutoff) meta.push('Cutoff: ' + A.cutoff);
+  meta.push('Estimated from Testbook attempt data — actual rank may vary.');
+  document.getElementById('ana-rank-meta').innerHTML = meta.join(' &nbsp;•&nbsp; ');
+  card.style.display = 'block';
+}
+
+function showAnalysis() {
+  var totalCorrect=0, totalWrong=0, totalSkip=0;
+  var totalScore=0, maxScore=0;
+  Q_DATA.forEach(function(q) {
+    var ans = answers[String(q.n)];
+    var pos = Q_MAP[String(q.n)].pos || 1;
+    var neg = Q_MAP[String(q.n)].neg || 0;
+    maxScore += pos;
+    if(ans === -1) { totalSkip++; }
+    else if(ans === q.cidx) { totalCorrect++; totalScore += pos; }
+    else { totalWrong++; totalScore -= neg; }
+  });
+  var attempted = totalCorrect + totalWrong;
+  var accuracy = attempted > 0 ? Math.round((totalCorrect / attempted) * 100) : 0;
+
+  document.getElementById('ana-score').textContent = totalScore % 1 === 0 ? totalScore : totalScore.toFixed(2);
+  document.getElementById('ana-max').textContent = maxScore % 1 === 0 ? maxScore : maxScore.toFixed(2);
+  document.getElementById('ana-accuracy').textContent = accuracy + ' %';
+  document.getElementById('ana-attempted').textContent = attempted + '/' + TOTAL;
+  document.getElementById('ana-correct-count').textContent = totalCorrect;
+  document.getElementById('ana-wrong-count').textContent = totalWrong;
+
+  // Estimated rank & percentile (only when Testbook attempt stats exist)
+  renderRank(totalScore, maxScore);
+
+  // Question analysis grid
+  document.getElementById('ana-grid').innerHTML =
+    '<div class="analysis-grid-item ag-correct"><div class="analysis-grid-val">' + totalCorrect + '</div><div class="analysis-grid-label">Correct</div></div>' +
+    '<div class="analysis-grid-item ag-wrong"><div class="analysis-grid-val">' + totalWrong + '</div><div class="analysis-grid-label">Incorrect</div></div>' +
+    '<div class="analysis-grid-item ag-skip"><div class="analysis-grid-val">' + totalSkip + '</div><div class="analysis-grid-label">Unattempted</div></div>' +
+    '<div class="analysis-grid-item ag-total"><div class="analysis-grid-val">' + TOTAL + '</div><div class="analysis-grid-label">Total Questions</div></div>';
+
+  // Section-wise breakdown
+  var secHtml = '';
+  SEC_NAMES.forEach(function(name, si) {
+    var qns = SEC_QNUMS[si];
+    var sc=0, wc=0, sk=0, secScore=0, secMax=0;
+    qns.forEach(function(qn) {
+      var ans = answers[String(qn)];
+      var pos = Q_MAP[String(qn)].pos || 1;
+      var neg = Q_MAP[String(qn)].neg || 0;
+      secMax += pos;
+      if(ans === -1) sk++;
+      else if(ans === Q_MAP[String(qn)].correct) { sc++; secScore += pos; }
+      else { wc++; secScore -= neg; }
+    });
+    var pct = secMax > 0 ? Math.round(Math.max(0, secScore) / secMax * 100) : 0;
+    secHtml += '<div class="analysis-bar-row">' +
+      '<span class="analysis-bar-label">' + name + '</span>' +
+      '<div class="analysis-bar-track"><div class="analysis-bar-fill" style="width:' + pct + '%;background:' + (pct >= 50 ? '#4caf50' : '#f44336') + '"></div></div>' +
+      '<span class="analysis-bar-val">' + (secScore % 1 === 0 ? secScore : secScore.toFixed(1)) + '/' + secMax + '</span>' +
+      '</div>';
+  });
+  document.getElementById('ana-sections').innerHTML = secHtml;
+
+  switchMode('analysis');
+}
+
+// ══════════════════════════════════════════
+// MODE SWITCH
+// ══════════════════════════════════════════
+function switchMode(mode) {
+  curMode = mode;
+  var isAttempt = mode === 'attempt';
+  var isView = mode === 'view';
+  var isAnalysis = mode === 'analysis';
+  document.getElementById('hdr-attempt').style.display = isAttempt ? 'flex' : 'none';
+  document.getElementById('hdr-view').style.display    = isView ? 'flex' : 'none';
+  document.getElementById('mode-attempt').style.display = isAttempt ? 'block' : 'none';
+  document.getElementById('mode-view').style.display    = isView ? 'block' : 'none';
+  document.getElementById('mode-analysis').style.display = isAnalysis ? 'block' : 'none';
+  document.getElementById('attempt-bar').style.display  = isAttempt ? 'flex' : 'none';
+  document.getElementById('sol-bar').style.display      = isView ? 'flex' : 'none';
+  document.getElementById('sec-tabs').style.display     = isAnalysis ? 'none' : 'flex';
+  if(isView) {
+    // rebuild view cards with current answer state
+    buildViewCards();
+    refreshSolQRow();
+    solScrollToQ(1);
+  }
+}
+
+function refreshSolQRow() {
+  Q_DATA.forEach(function(q) {
+    var btn = document.getElementById('sqbtn' + q.n);
+    if(!btn) return;
+    btn.className = 'sol-qbtn';
+    var ans = answers[String(q.n)];
+    if(ans === -1) btn.classList.add('sq-skip');
+    else if(ans === q.cidx) btn.classList.add('sq-correct');
+    else btn.classList.add('sq-wrong');
+  });
+}
+
+function solScrollToQ(n) {
+  curQ = n;
+  var card = document.getElementById('vcard' + n);
+  if(card) card.scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+function solNav(dir) {
+  var newQ = curQ + dir;
+  if(newQ < 1) newQ = 1;
+  if(newQ > TOTAL) newQ = TOTAL;
+  solScrollToQ(newQ);
+  document.getElementById('btn-prev').disabled = (newQ <= 1);
+  document.getElementById('btn-next').disabled = (newQ >= TOTAL);
+}
+
+function buildSolSecCircles() {
+  var container = document.getElementById('sol-sec-circles');
+  if(!container) return;
+  container.innerHTML = '';
+  var allBtn = document.createElement('button');
+  allBtn.className = 'sol-sec-circle sec-all sec-active';
+  allBtn.textContent = 'All';
+  allBtn.onclick = function() { filterSolSec(-1); };
+  allBtn.id = 'sol-sec-all';
+  container.appendChild(allBtn);
+  SEC_NAMES.forEach(function(name, i) {
+    var btn = document.createElement('button');
+    btn.className = 'sol-sec-circle';
+    btn.textContent = (i + 1);
+    btn.title = name;
+    btn.id = 'sol-sec-btn' + i;
+    btn.onclick = function() { filterSolSec(i); };
+    container.appendChild(btn);
+  });
+}
+
+function filterSolSec(si) {
+  solFilter = si;
+  var allBtn = document.getElementById('sol-sec-all');
+  if(allBtn) allBtn.classList.toggle('sec-active', si === -1);
+  SEC_NAMES.forEach(function(_, i) {
+    var btn = document.getElementById('sol-sec-btn' + i);
+    if(btn) btn.classList.toggle('sec-active', i === si);
+  });
+  Q_DATA.forEach(function(q) {
+    var card = document.getElementById('vcard' + q.n);
+    var qbtn = document.getElementById('sqbtn' + q.n);
+    var show = (si === -1 || q.si === si);
+    if(card) card.style.display = show ? 'block' : 'none';
+    if(qbtn) qbtn.style.display = show ? 'flex' : 'none';
+  });
+}
+
+// ══════════════════════════════════════════
+// REATTEMPT TOGGLE
+// ══════════════════════════════════════════
+function toggleReattempt() {
+  reattempt = !reattempt;
+  var track = document.getElementById('rt-track');
+  var thumb = document.getElementById('rt-thumb');
+  track.classList.toggle('off', !reattempt);
+  thumb.classList.toggle('on', reattempt);
+}
+
+// ══════════════════════════════════════════
+// TIMER
+// ══════════════════════════════════════════
+function startTimer() {
+  timerInterval = setInterval(function() {
+    if(paused) return;
+    timerSecs--;
+    if(timerSecs <= 0) { timerSecs = 0; clearInterval(timerInterval); confirmSubmit(); }
+    var h = Math.floor(timerSecs/3600);
+    var m = Math.floor((timerSecs%3600)/60);
+    var s = timerSecs%60;
+    var str = pad(h)+':'+pad(m)+':'+pad(s);
+    document.getElementById('hdr-timer').textContent = str;
+    document.getElementById('modal-timer').textContent = str;
+  }, 1000);
+}
+function pad(n){ return n<10?'0'+n:n; }
+function togglePause() {
+  paused = !paused;
+  document.getElementById('btn-pause').textContent = paused ? '▶' : '⏸';
+}
+
+// ══════════════════════════════════════════
+// OFFLINE SUPPORT
+// ══════════════════════════════════════════
+if(!navigator.onLine) {
+  document.getElementById('offline-notice').style.display = 'block';
+}
+window.addEventListener('offline', function() {
+  document.getElementById('offline-notice').style.display = 'block';
+});
+window.addEventListener('online', function() {
+  document.getElementById('offline-notice').style.display = 'none';
+});
+document.addEventListener('error', function(e) {
+  if(e.target.tagName === 'IMG' && !e.target.dataset.fixed) {
+    e.target.dataset.fixed = '1';
+    var src = e.target.getAttribute('src') || '';
+    // Fix protocol-relative URL
+    if(src.indexOf('//') === 0) {
+      e.target.src = 'https:' + src;
+      return;
+    }
+    // Show small placeholder only after fixing attempt
+    e.target.style.cssText = 'max-width:100%;min-height:40px;background:#f5f5f5;border:1px dashed #ddd;border-radius:4px';
+    e.target.alt = navigator.onLine ? 'Image failed to load' : 'Offline - image unavailable';
+  }
+}, true);
+
+// ══════════════════════════════════════════
+// INIT
+// ══════════════════════════════════════════
+buildAll();
+</script>
+</body>
+</html>
