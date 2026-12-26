@@ -1,0 +1,1483 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script>MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},options:{skipHtmlTags:['script','noscript','style','textarea','pre']}};</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<title>Chapter 9 - Gravitation</title>
+<style>
+/* ── RESET ── */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Sans',sans-serif;
+  background:#f5f5f5;color:#1a1a1a;font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+
+/* ════════════════════════════════════
+   ATTEMPT MODE — BLACK HEADER (exact)
+   ════════════════════════════════════ */
+#hdr-attempt{
+  display:flex;align-items:center;justify-content:space-between;
+  background:#1a1a2e;color:#fff;
+  height:56px;padding:0 14px;
+  position:sticky;top:0;z-index:600;
+  box-shadow:0 2px 6px rgba(0,0,0,.4)
+}
+.hdr-left{display:flex;align-items:center;gap:10px}
+.hdr-pause{
+  width:34px;height:34px;border-radius:50%;
+  border:2px solid #fff;background:transparent;
+  color:#fff;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  font-size:14px;flex-shrink:0
+}
+.hdr-timer{font-size:20px;font-weight:700;letter-spacing:.5px;color:#fff}
+.hdr-testname{font-size:13px;color:#ccc;max-width:200px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hdr-hamburger{
+  width:34px;height:34px;background:transparent;
+  border:none;color:#fff;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px
+}
+.hdr-hamburger span{width:22px;height:2px;background:#fff;border-radius:2px;display:block}
+
+/* ════════════════════════════════════
+   VIEW MODE — WHITE HEADER
+   ════════════════════════════════════ */
+#hdr-view{
+  display:none;
+  align-items:center;
+  background:#1a1a2e;color:#fff;
+  height:56px;padding:0 14px;gap:12px;
+  position:sticky;top:0;z-index:600;
+  box-shadow:0 2px 6px rgba(0,0,0,.3)
+}
+.hdr-back{background:transparent;border:none;color:#fff;
+  font-size:22px;cursor:pointer;padding:4px 6px}
+.hdr-vtitle{font-size:15px;font-weight:600;color:#fff;flex:1;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hdr-lang-icon{
+  width:34px;height:34px;border-radius:4px;
+  background:rgba(255,255,255,.15);
+  display:flex;align-items:center;justify-content:center;
+  font-size:12px;font-weight:700;color:#fff;cursor:pointer
+}
+.hdr-hamburger2{
+  width:34px;height:34px;background:transparent;
+  border:none;color:#fff;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px
+}
+.hdr-hamburger2 span{width:22px;height:2px;background:#fff;border-radius:2px;display:block}
+
+/* ════════════════════════════════════
+   SECTION TABS (both modes)
+   ════════════════════════════════════ */
+.sec-tabs{
+  background:#fff;
+  border-bottom:1px solid #e0e0e0;
+  display:flex;overflow-x:auto;
+  position:sticky;top:56px;z-index:500;
+  scrollbar-width:none
+}
+.sec-tabs::-webkit-scrollbar{display:none}
+.stab{
+  padding:0 18px;height:48px;
+  border:none;background:transparent;
+  font-size:14px;font-weight:500;color:#666;
+  cursor:pointer;white-space:nowrap;
+  border-bottom:3px solid transparent;
+  margin-bottom:-1px;transition:color .15s
+}
+.stab.active{color:#1a1a2e;border-bottom-color:#1a1a2e;font-weight:700}
+.stab:hover{color:#1a1a2e}
+
+/* ════════════════════════════════════
+   ATTEMPT MODE LAYOUT — single column
+   ════════════════════════════════════ */
+#mode-attempt{display:block}
+#mode-view{display:none}
+.attempt-body{max-width:780px;margin:0 auto;padding:12px 12px 80px}
+
+/* ── per-question header row (Q number + time + marks + icons) ── */
+.qrow-hdr{
+  display:flex;align-items:center;gap:8px;
+  padding:10px 0 6px;
+  border-bottom:1px solid #ebebeb;
+  margin-bottom:0
+}
+.qnum-circle{
+  width:32px;height:32px;border-radius:50%;
+  background:#bbb;color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  font-size:13px;font-weight:700;flex-shrink:0;
+  transition:background .2s
+}
+.qnum-circle.attempted{background:#2196f3}
+.qnum-circle.marked{background:#ff9800}
+.qnum-circle.correct{background:#4caf50}
+.qnum-circle.wrong{background:#f44336}
+.qtimer{display:flex;align-items:center;gap:4px;font-size:12px;color:#888}
+.qtimer svg{opacity:.6}
+.badge-pos{
+  background:#e8f5e9;color:#388e3c;
+  font-size:12px;font-weight:700;
+  padding:2px 8px;border-radius:4px;border:1px solid #c8e6c9
+}
+.badge-neg{
+  background:#fce4ec;color:#c62828;
+  font-size:12px;font-weight:700;
+  padding:2px 8px;border-radius:4px;border:1px solid #f8bbd0
+}
+.qicons{margin-left:auto;display:flex;align-items:center;gap:14px}
+.qicon-btn{background:none;border:none;cursor:pointer;color:#aaa;
+  display:flex;align-items:center;font-size:18px;padding:2px}
+.qicon-btn.star-on{color:#f59e0b}
+.qicon-btn.bookmark-on{color:#2196f3}
+
+/* ── question card (attempt) ── */
+.qcard-attempt{
+  background:#fff;
+  border-radius:0;
+  margin-bottom:0;
+  padding-bottom:14px;
+  border-bottom:6px solid #f5f5f5;
+  display:none
+}
+.qcard-attempt.active-card{
+  display:block
+}
+.qcard-body-a{padding:14px 0 0}
+.qtext{font-size:15px;line-height:1.9;word-break:break-word;color:#1a1a1a}
+.qtext img{max-width:100%;height:auto;display:block;margin:8px 0;border-radius:4px}
+.passage{
+  background:#fff8e1;border-left:3px solid #fbc02d;
+  padding:10px 12px;margin-bottom:12px;
+  border-radius:0 4px 4px 0;font-size:14px;line-height:1.8
+}
+.passage img{max-width:100%;height:auto}
+
+/* ── options (attempt) ── */
+.opts-wrap{margin-top:14px;display:flex;flex-direction:column;gap:0}
+.opt-a{
+  display:flex;align-items:center;
+  padding:13px 14px;
+  border:1px solid #e0e0e0;
+  border-radius:6px;
+  margin-bottom:8px;
+  cursor:pointer;
+  background:#fff;
+  transition:border-color .12s,background .12s;
+  position:relative
+}
+.opt-a:hover{border-color:#aaa}
+.opt-num{
+  font-size:13px;color:#888;font-style:italic;
+  margin-right:12px;min-width:18px;flex-shrink:0
+}
+.opt-body-a{flex:1;font-size:15px;line-height:1.7;word-break:break-word}
+.opt-body-a img{max-width:100%;height:auto}
+
+/* selected (blue border + light blue bg) */
+.opt-a.sel{
+  border-color:#2196f3;
+  background:#e3f2fd
+}
+/* after submit — correct */
+.opt-a.reveal-correct{
+  border-color:#4caf50;background:#e8f5e9
+}
+/* after submit — user wrong */
+.opt-a.reveal-wrong{
+  border-color:#f44336;background:#fce4ec
+}
+.opt-a .opt-icon{
+  margin-left:10px;flex-shrink:0;
+  font-size:18px
+}
+
+/* ── bottom 3-button bar (attempt) ── */
+.bottom-bar{
+  position:fixed;bottom:0;left:0;right:0;
+  background:#fff;
+  border-top:1px solid #e0e0e0;
+  display:flex;align-items:center;gap:0;
+  padding:8px 12px;z-index:550;
+  box-shadow:0 -2px 8px rgba(0,0,0,.07)
+}
+.btn-mark-next{
+  flex:1;padding:11px 4px;
+  border:1.5px solid #888;border-radius:6px;
+  background:#fff;color:#333;
+  font-size:13px;font-weight:600;cursor:pointer;
+  margin-right:8px
+}
+.btn-clear{
+  flex:1;padding:11px 4px;
+  border:1.5px solid #888;border-radius:6px;
+  background:#fff;color:#333;
+  font-size:13px;font-weight:600;cursor:pointer;
+  margin-right:8px
+}
+.btn-save-next{
+  flex:1;padding:11px 4px;
+  border:none;border-radius:6px;
+  background:#4a6cf7;color:#fff;
+  font-size:13px;font-weight:600;cursor:pointer
+}
+
+/* ════════════════════════════════════
+   SIDE PANEL (hamburger drawer)
+   ════════════════════════════════════ */
+#side-overlay{
+  display:none;position:fixed;inset:0;
+  background:rgba(0,0,0,.45);z-index:700
+}
+#side-panel{
+  position:fixed;top:0;right:0;bottom:0;width:320px;
+  background:#fff;z-index:800;
+  transform:translateX(100%);transition:transform .25s ease;
+  display:flex;flex-direction:column;overflow:hidden
+}
+#side-panel.open{transform:translateX(0)}
+.sp-tabs{
+  display:flex;border-bottom:2px solid #f0f0f0;flex-shrink:0
+}
+.sp-tab{
+  flex:1;padding:14px;border:none;background:transparent;
+  font-size:14px;font-weight:600;cursor:pointer;color:#888;
+  border-bottom:3px solid transparent;margin-bottom:-2px
+}
+.sp-tab.active{color:#1a1a2e;border-bottom-color:#1a1a2e}
+.sp-body{flex:1;overflow-y:auto;padding:0}
+.sp-body::-webkit-scrollbar{width:4px}
+.sp-body::-webkit-scrollbar-thumb{background:#ddd}
+.sp-instructions{
+  display:flex;align-items:center;gap:8px;
+  padding:12px 16px;border-bottom:1px solid #f0f0f0;
+  cursor:pointer;font-size:14px;color:#555
+}
+/* legend */
+.sp-legend{
+  display:flex;flex-wrap:wrap;gap:12px;
+  padding:12px 16px;border-bottom:1px solid #f0f0f0
+}
+.leg-item{display:flex;align-items:center;gap:7px;font-size:12px;color:#555}
+.leg-dot{
+  width:20px;height:20px;border-radius:50%;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  font-size:10px
+}
+.leg-star{background:transparent;font-size:18px;color:#f44336}
+.leg-grey{background:#bbb}
+.leg-blue{background:#2196f3}
+.leg-white{background:#fff;border:1.5px solid #ccc}
+/* section block */
+.sp-sec-block{border-bottom:1px solid #f0f0f0}
+.sp-sec-hdr{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:12px 16px;cursor:pointer;font-weight:700;font-size:14px
+}
+.sp-sec-stats{
+  display:flex;align-items:center;gap:12px;
+  padding:4px 16px 10px;font-size:13px
+}
+.sp-stat{display:flex;align-items:center;gap:5px}
+.sp-stat .dot{width:14px;height:14px;border-radius:50%;flex-shrink:0}
+.sp-pal{
+  display:flex;flex-wrap:wrap;gap:8px;
+  padding:4px 16px 14px
+}
+.pal-btn{
+  width:38px;height:38px;border-radius:50%;
+  border:1.5px solid #ccc;background:#fff;
+  font-size:13px;font-weight:600;color:#555;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;
+  transition:all .15s;flex-shrink:0
+}
+.pal-btn:hover{border-color:#2196f3;color:#2196f3}
+.pal-btn.p-attempted{background:#2196f3;border-color:#2196f3;color:#fff}
+.pal-btn.p-marked{background:#ff9800;border-color:#ff9800;color:#fff}
+.pal-btn.p-correct{background:#4caf50;border-color:#4caf50;color:#fff}
+.pal-btn.p-wrong{background:#f44336;border-color:#f44336;color:#fff}
+.pal-btn.p-current{box-shadow:0 0 0 3px rgba(33,150,243,.4)}
+/* submit btn */
+.sp-submit{
+  flex-shrink:0;padding:14px 16px;
+  border-top:1px solid #e0e0e0
+}
+.sp-submit-btn{
+  width:100%;padding:13px;
+  background:#78909c;color:#fff;
+  border:none;border-radius:6px;
+  font-size:15px;font-weight:700;letter-spacing:.5px;
+  cursor:pointer;text-transform:uppercase
+}
+.sp-submit-btn:hover{background:#546e7a}
+
+/* submit confirm modal */
+#submit-modal{
+  display:none;position:fixed;inset:0;
+  background:rgba(0,0,0,.5);z-index:900;
+  align-items:center;justify-content:center
+}
+#submit-modal.show{display:flex}
+.modal-box{
+  background:#fff;border-radius:12px;
+  padding:24px;width:320px;max-width:90vw
+}
+.modal-row{display:flex;justify-content:space-between;
+  padding:10px 0;border-bottom:1px solid #f0f0f0;font-size:14px}
+.modal-row:last-of-type{border-bottom:none}
+.modal-label{color:#555}
+.modal-val{font-weight:700;color:#333}
+.modal-timer{color:#2196f3;font-weight:700}
+.modal-q{font-weight:700;font-size:15px;margin:16px 0 14px;text-align:center}
+.modal-btns{display:flex;gap:10px;margin-top:4px}
+.modal-yes{
+  flex:1;padding:12px;border:none;border-radius:6px;
+  background:#4a6cf7;color:#fff;font-size:14px;font-weight:700;cursor:pointer
+}
+.modal-no{
+  flex:1;padding:12px;border:none;border-radius:6px;
+  background:#90a4ae;color:#fff;font-size:14px;font-weight:700;cursor:pointer
+}
+
+/* ════════════════════════════════════
+   VIEW / SOLUTIONS MODE
+   ════════════════════════════════════ */
+.view-body{padding:0}
+/* top Q-number filter row */
+.sol-qrow{
+  background:#fff;
+  border-bottom:1px solid #e0e0e0;
+  display:flex;overflow-x:auto;gap:8px;
+  padding:10px 12px;
+  position:sticky;top:104px;z-index:490;
+  scrollbar-width:none
+}
+.sol-qrow::-webkit-scrollbar{display:none}
+.sol-qbtn{
+  width:34px;height:34px;border-radius:50%;flex-shrink:0;
+  border:1.5px solid #ccc;background:#f5f5f5;
+  font-size:12px;font-weight:600;color:#555;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  transition:all .15s
+}
+.sol-qbtn.sq-correct{background:#4caf50;border-color:#4caf50;color:#fff}
+.sol-qbtn.sq-wrong{background:#f44336;border-color:#f44336;color:#fff}
+.sol-qbtn.sq-skip{background:#bbb;border-color:#bbb;color:#fff}
+/* solution question card */
+.sol-card{
+  background:#fff;
+  border-bottom:6px solid #f5f5f5
+}
+.sol-card-hdr{
+  display:flex;align-items:center;gap:8px;
+  padding:12px 14px 8px;border-bottom:1px solid #f0f0f0
+}
+.sol-card-body{padding:12px 14px}
+/* option in solution view */
+.opt-sol{
+  display:flex;align-items:center;
+  padding:12px 14px;
+  border:1px solid #e8e8e8;border-radius:6px;
+  margin-bottom:8px;background:#fff;position:relative
+}
+.opt-sol.sol-correct{
+  border-color:#4caf50;background:#f1f8e9
+}
+.opt-sol.sol-wrong-sel{
+  border-color:#f44336;background:#fce4ec
+}
+.your-answer-badge{
+  display:inline-block;
+  background:#2196f3;color:#fff;
+  font-size:10px;font-weight:700;letter-spacing:.3px;
+  padding:3px 8px;border-radius:10px;
+  margin-left:8px;text-transform:uppercase;flex-shrink:0
+}
+.status-badge{
+  display:inline-block;font-size:12px;font-weight:700;
+  padding:3px 10px;border-radius:4px;border:1px solid transparent;
+  margin-right:6px
+}
+.status-skip{background:#eceff1;color:#546e7a;border-color:#cfd8dc}
+.status-ok{background:#e8f5e9;color:#388e3c;border-color:#c8e6c9}
+.status-err{background:#fce4ec;color:#c62828;border-color:#f8bbd0}
+.opt-sol-num{font-size:13px;color:#888;font-style:italic;
+  margin-right:12px;min-width:18px;flex-shrink:0}
+.opt-sol-body{flex:1;font-size:15px;line-height:1.7;word-break:break-word}
+.opt-sol-body img{max-width:100%;height:auto}
+.opt-sol-icon{
+  margin-left:10px;flex-shrink:0;
+  display:flex;align-items:center;gap:4px
+}
+/* "Correct Answers Is: X" bar */
+.correct-bar{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:10px 14px;font-size:13px;font-weight:600;color:#333;
+  border-top:1px solid #e8e8e8
+}
+.correct-pct{color:#888;font-weight:400}
+/* SOLUTION section */
+.solution-section{padding:12px 14px 4px}
+.sol-heading{
+  font-size:13px;font-weight:700;
+  letter-spacing:.5px;color:#333;
+  text-transform:uppercase;margin-bottom:10px
+}
+.sol-text{font-size:14px;line-height:1.9;word-break:break-word}
+.sol-text img{max-width:100%;height:auto;display:block;margin:8px 0}
+/* bottom bar solutions */
+.sol-bottom-bar{
+  position:fixed;bottom:0;left:0;right:0;
+  background:#fff;border-top:1px solid #e0e0e0;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:8px 14px;z-index:550;gap:10px;
+  box-shadow:0 -2px 6px rgba(0,0,0,.07)
+}
+.sol-reattempt{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:500;color:#333}
+.toggle-wrap{position:relative;width:44px;height:24px;cursor:pointer}
+.toggle-track{
+  width:44px;height:24px;border-radius:12px;
+  background:#4a6cf7;transition:background .2s
+}
+.toggle-track.off{background:#ccc}
+.toggle-thumb{
+  position:absolute;top:3px;left:3px;
+  width:18px;height:18px;border-radius:50%;
+  background:#fff;transition:left .2s;
+  box-shadow:0 1px 3px rgba(0,0,0,.3)
+}
+.toggle-track:not(.off) + .toggle-thumb,
+.toggle-thumb.on{left:23px}
+.sol-nav{display:flex;gap:8px}
+.sol-nav-btn{
+  width:42px;height:42px;border-radius:50%;
+  background:#4a6cf7;border:none;color:#fff;
+  font-size:18px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center
+}
+.sol-nav-btn:disabled{background:#ccc;cursor:default}
+
+/* ── section filter in solutions header ── */
+.sol-sec-dropdown{
+  font-size:13px;color:#4a6cf7;font-weight:600;
+  display:flex;align-items:center;gap:4px;cursor:pointer;
+  padding:4px 0
+}
+
+/* ════════════════════════════════════
+   ANALYSIS / RESULTS PAGE
+   ════════════════════════════════════ */
+#mode-analysis{display:none}
+.analysis-body{max-width:600px;margin:0 auto;padding:16px 14px 80px}
+.analysis-header{
+  background:linear-gradient(135deg,#1a1a2e 0%,#16213e 100%);
+  color:#fff;border-radius:12px;padding:20px;margin-bottom:16px;
+  text-align:center
+}
+.analysis-title{font-size:18px;font-weight:700;margin-bottom:4px}
+.analysis-subtitle{font-size:13px;color:#aaa;margin-bottom:16px}
+.analysis-score-big{font-size:42px;font-weight:800;color:#4a6cf7}
+.analysis-score-max{font-size:16px;color:#aaa;font-weight:400}
+.analysis-stats-row{
+  display:flex;justify-content:space-around;
+  margin-top:18px;padding-top:16px;
+  border-top:1px solid rgba(255,255,255,.15)
+}
+.analysis-stat{text-align:center}
+.analysis-stat-val{font-size:22px;font-weight:700}
+.analysis-stat-label{font-size:11px;color:#aaa;margin-top:2px}
+.analysis-card{
+  background:#fff;border-radius:10px;
+  padding:16px;margin-bottom:12px;
+  box-shadow:0 1px 4px rgba(0,0,0,.08)
+}
+.analysis-card-title{font-size:14px;font-weight:700;color:#333;margin-bottom:12px}
+.rank-row{display:flex;justify-content:space-around;gap:10px}
+.rank-box{flex:1;text-align:center;background:#f4f6ff;border:1px solid #e2e8ff;
+  border-radius:10px;padding:12px 6px}
+.rank-val{font-size:22px;font-weight:800;color:#4a6cf7}
+.rank-label{font-size:11px;color:#888;margin-top:3px}
+.rank-meta{font-size:11.5px;color:#999;margin-top:10px;line-height:1.5}
+.analysis-bar-row{
+  display:flex;align-items:center;gap:10px;margin-bottom:10px
+}
+.analysis-bar-label{font-size:13px;color:#555;min-width:80px}
+.analysis-bar-track{flex:1;height:8px;background:#eee;border-radius:4px;overflow:hidden}
+.analysis-bar-fill{height:100%;border-radius:4px;transition:width .5s}
+.analysis-bar-val{font-size:13px;font-weight:600;min-width:30px;text-align:right}
+.analysis-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.analysis-grid-item{
+  background:#f8f9fa;border-radius:8px;padding:12px;text-align:center
+}
+.analysis-grid-val{font-size:20px;font-weight:700}
+.analysis-grid-label{font-size:11px;color:#888;margin-top:2px}
+.analysis-grid-item.ag-correct .analysis-grid-val{color:#4caf50}
+.analysis-grid-item.ag-wrong .analysis-grid-val{color:#f44336}
+.analysis-grid-item.ag-skip .analysis-grid-val{color:#ff9800}
+.analysis-grid-item.ag-total .analysis-grid-val{color:#2196f3}
+.btn-view-solutions{
+  width:100%;padding:14px;border:none;border-radius:8px;
+  background:#4a6cf7;color:#fff;font-size:15px;font-weight:700;
+  cursor:pointer;margin-top:16px;letter-spacing:.3px
+}
+.btn-view-solutions:hover{background:#3d5ce0}
+
+/* section filter circles (solutions view) */
+.sol-sec-circles{
+  display:flex;gap:6px;align-items:center;padding:2px 0
+}
+.sol-sec-circle{
+  width:28px;height:28px;border-radius:50%;
+  border:2px solid #ccc;background:transparent;
+  font-size:11px;font-weight:700;color:#aaa;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;
+  transition:all .15s
+}
+.sol-sec-circle.sec-active{border-color:#4a6cf7;color:#4a6cf7;background:rgba(74,108,247,.1)}
+.sol-sec-circle.sec-all{font-size:9px;min-width:32px;border-radius:12px;padding:0 6px}
+
+/* offline notice */
+.offline-notice{
+  background:#fff3cd;color:#856404;border-bottom:1px solid #ffc107;
+  padding:6px 14px;font-size:12px;text-align:center;
+  display:none
+}
+
+/* ── responsive ── */
+@media(min-width:780px){
+  .attempt-body{padding:12px 20px 80px}
+  .bottom-bar{padding:8px 20px}
+}
+</style>
+</head>
+<body>
+
+<div class="offline-notice" id="offline-notice">
+  ⚠ Offline Mode — Images won't load. Everything else works normally.
+</div>
+
+<!-- ════════ ATTEMPT MODE HEADER ════════ -->
+<header id="hdr-attempt">
+  <div class="hdr-left">
+    <button class="hdr-pause" id="btn-pause" onclick="togglePause()">⏸</button>
+    <div>
+      <div class="hdr-timer" id="hdr-timer">15:00:00</div>
+      <div class="hdr-testname">Chapter 9 - Gravitation</div>
+    </div>
+  </div>
+  <button class="hdr-hamburger" onclick="openPanel()">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<!-- ════════ VIEW MODE HEADER ════════ -->
+<header id="hdr-view">
+  <button class="hdr-back" onclick="switchMode('attempt')">‹</button>
+  <div>
+    <div class="hdr-vtitle">Chapter 9 - Gravitation</div>
+    <div class="sol-sec-circles" id="sol-sec-circles"></div>
+  </div>
+  <div class="hdr-lang-icon">E अ</div>
+  <button class="hdr-hamburger2" onclick="openPanel()">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<!-- ════════ SECTION TABS ════════ -->
+<nav class="sec-tabs" id="sec-tabs"></nav>
+
+<!-- ════════ ATTEMPT MODE ════════ -->
+<div id="mode-attempt">
+  <div class="attempt-body" id="attempt-body"></div>
+</div>
+
+<!-- ════════ VIEW / SOLUTIONS MODE ════════ -->
+<div id="mode-view">
+  <div class="sol-qrow" id="sol-qrow"></div>
+  <div class="view-body" id="view-body"></div>
+</div>
+
+<!-- ════════ ANALYSIS / RESULTS PAGE ════════ -->
+<div id="mode-analysis">
+  <header id="hdr-analysis" style="display:flex;align-items:center;background:#1a1a2e;color:#fff;height:56px;padding:0 14px;gap:12px;box-shadow:0 2px 6px rgba(0,0,0,.3)">
+    <button class="hdr-back" onclick="switchMode('attempt')">&#8249;</button>
+    <div class="hdr-vtitle">Chapter 9 - Gravitation</div>
+  </header>
+  <div class="analysis-body">
+    <div class="analysis-header">
+      <div class="analysis-title">Chapter 9 - Gravitation</div>
+      <div class="analysis-subtitle">QUICK SUMMARY</div>
+      <div class="analysis-score-big"><span id="ana-score">0</span><span class="analysis-score-max"> / <span id="ana-max">0</span></span></div>
+      <div class="analysis-stats-row">
+        <div class="analysis-stat">
+          <div class="analysis-stat-val" id="ana-accuracy">0%</div>
+          <div class="analysis-stat-label">Accuracy</div>
+        </div>
+        <div class="analysis-stat">
+          <div class="analysis-stat-val" id="ana-attempted">0</div>
+          <div class="analysis-stat-label">Qs. Attempted</div>
+        </div>
+        <div class="analysis-stat">
+          <div class="analysis-stat-val" style="color:#4caf50" id="ana-correct-count">0</div>
+          <div class="analysis-stat-label">Correct</div>
+        </div>
+        <div class="analysis-stat">
+          <div class="analysis-stat-val" style="color:#f44336" id="ana-wrong-count">0</div>
+          <div class="analysis-stat-label">Incorrect</div>
+        </div>
+      </div>
+    </div>
+    <!-- Rank / percentile — shown only when Testbook attempt stats are present -->
+    <div class="analysis-card" id="ana-rank-card" style="display:none">
+      <div class="analysis-card-title">Rank &amp; Percentile <span style="font-size:11px;color:#999;font-weight:400">(estimated)</span></div>
+      <div class="rank-row">
+        <div class="rank-box">
+          <div class="rank-val" id="ana-rank">-</div>
+          <div class="rank-label">Est. Rank</div>
+        </div>
+        <div class="rank-box">
+          <div class="rank-val" id="ana-percentile">-</div>
+          <div class="rank-label">Percentile</div>
+        </div>
+        <div class="rank-box">
+          <div class="rank-val" id="ana-attempts">-</div>
+          <div class="rank-label">Total Attempts</div>
+        </div>
+      </div>
+      <div class="rank-meta" id="ana-rank-meta"></div>
+    </div>
+    <div class="analysis-card">
+      <div class="analysis-card-title">Question Analysis</div>
+      <div class="analysis-grid" id="ana-grid"></div>
+    </div>
+    <div class="analysis-card">
+      <div class="analysis-card-title">Section-wise Performance</div>
+      <div id="ana-sections"></div>
+    </div>
+    <button class="btn-view-solutions" onclick="switchMode('view')">Solutions &#8594;</button>
+  </div>
+</div>
+
+<!-- ════════ ATTEMPT BOTTOM BAR ════════ -->
+<div class="bottom-bar" id="attempt-bar">
+  <button class="btn-mark-next" onclick="prevQ()" id="btn-prevq" style="flex:0.6">&#8592; Prev</button>
+  <button class="btn-mark-next" onclick="markAndNext()">Mark &amp; Next</button>
+  <button class="btn-clear" onclick="clearCurrent()">Clear</button>
+  <button class="btn-save-next" onclick="saveAndNext()">Save &amp; Next</button>
+</div>
+
+<!-- ════════ SOLUTIONS BOTTOM BAR ════════ -->
+<div class="sol-bottom-bar" id="sol-bar" style="display:none">
+  <div class="sol-reattempt">
+    <div class="toggle-wrap" onclick="toggleReattempt()">
+      <div class="toggle-track" id="rt-track"></div>
+      <div class="toggle-thumb" id="rt-thumb"></div>
+    </div>
+    Reattempt Mode
+  </div>
+  <div class="sol-nav">
+    <button class="sol-nav-btn" id="btn-prev" onclick="solNav(-1)">←</button>
+    <button class="sol-nav-btn" id="btn-next" onclick="solNav(1)">→</button>
+  </div>
+</div>
+
+<!-- ════════ SIDE PANEL ════════ -->
+<div id="side-overlay" onclick="closePanel()"></div>
+<div id="side-panel">
+  <div class="sp-tabs">
+    <button class="sp-tab active" onclick="spTab(0)">Grid View</button>
+    <button class="sp-tab" onclick="spTab(1)">List View</button>
+  </div>
+  <div class="sp-body" id="sp-body">
+    <div class="sp-instructions">
+      <span style="font-size:18px;color:#555">ℹ</span>
+      <span>View Instructions</span>
+    </div>
+    <div class="sp-legend">
+      <div class="leg-item"><span class="leg-dot leg-star">★</span> Marked for Review</div>
+      <div class="leg-item"><div class="leg-dot leg-grey"></div> Unattempted</div>
+      <div class="leg-item"><div class="leg-dot leg-blue"></div> Attempted</div>
+      <div class="leg-item"><div class="leg-dot leg-white"></div> Unseen</div>
+    </div>
+    <div id="sp-sections"></div>
+  </div>
+  <div class="sp-submit">
+    <button class="sp-submit-btn" onclick="openSubmitModal()">Submit Test</button>
+  </div>
+</div>
+
+<!-- ════════ SUBMIT CONFIRM MODAL ════════ -->
+<div id="submit-modal">
+  <div class="modal-box">
+    <div class="modal-row">
+      <span class="modal-label">Time Left</span>
+      <span class="modal-val modal-timer" id="modal-timer">15:00:00</span>
+    </div>
+    <div class="modal-row">
+      <span class="modal-label">Attempted</span>
+      <span class="modal-val" id="modal-attempted">0</span>
+    </div>
+    <div class="modal-row">
+      <span class="modal-label">Unattempted</span>
+      <span class="modal-val" id="modal-unattempted">20</span>
+    </div>
+    <div class="modal-row">
+      <span class="modal-label">Marked</span>
+      <span class="modal-val" id="modal-marked">0</span>
+    </div>
+    <div class="modal-q">Are you sure you want to submit the test?</div>
+    <div class="modal-btns">
+      <button class="modal-yes" onclick="confirmSubmit()">Yes</button>
+      <button class="modal-no" onclick="closeSubmitModal()">No</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════════════════
+// DATA
+// ══════════════════════════════════════════
+var Q_MAP      = {"1": {"correct": 0, "pos": 1, "neg": 0, "si": 0}, "2": {"correct": 2, "pos": 1, "neg": 0, "si": 0}, "3": {"correct": 2, "pos": 1, "neg": 0, "si": 0}, "4": {"correct": 0, "pos": 1, "neg": 0, "si": 0}, "5": {"correct": 3, "pos": 1, "neg": 0, "si": 0}, "6": {"correct": 3, "pos": 1, "neg": 0, "si": 0}, "7": {"correct": 2, "pos": 1, "neg": 0, "si": 0}, "8": {"correct": 2, "pos": 1, "neg": 0, "si": 0}, "9": {"correct": 1, "pos": 1, "neg": 0, "si": 0}, "10": {"correct": 0, "pos": 1, "neg": 0, "si": 0}, "11": {"correct": 2, "pos": 1, "neg": 0, "si": 0}, "12": {"correct": 3, "pos": 1, "neg": 0, "si": 0}, "13": {"correct": 2, "pos": 1, "neg": 0, "si": 0}, "14": {"correct": 1, "pos": 1, "neg": 0, "si": 0}, "15": {"correct": 1, "pos": 1, "neg": 0, "si": 0}, "16": {"correct": 3, "pos": 1, "neg": 0, "si": 0}, "17": {"correct": 0, "pos": 1, "neg": 0, "si": 0}, "18": {"correct": 2, "pos": 1, "neg": 0, "si": 0}, "19": {"correct": 2, "pos": 1, "neg": 0, "si": 0}, "20": {"correct": 0, "pos": 1, "neg": 0, "si": 0}};
+var Q_DATA     = [{"n": 1, "si": 0, "text": "Which of the following laws says that &quot;Every object in the universe attracts every other object with a force which is proportional to the product of their masses and inversely proportional to the square of the distance between them?&quot;&nbsp;", "comp": "", "opts": ["Universal Law of gravitation", "Kepler&#39;s Law", "Newton&#39;s third Law of motion", "Newton&#39;s first Law of motion"], "cidx": 0, "sol": "Universal Law of gravitation says that \"Every object in the universe attracts every other object with a force which is proportional to the product of their masses and inversely proportional to the square of the distance between them\".\u00a0", "pos": 0, "neg": 0}, {"n": 2, "si": 0, "text": "The SI unit of universal gravitational constant (G) is-", "comp": "", "opts": ["Nm/kg", "Nm<sup>2</sup>/kg", "Nm<sup>2</sup>/kg<sup>2</sup>", "N<sup>2</sup>m<sup>2</sup>kg<sup>2</sup>"], "cidx": 2, "sol": "<p style=\"\"><span style=\"font-weight: 700;\"><u style=\"\">CONCEPT</u></span>:</p>\n\n<ul style=\"\">\n\t<li style=\"\"><span style=\"font-weight: 700;\">Newton&#39;s law of gravitation</span>: The gravitational force between two objects&nbsp;is directly proportional to the product of masses of the&nbsp;objects and inversely proportional to the distance between two mass.</li>\n</ul>\n\n<p style=\"\">i.e.,&nbsp;<span class=\"math-tex\">\\(F = \\frac{{GMm}}{{{R^2}}}\\)</span></p>\n\n<p style=\"\">whereas according to classical mechanics force acting on the particle is given as</p>\n\n<p style=\"\"><span style=\"font-weight: 700;\">Force (F)&nbsp;</span>= mass (m) &times; acceleration (a)</p>\n\n<p style=\"\">Where, F = gravitational force, M = mass of a heavier object, m = mass of a lighter object, R = distance between two masses</p>\n\n<p style=\"\"><span style=\"font-weight: 700;\"><u style=\"\">EXPLANATION</u>:</span></p>\n\n<p style=\"\">Now using the above equation, we can say that&nbsp;<span class=\"math-tex\">\\(G = \\frac{{F{R^2}}}{{Mm}}\\)</span></p>\n\n<p style=\"\">The SI unit of force is the Newton (N).</p>\n\n<p style=\"\">The SI unit of distance (R) is meter (m) and the SI unit of mass is kg.</p>\n\n<p style=\"\">The SI unit of&nbsp;G = N m<sup>2</sup>/kg<sup>2</sup></p>\n\n<p style=\"\">So<span style=\"font-weight: 700;\">&nbsp;option 3&nbsp;is correct.</span></p>\n", "pos": 0, "neg": 0}, {"n": 3, "si": 0, "text": "The value of G was first established by-", "comp": "", "opts": ["Isaac Newton", "Pascal", "Cavendish", "Galileo"], "cidx": 2, "sol": "<p>The correct answer is option 3) i.e.&nbsp;Cavendish</p>\n\n<p><span style=\"font-weight: 700;\"><u>CONCEPT</u></span>:</p>\n\n<ul>\n\t<li><span style=\"font-weight: 700;\">Law&nbsp;of&nbsp;Universal Gravitation:&nbsp;</span>It states that all objects attract each other with a force that is proportional to&nbsp;the masses of two objects and inversely proportional to the square of the distance that separates their centres.</li>\n</ul>\n\n<p>It is given mathematically as follows:</p>\n\n<p><span class=\"math-tex\">\\(F = \\frac{Gm_1m_2}{R^2}\\)</span></p>\n\n<p>Where m<span style=\"position: relative; line-height: 0; vertical-align: baseline; bottom: -0.25em; font-size:10.5px;\">1</span>&nbsp;and m<span style=\"position: relative; line-height: 0; vertical-align: baseline; bottom: -0.25em; font-size:10.5px;\">2</span>&nbsp;are the mass of two objects, G is the gravitational constant and R is the distance between their centres.</p>\n\n<ul>\n\t<li>The&nbsp;<span style=\"font-weight: 700;\">gravitational constant G</span>&nbsp;establishes a relationship between gravitational force, mass, and distance.\n\n\t<ul>\n\t\t<li>The value of G is&nbsp;<span style=\"font-weight: 700;\">6.67&nbsp;&times; 10<span style=\"position: relative;  line-height: 0; vertical-align: baseline; top: -0.5em;font-size:10.5px;\">-11</span></span><span style=\"font-weight: 700;\">&nbsp;N kg<span style=\"position: relative; line-height: 0; vertical-align: baseline; top: -0.5em; font-size:10.5px;\">-2</span>&nbsp;m<span style=\"position: relative; line-height: 0; vertical-align: baseline; top: -0.5em; font-size:10.5px;\">2</span></span>.</li>\n\t</ul>\n\t</li>\n</ul>\n\n<p><br />\n<span style=\"font-weight: 700;\"><u>EXPLANATION</u></span><strong>:</strong></p>\n\n<ul>\n\t<li>The value of G is obtained from <strong>Cavendish&#39;s experiment.</strong></li>\n\t<li>The&nbsp;<strong>Cavendish </strong>experiment is based on<strong> torsion</strong> balance to measure the <strong>weak gravitational force between</strong> lead balls.</li>\n\t<li>The torsion balance consists of a bar suspended at its middle by a thin wire.</li>\n\t<li>The <strong>twist of the wire</strong> is measured which is then incorporated in the force-torsion equation of the system to find the value of G.</li>\n\t<li>So, the <strong>value of G was first established by&nbsp;Cavendish and it is universally accepted.</strong></li>\n</ul>\n", "pos": 0, "neg": 0}, {"n": 4, "si": 0, "text": "The force (f) is inversely proportional to the square of &#39;d&#39;, if the factor of 4 in &#39;d&#39; is increased, then F becomes _______ times smaller.", "comp": "", "opts": ["<span class=\"math-tex\">\\(\\frac{1}{16}\\)</span>", "<span class=\"math-tex\">\\(\\frac{1}{2}\\)</span>", "<span class=\"math-tex\">\\(\\frac{1}{8}\\)</span>", "<span class=\"math-tex\">\\(\\frac{1}{4}\\)</span>"], "cidx": 0, "sol": "Gravitational force is inversely proportional to the square of the distance between two bodies. <span class=\"math-tex\">\\(F = {1 \\over {d}^2}\\)</span>\u00a0\u21d2\u00a0<span class=\"math-tex\">\\(F = {1 \\over {4}^2}\\)</span>. If the factor of 4 in d is increased, then F becomes <span class=\"math-tex\">\\(1 \\over 16\\)</span>\u00a0times smaller.", "pos": 0, "neg": 0}, {"n": 5, "si": 0, "text": "The mass of the earth is 6 &times; 10<sup>24</sup> kg and that of the moon is 7.4 &times; 10<sup>22</sup> kg. If the center-to-center distance between the earth and the moon is 3.84&times;10<sup>5</sup> km, calculate the force exerted by the earth on the moon. (Take G = 6.7 &times; 10<sup>-11</sup> N m<sup>2</sup> kg<sup>-2</sup>)", "comp": "", "opts": ["2.02 &times; 10<sup>22</sup>&nbsp;N", "2.02 &times; 10<sup>16</sup>&nbsp;N", "2.02 &times; 10<sup>18</sup>&nbsp;N", "2.02 &times; 10<sup>20</sup>&nbsp;N"], "cidx": 3, "sol": "<p style=\"\"><span style=\"font-weight: 700;\"><u style=\"\">CONCEPT</u>:</span></p>\n\n<p style=\"\"><span style=\"font-weight: 700;\">Newton&#39;s law of Gravitation:</span>&nbsp;</p>\n\n<ul style=\"\">\n\t<li style=\"\">It states that everybody in this universe&nbsp;<span style=\"font-weight: 700;\">attracts every other body with a force</span>, which is&nbsp;<span style=\"font-weight: 700;\">directly proportional</span>&nbsp;to the&nbsp;<span style=\"font-weight: 700;\">product of their masses</span>&nbsp;and&nbsp;<span style=\"font-weight: 700;\">inversely proportional</span>&nbsp;to the&nbsp;<span style=\"font-weight: 700;\">square of the distance between their centers</span>.</li>\n\t<li style=\"\">The direction of the force is&nbsp;<span style=\"font-weight: 700;\">along the line joining the particles</span>.</li>\n\t<li style=\"\">The&nbsp;<span style=\"font-weight: 700;\">magnitude of the gravitational force (F)</span>&nbsp;is given by:</li>\n</ul>\n\n<p style=\"\"><span class=\"math-tex\">\\(F = G\\frac{{{M_1}{M_2}}}{{{R^2}}}\\)</span></p>\n\n<p style=\"\">Where G = universal gravitational constant, M<span style=\"position: relative;  line-height: 0; vertical-align: baseline; bottom: -0.25em;\">1</span>&nbsp;= mass of 1<span style=\"position: relative;  line-height: 0; vertical-align: baseline; top: -0.5em;\">st</span>&nbsp;body, M<span style=\"position: relative;  line-height: 0; vertical-align: baseline; bottom: -0.25em;\">2</span>&nbsp;= mass of 2<span style=\"position: relative;  line-height: 0; vertical-align: baseline; top: -0.5em;\">nd</span>&nbsp;body, and R = distance between the two bodies.</p>\n\n<p style=\"\"><u style=\"\"><span style=\"font-weight: 700;\">EXPLANATION:</span></u></p>\n\n<p style=\"\">Given -&nbsp;</p>\n\n<p>The mass of the earth, M = 6 &times; 10<sup>24</sup>&nbsp;kg</p>\n\n<p>The mass of the moon, m = 7.4 &times; 10<sup>22</sup>&nbsp;kg</p>\n\n<p>The distance between the earth and the moon, d = 3.84 &times; 10<sup>5</sup>&nbsp;km = 3.84 &times; 10<sup>5</sup>&nbsp;&times; 1000 m = 3.84 &times; 10<sup>8</sup>&nbsp;m. It is the center-to-center distance between the Earth and the moon.</p>\n\n<p>G = 6.7 &times; 10<sup>-11</sup>&nbsp;N m<sup>2</sup>&nbsp;kg<sup>-2</sup></p>\n\n<ul style=\"\">\n\t<li style=\"\"><span style=\"font-weight: 700;\">Gravitational force is an attractive force</span>&nbsp;that acts between any two masses.</li>\n\t<li style=\"\">Force on the&nbsp;<span style=\"font-weight: 700;\">moon due to earth</span>&nbsp;is</li>\n</ul>\n\n<p style=\"\"><span class=\"math-tex\">\\(\u21d2 F_{Em}=G\\frac{M_mM_E}{d^2}\\)</span>&nbsp; &nbsp;<span style=\"font-family: var(--bs-body-font-family); font-size: var(--bs-body-font-size); font-weight: var(--bs-body-font-weight); text-align: var(--bs-body-text-align);\">\u200b</span></p>\n\n<p style=\"\">&nbsp;</p>\n\n<p style=\"color: rgb(33, 37, 41);\"><span class=\"math-tex\">\\(\u21d2 F_{Em}=\\frac{6.7\\times 10^{-11}6\\times 10^{24}\\times 7.4\\times 10^{22}}{(3.84\\times 10^{8})^2}\\)</span></p>\n\n<p style=\"color: rgb(33, 37, 41);\">&rArr; F =&nbsp;2.02 &times; 10<span style=\"position: relative; line-height: 0; vertical-align: baseline; top: -0.5em;\">20</span>&nbsp;N</p>\n\n<p style=\"color: rgb(33, 37, 41);\"><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/mistake-point-image.png\" width=\"26px\" /><strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Mistake Points</u></span></strong></span></p>\n\n<p style=\"color: rgb(33, 37, 41);\">Distance between Earth and Moon is given in the km. we will convert it into meter as all remaining value are given in merer.<span class=\"katex\"><span class=\"katex-mathml\"><span class=\"MathJax\" data-mathml=\"&lt;math xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;semantics&gt;&lt;mrow&gt;&lt;mn&gt;&lt;/mn&gt;&lt;/mrow&gt;&lt;/semantics&gt;&lt;/math&gt;\" id=\"MathJax-Element-8-Frame\" role=\"presentation\" style=\"position: relative;\" tabindex=\"0\"><nobr aria-hidden=\"true\"></nobr><span class=\"MJX_Assistive_MathML\" role=\"presentation\"><span class=\"MathJax\" data-mathml=\"&lt;math xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;semantics&gt;&lt;mrow&gt;&lt;mn&gt;&lt;/mn&gt;&lt;/mrow&gt;&lt;/semantics&gt;&lt;/math&gt;\" id=\"MathJax-Element-17-Frame\" role=\"presentation\" style=\"position: relative;\" tabindex=\"0\"><nobr aria-hidden=\"true\"></nobr><span class=\"MJX_Assistive_MathML\" role=\"presentation\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn></mn></mrow></semantics></math></span></span>\n<script id=\"MathJax-Element-17\" type=\"math/mml\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn></mn></mrow></semantics></math></script>\n</span></span> <script id=\"MathJax-Element-8\" type=\"math/mml\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn></mn></mrow></semantics></math></script> </span></span></p>\n", "pos": 0, "neg": 0}, {"n": 6, "si": 0, "text": "Which one of the following statements for an object falling freely under the influence of gravity is correct?", "comp": "", "opts": ["Zero acceleration always implies zero velocity", "Zero acceleration has no relation with the velocity of the object", "Zero velocity at any instant necessarily means zero acceleration at that instant", "Acceleration is constant all throughout the free fall"], "cidx": 3, "sol": "Acceleration is constant throughout the free fall under gravity, equal to g = 9.8 m/s\u00b2 at sea level. It remains unaffected by velocity and acts as a vector quantity. Zero acceleration can mean constant velocity, and zero velocity does not necessarily imply zero acceleration.", "pos": 0, "neg": 0}, {"n": 7, "si": 0, "text": "The acceleration experienced by an object during a free fall is independent of its-", "comp": "", "opts": ["Velocity", "Pressure", "Mass", "Energy"], "cidx": 2, "sol": "<ul>\n\t<li>The acceleration (Acceleration due to gravity) experienced by an object during a free fall is independent of its<span style=\"font-weight: 700;\">\u00a0<u>mass</u></span>.</li>\n</ul>\n", "pos": 0, "neg": 0}, {"n": 8, "si": 0, "text": "An object is thrown vertically upwards and rises to a height of 10 m. The velocity with which the object was thrown upwards will be", "comp": "", "opts": ["10 m/s", "12 m/s", "14 m/s", "16 m/s"], "cidx": 2, "sol": "<p style=\"\"><span style=\"font-weight: 700;\"><u style=\"\">CONCEPT</u>:</span></p>\n\n<ul style=\"\">\n\t<li style=\"\">In classical mechanics when an&nbsp;<span style=\"font-weight: 700;\">object is projected</span>&nbsp;upward with some initial velocity, and as it moves upward its&nbsp;<span style=\"font-weight: 700;\">initial velocity</span>&nbsp;keeps on&nbsp;<span style=\"font-weight: 700;\">decreasing&nbsp;</span>because of&nbsp;<span style=\"font-weight: 700;\">gravitational acceleration&nbsp;</span>since it acted&nbsp;<span style=\"font-weight: 700;\">downward</span>.</li>\n\t<li style=\"\">At the&nbsp;<span style=\"font-weight: 700;\">highest point</span>, the&nbsp;<span style=\"font-weight: 700;\">final velocity</span>&nbsp;will become&nbsp;<span style=\"font-weight: 700;\">zero&nbsp;</span>and the&nbsp;<span style=\"font-weight: 700;\">time taken</span>&nbsp;to reach that point can be calculated using a&nbsp;<span style=\"font-weight: 700;\">kinematic equation</span>&nbsp;</li>\n</ul>\n\n<p style=\"\"><strong>v = u + gt</strong></p>\n\n<p style=\"\">where v = final velocity, u = initial velocity, g&nbsp;=&nbsp;acceleration&nbsp;due to gravity and t =&nbsp;time</p>\n\n<p>Given,</p>\n\n<p>Distance travelled&nbsp;(s) = 10 m,</p>\n\n<p>Final velocity&nbsp;(v) = 0 m/s,</p>\n\n<p>Acceleration due to gravity&nbsp;(g) = 9.8 m/s<sup>2</sup>,&nbsp;</p>\n\n<p>Acceleration of the object, a = &ndash;9.8 m/s<sup>2</sup> (upward motion)</p>\n\n<ul>\n\t<li>The velocity with which the object was thrown upwards will be</li>\n</ul>\n\n<p>&rArr; v<sup>2</sup> = u<sup>2</sup> + 2as&nbsp;</p>\n\n<p>&rArr;&nbsp;0 = u<sup>2</sup> + 2 &times; (&ndash;9.8 m/s<sup>2</sup>) &times; 10 m</p>\n\n<p>&rArr;&nbsp;&ndash;u<sup>2</sup> = &ndash;2 &times; 9.8 &times; 10 m<sup>2</sup>/s<sup>2</sup></p>\n\n<p>&rArr;&nbsp;u = 196 m<sup>2</sup>/s<sup>2</sup></p>\n&rArr;&nbsp;u = 14 m/s", "pos": 0, "neg": 0}, {"n": 9, "si": 0, "text": "Which of the following statements about the mass of a body is correct?", "comp": "", "opts": ["It changes from one place to another", "It is same everywhere", "It depends on its shape", "It does not depend on its temperature"], "cidx": 1, "sol": "<p><strong><u>CONCEPT</u></strong></p>\n\n<ul style=\"list-style-type: disc;\">\n\t<li><strong>Mass (m):</strong> It is the property of the physical body which defines the <strong>amount of matter</strong> it contains.</li>\n</ul>\n\n<ul style=\"list-style-type: disc; margin-left: 40px;\">\n\t<li>It is measured in <strong>kg /g /milligram</strong> etc.</li>\n</ul>\n\n<ul style=\"list-style-type: disc; margin-left: 40px;\">\n\t<li><strong>Mass is the measure</strong> of the inertia of a body.</li>\n</ul>\n\n<ul style=\"list-style-type: disc; margin-left: 40px;\">\n\t<li>It is a <strong>scalar quantity</strong> and has only magnitude.</li>\n\t<li>Mass is a constant thing, it does not change anywhere in-universe.</li>\n\t<li>It is measured with <strong>Physical balance, beam balance</strong>, etc.</li>\n</ul>\n\n<p><br />\n<strong><u>EXPLANATION</u></strong></p>\n\n<ul style=\"list-style-type: disc;\">\n\t<li>It <strong>does not change from place to place</strong> &ndash; Option 1 is incorrect.</li>\n</ul>\n\n<ul style=\"list-style-type: disc; margin-left: 40px;\">\n\t<li><strong>Weight (W)</strong> can change from place to place, as it is a <strong>pull of gravity</strong> of the planet. The weight is different on different planets as gravity changes.</li>\n</ul>\n\n<ul style=\"list-style-type: disc;\">\n\t<li>It is same everywhere <strong>&ndash; yes, mass is same everywhere</strong> &ndash; <strong>Option 2 is correct.</strong></li>\n\t<li>It depends on its shape &ndash; <strong>No, mass does not depend on shape</strong> e.g. 1 kg of cotton is of great size than of 1 kg of iron still, both masses are 1 kg &ndash; <strong>Option 3 is incorrect.</strong></li>\n\t<li>It <strong>does not depend on temperature</strong> &ndash;\n\t<ul style=\"list-style-type: disc;\">\n\t\t<li>Density = (mass /volume) &rArr; mass = density &times; volume.</li>\n\t\t<li>Density of a substance depends on temperature.</li>\n\t\t<li>Temperature increases, density decreases and vice-versa</li>\n\t\t<li>So, <strong>mass depends on temperature &ndash; Option 4 is incorrect</strong></li>\n\t</ul>\n\t</li>\n</ul>\n\n<p><br />\n<strong>&there4; Option 2 is correct.</strong></p>\n", "pos": 0, "neg": 0}, {"n": 10, "si": 0, "text": "The force of attraction of the earth on an object is known as the", "comp": "", "opts": ["Weight of the object", "Motion of the object", "Friction of the object", "Mass of the object"], "cidx": 0, "sol": "The force of attraction of the Earth on an object is termed weight. Weight is the mass of an object influenced by gravity, calculated as W = m x g, where m represents the object's mass and g is the acceleration due to gravity. Gravitation is the universal force of attraction between two objects, governed by the law of gravitation, which states F = G(Mm/r\u00b2), with G being the gravitational constant (6.67 x 10\u207b\u00b9\u00b9 m\u00b3 Kg\u207b\u00b9 S\u207b\u00b2).", "pos": 0, "neg": 0}, {"n": 11, "si": 0, "text": "The weight of the object on the earth is almost:", "comp": "", "opts": ["four times as that of weight of the object on the moon.", "one fourth as that of weight of the object on the moon.", "six times as that of weight of the object on the moon.", "one sixth as that of weight of the object on the moon."], "cidx": 2, "sol": "<p style=\"\"><span style=\"font-weight: 700;\"><u style=\"\">CONCEPT</u>:</span></p>\n\n<p style=\"\"><span style=\"font-weight: 700;\">Newton&#39;s law of Gravitation:</span></p>\n\n<ul style=\"list-style-type: disc;\">\n\t<li style=\"\">Newton&#39;s law of gravitation states that&nbsp;<span style=\"font-weight: 700;\">everybody in this universe attracts every other body with a force</span>, which is&nbsp;<span style=\"font-weight: 700;\">directly proportional to the product of their masses</span>&nbsp;and&nbsp;<span style=\"font-weight: 700;\">inversely proportional to the square of the distance between their centers</span>.</li>\n\t<li style=\"\">The&nbsp;<span style=\"font-weight: 700;\">direction of the force</span>&nbsp;is&nbsp;<span style=\"font-weight: 700;\">along the line joining the particles</span>.</li>\n\t<li style=\"\">The magnitude of the gravitational force F is</li>\n</ul>\n\n<p style=\"\"><span class=\"math-tex\">\\(F = G\\frac{{{M_1}{M_2}}}{{{R^2}}} \\ \\)</span></p>\n\n<p style=\"\">Where G = universal gravitational constant, M<span style=\"position: relative;  line-height: 0; vertical-align: baseline; bottom: -0.25em;\">1</span>&nbsp;= mass of 1<span style=\"position: relative;  line-height: 0; vertical-align: baseline; top: -0.5em;\">st</span>&nbsp;body, M<span style=\"position: relative;  line-height: 0; vertical-align: baseline; bottom: -0.25em;\">2</span>&nbsp;= mass of 2<span style=\"position: relative;  line-height: 0; vertical-align: baseline; top: -0.5em;\">nd</span>&nbsp;body, and R = distance between the two bodies.</p>\n\n<p style=\"\"><span style=\"font-weight: 700;\"><u style=\"\">EXPLANATION</u></span><span style=\"font-weight: 700;\">:</span></p>\n\n<p>Mass of the earth (M<sub>e</sub>) = 5.98 x 10<sup>24</sup></p>\n\n<p>Radius of the earth (R<sub>e</sub>) = 6.37 x 10<sup>6</sup></p>\n\n<p>Mass of the moon (M<sub>m</sub>)&nbsp;= 7.35&nbsp;x 10<sup>22</sup></p>\n\n<p>Radius of the moon (R<sub>m</sub>) = 1.74 x 10<sup>6</sup></p>\n\n<ul>\n\t<li>As the <strong>weight of an object</strong> is the <strong>force</strong> with which it is <strong>attracted towards the earth</strong>, the <strong>SI unit of weight</strong> is the <strong>same as that of force</strong>, that is, newton (N).</li>\n\t<li>The <strong>weight is a force acting vertically downwards</strong>; it has both magnitude and direction.</li>\n\t<li><strong>Weight of the object(mass of the object is <span class=\"math-tex\">\\(m\\ \\)</span>) on the earth</strong> is given by</li>\n</ul>\n\n<p><span class=\"math-tex\">\\(\u21d2 W_e=G\\frac{{M_em}}{{{R^2_e}}} \\ \\)</span></p>\n\n<p><span class=\"math-tex\">\\(\u21d2 {W_e} = G\\frac{{5.98 \\times {{10}^{24}}m}}{{(6.37 \\times {{10}^6})^2}} = 1.474 \\times {10^{11}}(Gm)\\text{kgm/sec}^2\\)</span>&nbsp; &nbsp; &nbsp; ----------- (1)</p>\n\n<ul style=\"\">\n\t<li style=\"\"><span style=\"font-weight: 700;\">Weight of the object on the moon is</span>&nbsp;given by</li>\n</ul>\n\n<p style=\"\"><span class=\"math-tex\">\\(\u21d2 W_m=G\\frac{{M_m \\ m}}{{{R^2_m}}} \\ \\)</span></p>\n\n<p><span class=\"math-tex\">\\(\u21d2 {W_m} = G\\frac{{7.35 \\times {{10}^{22}}m}}{{(1.74 \\times {{10}^6)^2}}} =2.43 \\times {10^{10}}(Gm)\\text{kgm/sec}^2 \\ \\)</span>&nbsp; &nbsp; &nbsp; ----------- (2)</p>\n\n<p>Divide equation 1 and 2,</p>\n\n<p><span class=\"math-tex\">\\(\u21d2 \\frac{{{W_e}}}{{{W_m}}} = \\frac{{1.474 \\times {{10}^{11}}Gm}}{{2.43 \\times {{10}^{10}}Gm}}=\\frac{14.74}{2.43} \\approx 6 \\ \\)</span></p>\n\n<p>&rArr; W<sub>e</sub> = 6 W<sub>m</sub></p>\n", "pos": 0, "neg": 0}, {"n": 12, "si": 0, "text": "The mass of an object on the earth is 10 kg. What is its weight on the earth?", "comp": "", "opts": ["10 N", "9.8 N", "980 N", "98 N"], "cidx": 3, "sol": "W = mg \u21d2 W = 10 \u00d7 9.8N = 98 N. Thus, the weight of the object on Earth will be 98 N.", "pos": 0, "neg": 0}, {"n": 13, "si": 0, "text": "Which of the following is defined as force acting normally on unit area of surface?", "comp": "", "opts": ["Surface Tension", "Torque", "Pressure", "Viscosity"], "cidx": 2, "sol": "<p>The correct answer is <b><u>Pressure.</u></b></p>\n\n<p><b><u><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/key-point-image.png\" width=\"26px\" /><strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Key Points</u></span></strong></span></u></b></p>\n\n<ul>\n\t<li><span style=\"font-weight: 700;\">\u200bThe pressure&nbsp;</span>is the force acting on a unit area.</li>\n\t<li><strong>Pressure </strong>is defined as the force acting perpendicular to the plane of a surface, on a unit area of the surface.</li>\n\t<li>When a force of &lsquo;F&rsquo; Newton is applied perpendicularly to a surface area &lsquo;A&rsquo;, then the pressure exerted on the surface by the force is equal to the ratio of F to A.&nbsp;\n\t<ul>\n\t\t<li><strong>\u200bP = F/A ( P-&nbsp;Pressure, F-Force, A-&nbsp;Area)</strong></li>\n\t</ul>\n\t</li>\n\t<li><strong>S.I Unit: </strong>Pascal</li>\n\t<li>A pascal can be defined as a force of one newton applied over a surface area of a one-meter square.</li>\n</ul>\n\n<p><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/additional-information-image.png\" width=\"26px\" /><strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Additional Information</u></span></strong></span></p>\n\n<ul>\n\t<li><strong>Surface Tension</strong>&nbsp;is defined as the property of the surface of a liquid that allows it to resist an external force, due to the cohesive nature of its molecules.</li>\n\t<li><strong>Viscosity</strong> is the internal frictional force acting between parallel layers of a liquid.</li>\n\t<li><strong>Torque</strong> is the capability of rotating objects around a fixed axis.</li>\n</ul>\n", "pos": 0, "neg": 0}, {"n": 14, "si": 0, "text": "Which of the following quantities have its SI unit named after Blaise Pascal?", "comp": "", "opts": ["Energy", "Pressure", "Work", "Power"], "cidx": 1, "sol": "Pascal is the SI unit of pressure, defined as 1 Newton per square meter. Blaise Pascal contributed significantly to fluid mechanics, particularly Pascal's Law, which describes pressure transmission in incompressible fluids. Other laws like Newton's and Hooke's relate to different physics principles.", "pos": 0, "neg": 0}, {"n": 15, "si": 0, "text": "What is the upward force exerted by the water on the bottle containing it called?", "comp": "", "opts": ["Tension", "Buoyant Force", "Thrust", "Pressure"], "cidx": 1, "sol": "Buoyant Force: It is the force that causes objects to float.It is the upward force applied by the fluid on the object or the body when an object is put in or submerged in the fluid. It is also known as the buoyant force. Buoyancy is the phenomenon due to Buoyant Force. The unit of the buoyant force is the Newton (N).The buoyant force depends upon thedensity of the fluid. Buoyancy is defined as an upward force exerted by any fluid when an object is immersed in it.", "pos": 0, "neg": 0}, {"n": 16, "si": 0, "text": "The magnitude of the buoyant force depends on the _______ of the fluid.", "comp": "", "opts": ["Mass", "Temperature", "Volume", "Density"], "cidx": 3, "sol": "The magnitude of the buoyant force depends on the density of the fluid. Buoyancy or upthrust is an upward force exerted by a fluid that opposes the weight of an immersed object. In a column of fluid, pressure increases with depth as a result of the weight of the overlying fluid. Thus the pressure at the bottom of a column of fluid is greater than at the top of the column. If the object is less dense than the liquid, the force can keep the object afloat.", "pos": 0, "neg": 0}, {"n": 17, "si": 0, "text": "The density of a substance is defined as _____.", "comp": "", "opts": ["Mass per unit volume", "Product of mass and acceleration", "Weight per unit volume", "Thrust unit area"], "cidx": 0, "sol": "<p>The correct answer is <u><strong>Mass per unit volume</strong></u>.</p>\n\n<ul>\n\t<li>Density is an important physical property for <strong>characterizing a material or chemical system</strong>.</li>\n\t<li>Mathematically, density is calculated as a <strong>substance&#39;s mass per the volume it occupies</strong>.</li>\n\t<li>&nbsp;The formula for density is<strong> d = M/V</strong>, where <strong>d is density</strong>, <strong>M is mass</strong>, and <strong>V is volume</strong>.\n\t<ul>\n\t\t<li>Density is commonly expressed in units of<strong> grams per cubic centimetre</strong> <strong>(g/cm<sup>3</sup>)</strong>.</li>\n\t</ul>\n\t</li>\n</ul>\n\n<p><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/key-point-image.png\" width=\"26px\" /><strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Key Points</u></span></strong></span></p>\n\n<ul>\n\t<li><strong>Water</strong> achieves its <strong>maximum density at 4&ordm;C (39.2&ordm;F)</strong>.</li>\n\t<li>The natural <strong>density of milk is 1.200 times greater than normal water</strong> at <strong>4&ordm;C</strong>, i.e. the <strong>standard density of water 1 gm/cc</strong>.</li>\n</ul>\n", "pos": 0, "neg": 0}, {"n": 18, "si": 0, "text": "Whether an object will float or sink in a liquid, depends on", "comp": "", "opts": ["Mass of the object only", "Mass of the object and density of the liquid only", "Difference in densities of the object and liquid", "Mass and shape of the object only"], "cidx": 2, "sol": "<p><strong><u>CONCEPT</u></strong></p>\n\n<ul style=\"list-style-type: disc;\">\n\t<li><strong>Density:</strong> It is defined as the <strong>mass of a body per unit volume</strong>. We can also say that how much mass it can contain in a specific volume.</li>\n</ul>\n\n<ul style=\"list-style-type: disc; margin-left: 40px;\">\n\t<li>As of dense <strong>material like Iron takes more mass in a given volume than of wood</strong>.</li>\n\t<li>Mathematically it gives a formula Density (&rho;) = mass (m) / Volume (V)</li>\n\t<li><strong>SI Unit is kg/m<sup>3</sup></strong>.</li>\n\t<li><strong>1m<sup>3</sup> = 1000 litres of water.</strong></li>\n</ul>\n\n<ul style=\"list-style-type: disc;\">\n\t<li><strong>Flotation: </strong>It can be defined as the <strong>tendency of an object to rise</strong> to the upper levels of the fluid or to stay on the surface of the fluid.</li>\n\t<li><strong>Sinking: </strong>The opposite of&nbsp;<strong>floatation</strong>&nbsp;is sinking and can be defined as the tendency of an object to go to the lower levels of the fluid.</li>\n</ul>\n\n<p><strong><u>EXPLANATION</u></strong></p>\n\n<ul style=\"list-style-type: disc;\">\n\t<li><strong>Flotation and sinking of an object is dependent upon the relative density</strong> with each other.</li>\n</ul>\n\n<ul style=\"list-style-type: disc; margin-left: 40px;\">\n\t<li>If the <strong>density of the object is more</strong> than the density of the liquid, the <strong>object will sink.</strong></li>\n\t<li>On the other side, if the <strong>density of an object is less</strong> than the liquid, then it will <strong>float over it</strong>.</li>\n\t<li>If the <strong>density</strong> of object and liquid is <strong>equal to each other</strong>, they are in equilibrium and float and sink both at the same time</li>\n</ul>\n\n<p>Therefore, the <strong>sinking or floating of an object</strong> depends on the <strong>difference of density</strong> of object and liquid.</p>\n\n<p><strong>&rArr; Option 3</strong> is correct</p>\n", "pos": 0, "neg": 0}, {"n": 19, "si": 0, "text": "Which law/principle states that when a body is immersed fully or partially in a fluid, it experiences an upward force that is equal to the weight of the fluid displaced by it?", "comp": "", "opts": ["Boyle&#39;s law", "Charles law", "Archimedes principle", "Pascal&#39;s law"], "cidx": 2, "sol": "The law/principle that states that when a body is immersed fully or partially in a fluid, it experiences an upward force that is equal to the weight of the fluid displaced by it is Archimedes' principle.", "pos": 0, "neg": 0}, {"n": 20, "si": 0, "text": "<p>Manufacturing of which of the following utilizes the Archimedes&#39; Principle?</p>\n\n<p>1. Submarines</p>\n\n<p>2. Lactometer</p>\n\n<p>Choose the correct code.</p>\n", "comp": "", "opts": ["Both 1 and 2.", "Neither 1 nor 2", "Only 1", "Only 2"], "cidx": 0, "sol": "Lactometers and submarines both use Archimedes's principle.\u00a0<span style=\"display: none;\">\u00a0</span>A lactometer is an instrument used to measure the relative density or specific gravity of milk, and it operates based on the principle of buoyancy described by Archimedes. Submarines work on the principle of buoyancy and by manipulating their internal ballast systems to control their depth in the water.", "pos": 0, "neg": 0}];
+var SEC_NAMES  = ["Test"];
+var SEC_QNUMS  = [[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]];
+var ANALYSIS   = {};   // attempt/rank stats from Testbook (may be empty)
+var TOTAL      = 20;
+var NUM_SECS   = SEC_NAMES.length;
+
+// State
+var answers   = {};  // qnum(str) -> optIdx or -1
+var marked    = {};  // qnum(str) -> bool
+var qTimes    = {};  // qnum(str) -> seconds spent
+var qVisited  = {};  // qnum(str) -> bool
+var submitted = false;
+var reattempt = true;
+
+var curQ   = 1;       // 1-based
+var curSec = 0;
+var curMode = 'attempt'; // 'attempt' | 'view'
+var solFilter = -1;   // -1 = all sections, else section index
+
+// timer
+var timerSecs = 54000;
+var timerInterval = null;
+var paused = false;
+var qStartTime = Date.now();
+
+// init
+Object.keys(Q_MAP).forEach(function(k){
+  answers[k] = -1;
+  marked[k]  = false;
+  qTimes[k]  = 0;
+  qVisited[k] = false;
+});
+
+// ══════════════════════════════════════════
+// BUILD DOM
+// ══════════════════════════════════════════
+function buildAll() {
+  buildSecTabs();
+  buildAttemptCards();
+  buildSidePanel();
+  buildSolQRow();
+  buildSolSecCircles();
+  buildViewCards();
+  goToQ(1);
+  startTimer();
+}
+
+function buildSecTabs() {
+  var t = document.getElementById('sec-tabs');
+  t.innerHTML = '';
+  SEC_NAMES.forEach(function(name, i) {
+    var b = document.createElement('button');
+    b.className = 'stab' + (i===0?' active':'');
+    b.textContent = name;
+    b.onclick = function(){ secTabClick(i); };
+    t.appendChild(b);
+  });
+}
+
+function buildAttemptCards() {
+  var body = document.getElementById('attempt-body');
+  body.innerHTML = '';
+  Q_DATA.forEach(function(q) {
+    var div = document.createElement('div');
+    div.className = 'qcard-attempt';
+    div.id = 'acard' + q.n;
+    div.innerHTML = buildAttemptCard(q);
+    body.appendChild(div);
+  });
+}
+
+function buildAttemptCard(q) {
+  var pos = q.pos || ''; var neg = q.neg || '';
+  var badges = '';
+  if(pos) badges += '<span class="badge-pos">+ ' + pos + '</span>';
+  if(neg) badges += '<span class="badge-neg">- ' + neg + '</span>';
+
+  var comp = q.comp ? '<div class="passage">' + q.comp + '</div>' : '';
+
+  var opts = '';
+  q.opts.forEach(function(ot, oi) {
+    opts += '<div class="opt-a" id="opta_' + q.n + '_' + oi + '" onclick="selectOpt(' + q.n + ',' + oi + ')">' +
+      '<span class="opt-num">' + (oi+1) + '.</span>' +
+      '<span class="opt-body-a">' + ot + '</span>' +
+      '<span class="opt-icon" id="oicon_' + q.n + '_' + oi + '"></span>' +
+      '</div>';
+  });
+
+  return '<div class="qrow-hdr">' +
+    '<div class="qnum-circle" id="qnc' + q.n + '">' + q.n + '</div>' +
+    '<div class="qtimer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span id="qt' + q.n + '">00:00</span></div>' +
+    badges +
+    '<div class="qicons">' +
+      '<button class="qicon-btn" id="qibookmark' + q.n + '" onclick="toggleBookmark(' + q.n + ',event)" title="Bookmark">🔖</button>' +
+      '<button class="qicon-btn" id="qistar' + q.n + '" onclick="toggleStar(' + q.n + ',event)" title="Mark">☆</button>' +
+    '</div>' +
+    '</div>' +
+    '<div class="qcard-body-a">' +
+    comp +
+    '<div class="qtext">' + q.text + '</div>' +
+    '<div class="opts-wrap">' + opts + '</div>' +
+    '</div>';
+}
+
+function buildSidePanel() {
+  var sp = document.getElementById('sp-sections');
+  sp.innerHTML = '';
+  SEC_NAMES.forEach(function(name, si) {
+    var block = document.createElement('div');
+    block.className = 'sp-sec-block';
+    block.id = 'spblock' + si;
+    block.innerHTML =
+      '<div class="sp-sec-hdr" onclick="toggleSpSec(' + si + ')">' +
+        '<span>' + name + '</span>' +
+        '<span id="sp-arrow' + si + '">∧</span>' +
+      '</div>' +
+      '<div class="sp-sec-stats" id="spstats' + si + '"></div>' +
+      '<div class="sp-pal" id="sppal' + si + '"></div>';
+    sp.appendChild(block);
+  });
+  // Build palette buttons
+  Q_DATA.forEach(function(q) {
+    var btn = document.createElement('button');
+    btn.className = 'pal-btn';
+    btn.id = 'palbtn' + q.n;
+    btn.textContent = q.n;
+    btn.onclick = function(){ goToQ(q.n); closePanel(); };
+    document.getElementById('sppal' + q.si).appendChild(btn);
+  });
+  refreshPalette();
+}
+
+function buildSolQRow() {
+  var row = document.getElementById('sol-qrow');
+  row.innerHTML = '';
+  Q_DATA.forEach(function(q) {
+    var btn = document.createElement('button');
+    btn.className = 'sol-qbtn';
+    btn.id = 'sqbtn' + q.n;
+    btn.textContent = q.n;
+    btn.onclick = function(){ solScrollToQ(q.n); };
+    row.appendChild(btn);
+  });
+}
+
+function buildViewCards() {
+  var body = document.getElementById('view-body');
+  body.innerHTML = '';
+  Q_DATA.forEach(function(q) {
+    var div = document.createElement('div');
+    div.className = 'sol-card';
+    div.id = 'vcard' + q.n;
+    div.innerHTML = buildViewCard(q);
+    body.appendChild(div);
+  });
+}
+
+function buildViewCard(q) {
+  var pos = q.pos||''; var neg = q.neg||'';
+  var badges = '';
+
+  var myAns   = answers[String(q.n)];
+  var correct = q.cidx;
+
+  // Status badge — show whether the user skipped / got it right / got it wrong
+  if(myAns === -1 || myAns === undefined) {
+    badges += '<span class="status-badge status-skip">⏭ Skipped</span>';
+  } else if(myAns === correct) {
+    badges += '<span class="status-badge status-ok">✓ Correct</span>';
+  } else {
+    badges += '<span class="status-badge status-err">✗ Incorrect</span>';
+  }
+
+  if(pos) badges += '<span class="badge-pos">+ '+pos+'</span>';
+  if(neg) badges += '<span class="badge-neg">- '+neg+'</span>';
+
+  var comp = q.comp ? '<div class="passage">'+q.comp+'</div>' : '';
+
+  var opts = '';
+  q.opts.forEach(function(ot, oi) {
+    var cls = 'opt-sol';
+    var icon = '';
+    var youLabel = '';
+    var isCorrect = (oi === correct);
+    var isMine    = (myAns !== -1 && myAns !== undefined && oi === myAns);
+
+    if(isCorrect) {
+      cls += ' sol-correct';
+      icon = '<span class="opt-sol-icon" style="color:#4caf50;font-size:18px">✓</span>';
+    }
+    if(isMine && !isCorrect) {
+      cls += ' sol-wrong-sel';
+      icon = '<span class="opt-sol-icon" style="color:#f44336;font-size:18px">✗</span>';
+    }
+    if(isMine) {
+      youLabel = '<span class="your-answer-badge">Your Answer</span>';
+    }
+
+    opts += '<div class="' + cls + '">' +
+      '<span class="opt-sol-num">' + (oi+1) + '.</span>' +
+      '<span class="opt-sol-body">' + ot + '</span>' +
+      youLabel +
+      icon +
+      '</div>';
+  });
+
+  var correctAns = correct + 1;
+  var pctHtml = '<span class="correct-pct">-- got this right</span>';
+
+  var solHtml = '';
+  if(q.sol) {
+    solHtml = '<div class="solution-section">' +
+      '<div class="sol-heading">Solution</div>' +
+      '<div class="sol-text">' + q.sol + '</div>' +
+      '</div>';
+  }
+
+  var timeSpent = qTimes[String(q.n)] || 0;
+  var ts = timeSpent < 3 ? timeSpent + 'sec' : Math.floor(timeSpent/60) ? Math.floor(timeSpent/60)+'min '+( timeSpent%60)+'sec' : timeSpent+'sec';
+
+  return '<div class="sol-card-hdr">' +
+    '<div class="qnum-circle ' + stateClass(q.n) + '" style="width:28px;height:28px;font-size:12px">' + q.n + '</div>' +
+    '<div class="qtimer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>' + ts + '</div>' +
+    badges +
+    '</div>' +
+    '<div class="sol-card-body">' +
+    comp +
+    '<div class="qtext">' + q.text + '</div>' +
+    '<div class="opts-wrap" style="margin-top:14px">' + opts + '</div>' +
+    '<div class="correct-bar"><span>Correct Answers Is: ' + correctAns + '</span>' + pctHtml + '</div>' +
+    solHtml +
+    '</div>';
+}
+
+// ══════════════════════════════════════════
+// NAVIGATION
+// ══════════════════════════════════════════
+function goToQ(n) {
+  // save time for previous question
+  if(curQ && curMode === 'attempt') {
+    qTimes[String(curQ)] += Math.round((Date.now() - qStartTime) / 1000);
+    qVisited[String(curQ)] = true;
+    // update per-question timer display
+    var ts = qTimes[String(curQ)];
+    var el = document.getElementById('qt' + curQ);
+    if(el) el.textContent = (ts >= 60 ? Math.floor(ts/60)+':'+pad(ts%60) : '00:'+pad(ts));
+  }
+  // hide previous card
+  var prevCard = document.getElementById('acard' + curQ);
+  if(prevCard) prevCard.classList.remove('active-card');
+
+  qStartTime = Date.now();
+  curQ = n;
+  qVisited[String(n)] = true;
+
+  var q = Q_DATA[n-1];
+  curSec = q.si;
+  // update sec tabs
+  document.querySelectorAll('.stab').forEach(function(b,i){
+    b.classList.toggle('active', i === curSec);
+  });
+  // show current card only
+  var card = document.getElementById('acard' + n);
+  if(card) {
+    card.classList.add('active-card');
+    window.scrollTo(0, 0);
+  }
+  refreshPalette();
+}
+
+function secTabClick(si) {
+  curSec = si;
+  document.querySelectorAll('.stab').forEach(function(b,i){
+    b.classList.toggle('active', i===si);
+  });
+  // go to first q of this section
+  if(SEC_QNUMS[si] && SEC_QNUMS[si].length) goToQ(SEC_QNUMS[si][0]);
+}
+
+function saveAndNext() {
+  // just advance
+  nextQ();
+}
+
+function markAndNext() {
+  marked[String(curQ)] = true;
+  refreshPalette();
+  updateQCircle(curQ);
+  nextQ();
+}
+
+function clearCurrent() {
+  answers[String(curQ)] = -1;
+  marked[String(curQ)] = false;
+  renderOpts(curQ);
+  updateQCircle(curQ);
+  refreshPalette();
+}
+
+function nextQ() {
+  if(curQ < TOTAL) goToQ(curQ + 1);
+}
+
+function prevQ() {
+  if(curQ > 1) goToQ(curQ - 1);
+}
+
+// ══════════════════════════════════════════
+// OPTION SELECT
+// ══════════════════════════════════════════
+function selectOpt(qn, oi) {
+  if(submitted && !reattempt) return;
+  if(submitted && reattempt) {
+    // reattempt mode: allow re-selection
+    answers[String(qn)] = oi;
+    renderOpts(qn);
+    return;
+  }
+  // toggle
+  if(answers[String(qn)] === oi) {
+    answers[String(qn)] = -1;
+  } else {
+    answers[String(qn)] = oi;
+  }
+  renderOpts(qn);
+  updateQCircle(qn);
+  refreshPalette();
+}
+
+function renderOpts(qn) {
+  var q = Q_DATA[qn-1];
+  q.opts.forEach(function(_, oi) {
+    var el = document.getElementById('opta_' + qn + '_' + oi);
+    if(!el) return;
+    el.classList.remove('sel','reveal-correct','reveal-wrong');
+    var icon = document.getElementById('oicon_' + qn + '_' + oi);
+    if(icon) icon.innerHTML = '';
+
+    if(submitted && !reattempt) {
+      if(oi === q.cidx) {
+        el.classList.add('reveal-correct');
+        if(icon) icon.innerHTML = '<span style="color:#4caf50;font-size:18px">✓</span>';
+      } else if(oi === answers[String(qn)] && answers[String(qn)] !== q.cidx) {
+        el.classList.add('reveal-wrong');
+        if(icon) icon.innerHTML = '<span style="color:#f44336">✗ <span style="color:#aaa;font-size:12px">○</span> <span style="color:#4caf50">↺</span></span>';
+      }
+    } else if(answers[String(qn)] === oi) {
+      el.classList.add('sel');
+    }
+  });
+}
+
+// ══════════════════════════════════════════
+// Q CIRCLE / PALETTE
+// ══════════════════════════════════════════
+function stateClass(qn) {
+  if(submitted) {
+    var ans = answers[String(qn)];
+    var correct = Q_MAP[String(qn)].correct;
+    if(ans === -1) return '';
+    return ans === correct ? 'correct' : 'wrong';
+  }
+  if(marked[String(qn)]) return 'marked';
+  if(answers[String(qn)] !== -1) return 'attempted';
+  return '';
+}
+
+function updateQCircle(qn) {
+  var el = document.getElementById('qnc' + qn);
+  if(!el) return;
+  el.className = 'qnum-circle ' + stateClass(qn);
+}
+
+function refreshPalette() {
+  // update palette buttons
+  Q_DATA.forEach(function(q) {
+    var btn = document.getElementById('palbtn' + q.n);
+    if(!btn) return;
+    btn.className = 'pal-btn';
+    var sc = stateClass(q.n);
+    if(sc === 'attempted') btn.classList.add('p-attempted');
+    else if(sc === 'marked') btn.classList.add('p-marked');
+    else if(sc === 'correct') btn.classList.add('p-correct');
+    else if(sc === 'wrong') btn.classList.add('p-wrong');
+    if(q.n === curQ) btn.classList.add('p-current');
+  });
+  // update section stats
+  SEC_NAMES.forEach(function(_, si) {
+    var qns = SEC_QNUMS[si];
+    var att=0, mrk=0, unatt=0, unseen=0;
+    qns.forEach(function(qn) {
+      if(marked[String(qn)]) mrk++;
+      else if(answers[String(qn)] !== -1) att++;
+      else if(!qVisited[String(qn)]) unseen++;
+      else unatt++;
+    });
+    var el = document.getElementById('spstats' + si);
+    if(el) el.innerHTML =
+      '<div class="sp-stat"><div class="dot" style="background:#f44336"></div><span style="color:#f44336">★ '+mrk+'</span></div>' +
+      '<div class="sp-stat"><div class="dot" style="background:#2196f3"></div><span>'+att+'</span></div>' +
+      '<div class="sp-stat"><div class="dot" style="background:#bbb"></div><span>'+unatt+'</span></div>' +
+      '<div class="sp-stat"><div class="dot" style="border:1.5px solid #ccc;background:#fff"></div><span>'+unseen+'</span></div>';
+  });
+  // update q circles for all
+  Q_DATA.forEach(function(q) { updateQCircle(q.n); });
+}
+
+function toggleSpSec(si) {
+  var pal = document.getElementById('sppal'+si);
+  var arrow = document.getElementById('sp-arrow'+si);
+  if(!pal) return;
+  if(pal.style.display === 'none') {
+    pal.style.display = '';
+    if(arrow) arrow.textContent = '∧';
+  } else {
+    pal.style.display = 'none';
+    if(arrow) arrow.textContent = '∨';
+  }
+}
+
+// ══════════════════════════════════════════
+// BOOKMARK / STAR
+// ══════════════════════════════════════════
+function toggleBookmark(qn, e) {
+  e.stopPropagation();
+  var btn = document.getElementById('qibookmark'+qn);
+  if(!btn) return;
+  btn.classList.toggle('bookmark-on');
+}
+function toggleStar(qn, e) {
+  e.stopPropagation();
+  marked[String(qn)] = !marked[String(qn)];
+  var btn = document.getElementById('qistar'+qn);
+  if(btn) { btn.classList.toggle('star-on', marked[String(qn)]); btn.textContent = marked[String(qn)] ? '★' : '☆'; }
+  updateQCircle(qn);
+  refreshPalette();
+}
+
+// ══════════════════════════════════════════
+// PANEL
+// ══════════════════════════════════════════
+function openPanel() {
+  document.getElementById('side-overlay').style.display = 'block';
+  document.getElementById('side-panel').classList.add('open');
+  refreshPalette();
+}
+function closePanel() {
+  document.getElementById('side-overlay').style.display = 'none';
+  document.getElementById('side-panel').classList.remove('open');
+}
+function spTab(i) {
+  document.querySelectorAll('.sp-tab').forEach(function(b,idx){ b.classList.toggle('active',idx===i); });
+}
+
+// ══════════════════════════════════════════
+// SUBMIT
+// ══════════════════════════════════════════
+function openSubmitModal() {
+  var att=0, mrk=0;
+  Object.keys(answers).forEach(function(k){ if(answers[k]!==-1) att++; if(marked[k]) mrk++; });
+  document.getElementById('modal-attempted').textContent    = att;
+  document.getElementById('modal-unattempted').textContent  = TOTAL - att;
+  document.getElementById('modal-marked').textContent       = mrk;
+  document.getElementById('modal-timer').textContent        = document.getElementById('hdr-timer').textContent;
+  document.getElementById('submit-modal').classList.add('show');
+  closePanel();
+}
+function closeSubmitModal() {
+  document.getElementById('submit-modal').classList.remove('show');
+}
+function confirmSubmit() {
+  closeSubmitModal();
+  submitted = true;
+  clearInterval(timerInterval);
+  // reveal all opts in attempt mode
+  Q_DATA.forEach(function(q) { renderOpts(q.n); });
+  refreshPalette();
+  // show analysis page
+  showAnalysis();
+}
+
+function normCdf(z) {
+  // Abramowitz-Stegun approximation of the standard normal CDF.
+  var t = 1/(1+0.2316419*Math.abs(z));
+  var d = 0.3989423*Math.exp(-z*z/2);
+  var p = d*t*(0.3193815+t*(-0.3565638+t*(1.781478+t*(-1.821256+t*1.330274))));
+  return z>0 ? 1-p : p;
+}
+
+function renderRank(score, maxScore) {
+  var card = document.getElementById('ana-rank-card');
+  var A = ANALYSIS || {};
+  var attempts = A.attempts || 0;
+  var maxMarks = A.maxMarks || maxScore || 0;
+  var topper   = A.topperMarks || 0;
+  var avg      = A.avgMarks;
+  // Nothing useful to estimate from → hide the card entirely.
+  if(!attempts && (avg===undefined||avg===null) && !topper) { card.style.display='none'; return; }
+  // Approximate the score distribution as a normal curve.
+  if(avg===undefined||avg===null) avg = topper ? topper*0.45 : maxMarks*0.35;
+  var std = (topper && topper>avg) ? (topper-avg)/3 : Math.max(1,(maxMarks||1)*0.15);
+  if(std<=0) std = Math.max(1,(maxMarks||1)*0.15);
+  var z = (score-avg)/std;
+  var pct = normCdf(z)*100;
+  if(topper && score>=topper) pct = 99.9;
+  pct = Math.max(0.1, Math.min(99.9, pct));
+  document.getElementById('ana-percentile').textContent = pct.toFixed(1) + ' %ile';
+  if(attempts) {
+    var rank = Math.max(1, Math.round((1-pct/100)*attempts));
+    if(topper && score>=topper) rank = 1;
+    document.getElementById('ana-rank').textContent = '#' + rank.toLocaleString();
+    document.getElementById('ana-attempts').textContent = attempts.toLocaleString();
+  } else {
+    document.getElementById('ana-rank').textContent = '-';
+    document.getElementById('ana-attempts').textContent = '-';
+  }
+  var meta = [];
+  if(topper) meta.push('Topper: ' + (topper%1===0?topper:topper.toFixed(1)) + ' / ' + maxMarks);
+  if(A.avgMarks!==undefined && A.avgMarks!==null) meta.push('Avg: ' + (A.avgMarks%1===0?A.avgMarks:A.avgMarks.toFixed(1)));
+  if(A.cutoff) meta.push('Cutoff: ' + A.cutoff);
+  meta.push('Estimated from Testbook attempt data — actual rank may vary.');
+  document.getElementById('ana-rank-meta').innerHTML = meta.join(' &nbsp;•&nbsp; ');
+  card.style.display = 'block';
+}
+
+function showAnalysis() {
+  var totalCorrect=0, totalWrong=0, totalSkip=0;
+  var totalScore=0, maxScore=0;
+  Q_DATA.forEach(function(q) {
+    var ans = answers[String(q.n)];
+    var pos = Q_MAP[String(q.n)].pos || 1;
+    var neg = Q_MAP[String(q.n)].neg || 0;
+    maxScore += pos;
+    if(ans === -1) { totalSkip++; }
+    else if(ans === q.cidx) { totalCorrect++; totalScore += pos; }
+    else { totalWrong++; totalScore -= neg; }
+  });
+  var attempted = totalCorrect + totalWrong;
+  var accuracy = attempted > 0 ? Math.round((totalCorrect / attempted) * 100) : 0;
+
+  document.getElementById('ana-score').textContent = totalScore % 1 === 0 ? totalScore : totalScore.toFixed(2);
+  document.getElementById('ana-max').textContent = maxScore % 1 === 0 ? maxScore : maxScore.toFixed(2);
+  document.getElementById('ana-accuracy').textContent = accuracy + ' %';
+  document.getElementById('ana-attempted').textContent = attempted + '/' + TOTAL;
+  document.getElementById('ana-correct-count').textContent = totalCorrect;
+  document.getElementById('ana-wrong-count').textContent = totalWrong;
+
+  // Estimated rank & percentile (only when Testbook attempt stats exist)
+  renderRank(totalScore, maxScore);
+
+  // Question analysis grid
+  document.getElementById('ana-grid').innerHTML =
+    '<div class="analysis-grid-item ag-correct"><div class="analysis-grid-val">' + totalCorrect + '</div><div class="analysis-grid-label">Correct</div></div>' +
+    '<div class="analysis-grid-item ag-wrong"><div class="analysis-grid-val">' + totalWrong + '</div><div class="analysis-grid-label">Incorrect</div></div>' +
+    '<div class="analysis-grid-item ag-skip"><div class="analysis-grid-val">' + totalSkip + '</div><div class="analysis-grid-label">Unattempted</div></div>' +
+    '<div class="analysis-grid-item ag-total"><div class="analysis-grid-val">' + TOTAL + '</div><div class="analysis-grid-label">Total Questions</div></div>';
+
+  // Section-wise breakdown
+  var secHtml = '';
+  SEC_NAMES.forEach(function(name, si) {
+    var qns = SEC_QNUMS[si];
+    var sc=0, wc=0, sk=0, secScore=0, secMax=0;
+    qns.forEach(function(qn) {
+      var ans = answers[String(qn)];
+      var pos = Q_MAP[String(qn)].pos || 1;
+      var neg = Q_MAP[String(qn)].neg || 0;
+      secMax += pos;
+      if(ans === -1) sk++;
+      else if(ans === Q_MAP[String(qn)].correct) { sc++; secScore += pos; }
+      else { wc++; secScore -= neg; }
+    });
+    var pct = secMax > 0 ? Math.round(Math.max(0, secScore) / secMax * 100) : 0;
+    secHtml += '<div class="analysis-bar-row">' +
+      '<span class="analysis-bar-label">' + name + '</span>' +
+      '<div class="analysis-bar-track"><div class="analysis-bar-fill" style="width:' + pct + '%;background:' + (pct >= 50 ? '#4caf50' : '#f44336') + '"></div></div>' +
+      '<span class="analysis-bar-val">' + (secScore % 1 === 0 ? secScore : secScore.toFixed(1)) + '/' + secMax + '</span>' +
+      '</div>';
+  });
+  document.getElementById('ana-sections').innerHTML = secHtml;
+
+  switchMode('analysis');
+}
+
+// ══════════════════════════════════════════
+// MODE SWITCH
+// ══════════════════════════════════════════
+function switchMode(mode) {
+  curMode = mode;
+  var isAttempt = mode === 'attempt';
+  var isView = mode === 'view';
+  var isAnalysis = mode === 'analysis';
+  document.getElementById('hdr-attempt').style.display = isAttempt ? 'flex' : 'none';
+  document.getElementById('hdr-view').style.display    = isView ? 'flex' : 'none';
+  document.getElementById('mode-attempt').style.display = isAttempt ? 'block' : 'none';
+  document.getElementById('mode-view').style.display    = isView ? 'block' : 'none';
+  document.getElementById('mode-analysis').style.display = isAnalysis ? 'block' : 'none';
+  document.getElementById('attempt-bar').style.display  = isAttempt ? 'flex' : 'none';
+  document.getElementById('sol-bar').style.display      = isView ? 'flex' : 'none';
+  document.getElementById('sec-tabs').style.display     = isAnalysis ? 'none' : 'flex';
+  if(isView) {
+    // rebuild view cards with current answer state
+    buildViewCards();
+    refreshSolQRow();
+    solScrollToQ(1);
+  }
+}
+
+function refreshSolQRow() {
+  Q_DATA.forEach(function(q) {
+    var btn = document.getElementById('sqbtn' + q.n);
+    if(!btn) return;
+    btn.className = 'sol-qbtn';
+    var ans = answers[String(q.n)];
+    if(ans === -1) btn.classList.add('sq-skip');
+    else if(ans === q.cidx) btn.classList.add('sq-correct');
+    else btn.classList.add('sq-wrong');
+  });
+}
+
+function solScrollToQ(n) {
+  curQ = n;
+  var card = document.getElementById('vcard' + n);
+  if(card) card.scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+function solNav(dir) {
+  var newQ = curQ + dir;
+  if(newQ < 1) newQ = 1;
+  if(newQ > TOTAL) newQ = TOTAL;
+  solScrollToQ(newQ);
+  document.getElementById('btn-prev').disabled = (newQ <= 1);
+  document.getElementById('btn-next').disabled = (newQ >= TOTAL);
+}
+
+function buildSolSecCircles() {
+  var container = document.getElementById('sol-sec-circles');
+  if(!container) return;
+  container.innerHTML = '';
+  var allBtn = document.createElement('button');
+  allBtn.className = 'sol-sec-circle sec-all sec-active';
+  allBtn.textContent = 'All';
+  allBtn.onclick = function() { filterSolSec(-1); };
+  allBtn.id = 'sol-sec-all';
+  container.appendChild(allBtn);
+  SEC_NAMES.forEach(function(name, i) {
+    var btn = document.createElement('button');
+    btn.className = 'sol-sec-circle';
+    btn.textContent = (i + 1);
+    btn.title = name;
+    btn.id = 'sol-sec-btn' + i;
+    btn.onclick = function() { filterSolSec(i); };
+    container.appendChild(btn);
+  });
+}
+
+function filterSolSec(si) {
+  solFilter = si;
+  var allBtn = document.getElementById('sol-sec-all');
+  if(allBtn) allBtn.classList.toggle('sec-active', si === -1);
+  SEC_NAMES.forEach(function(_, i) {
+    var btn = document.getElementById('sol-sec-btn' + i);
+    if(btn) btn.classList.toggle('sec-active', i === si);
+  });
+  Q_DATA.forEach(function(q) {
+    var card = document.getElementById('vcard' + q.n);
+    var qbtn = document.getElementById('sqbtn' + q.n);
+    var show = (si === -1 || q.si === si);
+    if(card) card.style.display = show ? 'block' : 'none';
+    if(qbtn) qbtn.style.display = show ? 'flex' : 'none';
+  });
+}
+
+// ══════════════════════════════════════════
+// REATTEMPT TOGGLE
+// ══════════════════════════════════════════
+function toggleReattempt() {
+  reattempt = !reattempt;
+  var track = document.getElementById('rt-track');
+  var thumb = document.getElementById('rt-thumb');
+  track.classList.toggle('off', !reattempt);
+  thumb.classList.toggle('on', reattempt);
+}
+
+// ══════════════════════════════════════════
+// TIMER
+// ══════════════════════════════════════════
+function startTimer() {
+  timerInterval = setInterval(function() {
+    if(paused) return;
+    timerSecs--;
+    if(timerSecs <= 0) { timerSecs = 0; clearInterval(timerInterval); confirmSubmit(); }
+    var h = Math.floor(timerSecs/3600);
+    var m = Math.floor((timerSecs%3600)/60);
+    var s = timerSecs%60;
+    var str = pad(h)+':'+pad(m)+':'+pad(s);
+    document.getElementById('hdr-timer').textContent = str;
+    document.getElementById('modal-timer').textContent = str;
+  }, 1000);
+}
+function pad(n){ return n<10?'0'+n:n; }
+function togglePause() {
+  paused = !paused;
+  document.getElementById('btn-pause').textContent = paused ? '▶' : '⏸';
+}
+
+// ══════════════════════════════════════════
+// OFFLINE SUPPORT
+// ══════════════════════════════════════════
+if(!navigator.onLine) {
+  document.getElementById('offline-notice').style.display = 'block';
+}
+window.addEventListener('offline', function() {
+  document.getElementById('offline-notice').style.display = 'block';
+});
+window.addEventListener('online', function() {
+  document.getElementById('offline-notice').style.display = 'none';
+});
+document.addEventListener('error', function(e) {
+  if(e.target.tagName === 'IMG' && !e.target.dataset.fixed) {
+    e.target.dataset.fixed = '1';
+    var src = e.target.getAttribute('src') || '';
+    // Fix protocol-relative URL
+    if(src.indexOf('//') === 0) {
+      e.target.src = 'https:' + src;
+      return;
+    }
+    // Show small placeholder only after fixing attempt
+    e.target.style.cssText = 'max-width:100%;min-height:40px;background:#f5f5f5;border:1px dashed #ddd;border-radius:4px';
+    e.target.alt = navigator.onLine ? 'Image failed to load' : 'Offline - image unavailable';
+  }
+}, true);
+
+// ══════════════════════════════════════════
+// INIT
+// ══════════════════════════════════════════
+buildAll();
+</script>
+</body>
+</html>

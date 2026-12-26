@@ -1,0 +1,1483 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script>MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},options:{skipHtmlTags:['script','noscript','style','textarea','pre']}};</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<title>PYST 21: SSC MTS 2024 - Numerical and Mathematical Ability (Held On: 17 Oct, 2024 - Shift 1)</title>
+<style>
+/* ── RESET ── */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Sans',sans-serif;
+  background:#f5f5f5;color:#1a1a1a;font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+
+/* ════════════════════════════════════
+   ATTEMPT MODE — BLACK HEADER (exact)
+   ════════════════════════════════════ */
+#hdr-attempt{
+  display:flex;align-items:center;justify-content:space-between;
+  background:#1a1a2e;color:#fff;
+  height:56px;padding:0 14px;
+  position:sticky;top:0;z-index:600;
+  box-shadow:0 2px 6px rgba(0,0,0,.4)
+}
+.hdr-left{display:flex;align-items:center;gap:10px}
+.hdr-pause{
+  width:34px;height:34px;border-radius:50%;
+  border:2px solid #fff;background:transparent;
+  color:#fff;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  font-size:14px;flex-shrink:0
+}
+.hdr-timer{font-size:20px;font-weight:700;letter-spacing:.5px;color:#fff}
+.hdr-testname{font-size:13px;color:#ccc;max-width:200px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hdr-hamburger{
+  width:34px;height:34px;background:transparent;
+  border:none;color:#fff;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px
+}
+.hdr-hamburger span{width:22px;height:2px;background:#fff;border-radius:2px;display:block}
+
+/* ════════════════════════════════════
+   VIEW MODE — WHITE HEADER
+   ════════════════════════════════════ */
+#hdr-view{
+  display:none;
+  align-items:center;
+  background:#1a1a2e;color:#fff;
+  height:56px;padding:0 14px;gap:12px;
+  position:sticky;top:0;z-index:600;
+  box-shadow:0 2px 6px rgba(0,0,0,.3)
+}
+.hdr-back{background:transparent;border:none;color:#fff;
+  font-size:22px;cursor:pointer;padding:4px 6px}
+.hdr-vtitle{font-size:15px;font-weight:600;color:#fff;flex:1;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hdr-lang-icon{
+  width:34px;height:34px;border-radius:4px;
+  background:rgba(255,255,255,.15);
+  display:flex;align-items:center;justify-content:center;
+  font-size:12px;font-weight:700;color:#fff;cursor:pointer
+}
+.hdr-hamburger2{
+  width:34px;height:34px;background:transparent;
+  border:none;color:#fff;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px
+}
+.hdr-hamburger2 span{width:22px;height:2px;background:#fff;border-radius:2px;display:block}
+
+/* ════════════════════════════════════
+   SECTION TABS (both modes)
+   ════════════════════════════════════ */
+.sec-tabs{
+  background:#fff;
+  border-bottom:1px solid #e0e0e0;
+  display:flex;overflow-x:auto;
+  position:sticky;top:56px;z-index:500;
+  scrollbar-width:none
+}
+.sec-tabs::-webkit-scrollbar{display:none}
+.stab{
+  padding:0 18px;height:48px;
+  border:none;background:transparent;
+  font-size:14px;font-weight:500;color:#666;
+  cursor:pointer;white-space:nowrap;
+  border-bottom:3px solid transparent;
+  margin-bottom:-1px;transition:color .15s
+}
+.stab.active{color:#1a1a2e;border-bottom-color:#1a1a2e;font-weight:700}
+.stab:hover{color:#1a1a2e}
+
+/* ════════════════════════════════════
+   ATTEMPT MODE LAYOUT — single column
+   ════════════════════════════════════ */
+#mode-attempt{display:block}
+#mode-view{display:none}
+.attempt-body{max-width:780px;margin:0 auto;padding:12px 12px 80px}
+
+/* ── per-question header row (Q number + time + marks + icons) ── */
+.qrow-hdr{
+  display:flex;align-items:center;gap:8px;
+  padding:10px 0 6px;
+  border-bottom:1px solid #ebebeb;
+  margin-bottom:0
+}
+.qnum-circle{
+  width:32px;height:32px;border-radius:50%;
+  background:#bbb;color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  font-size:13px;font-weight:700;flex-shrink:0;
+  transition:background .2s
+}
+.qnum-circle.attempted{background:#2196f3}
+.qnum-circle.marked{background:#ff9800}
+.qnum-circle.correct{background:#4caf50}
+.qnum-circle.wrong{background:#f44336}
+.qtimer{display:flex;align-items:center;gap:4px;font-size:12px;color:#888}
+.qtimer svg{opacity:.6}
+.badge-pos{
+  background:#e8f5e9;color:#388e3c;
+  font-size:12px;font-weight:700;
+  padding:2px 8px;border-radius:4px;border:1px solid #c8e6c9
+}
+.badge-neg{
+  background:#fce4ec;color:#c62828;
+  font-size:12px;font-weight:700;
+  padding:2px 8px;border-radius:4px;border:1px solid #f8bbd0
+}
+.qicons{margin-left:auto;display:flex;align-items:center;gap:14px}
+.qicon-btn{background:none;border:none;cursor:pointer;color:#aaa;
+  display:flex;align-items:center;font-size:18px;padding:2px}
+.qicon-btn.star-on{color:#f59e0b}
+.qicon-btn.bookmark-on{color:#2196f3}
+
+/* ── question card (attempt) ── */
+.qcard-attempt{
+  background:#fff;
+  border-radius:0;
+  margin-bottom:0;
+  padding-bottom:14px;
+  border-bottom:6px solid #f5f5f5;
+  display:none
+}
+.qcard-attempt.active-card{
+  display:block
+}
+.qcard-body-a{padding:14px 0 0}
+.qtext{font-size:15px;line-height:1.9;word-break:break-word;color:#1a1a1a}
+.qtext img{max-width:100%;height:auto;display:block;margin:8px 0;border-radius:4px}
+.passage{
+  background:#fff8e1;border-left:3px solid #fbc02d;
+  padding:10px 12px;margin-bottom:12px;
+  border-radius:0 4px 4px 0;font-size:14px;line-height:1.8
+}
+.passage img{max-width:100%;height:auto}
+
+/* ── options (attempt) ── */
+.opts-wrap{margin-top:14px;display:flex;flex-direction:column;gap:0}
+.opt-a{
+  display:flex;align-items:center;
+  padding:13px 14px;
+  border:1px solid #e0e0e0;
+  border-radius:6px;
+  margin-bottom:8px;
+  cursor:pointer;
+  background:#fff;
+  transition:border-color .12s,background .12s;
+  position:relative
+}
+.opt-a:hover{border-color:#aaa}
+.opt-num{
+  font-size:13px;color:#888;font-style:italic;
+  margin-right:12px;min-width:18px;flex-shrink:0
+}
+.opt-body-a{flex:1;font-size:15px;line-height:1.7;word-break:break-word}
+.opt-body-a img{max-width:100%;height:auto}
+
+/* selected (blue border + light blue bg) */
+.opt-a.sel{
+  border-color:#2196f3;
+  background:#e3f2fd
+}
+/* after submit — correct */
+.opt-a.reveal-correct{
+  border-color:#4caf50;background:#e8f5e9
+}
+/* after submit — user wrong */
+.opt-a.reveal-wrong{
+  border-color:#f44336;background:#fce4ec
+}
+.opt-a .opt-icon{
+  margin-left:10px;flex-shrink:0;
+  font-size:18px
+}
+
+/* ── bottom 3-button bar (attempt) ── */
+.bottom-bar{
+  position:fixed;bottom:0;left:0;right:0;
+  background:#fff;
+  border-top:1px solid #e0e0e0;
+  display:flex;align-items:center;gap:0;
+  padding:8px 12px;z-index:550;
+  box-shadow:0 -2px 8px rgba(0,0,0,.07)
+}
+.btn-mark-next{
+  flex:1;padding:11px 4px;
+  border:1.5px solid #888;border-radius:6px;
+  background:#fff;color:#333;
+  font-size:13px;font-weight:600;cursor:pointer;
+  margin-right:8px
+}
+.btn-clear{
+  flex:1;padding:11px 4px;
+  border:1.5px solid #888;border-radius:6px;
+  background:#fff;color:#333;
+  font-size:13px;font-weight:600;cursor:pointer;
+  margin-right:8px
+}
+.btn-save-next{
+  flex:1;padding:11px 4px;
+  border:none;border-radius:6px;
+  background:#4a6cf7;color:#fff;
+  font-size:13px;font-weight:600;cursor:pointer
+}
+
+/* ════════════════════════════════════
+   SIDE PANEL (hamburger drawer)
+   ════════════════════════════════════ */
+#side-overlay{
+  display:none;position:fixed;inset:0;
+  background:rgba(0,0,0,.45);z-index:700
+}
+#side-panel{
+  position:fixed;top:0;right:0;bottom:0;width:320px;
+  background:#fff;z-index:800;
+  transform:translateX(100%);transition:transform .25s ease;
+  display:flex;flex-direction:column;overflow:hidden
+}
+#side-panel.open{transform:translateX(0)}
+.sp-tabs{
+  display:flex;border-bottom:2px solid #f0f0f0;flex-shrink:0
+}
+.sp-tab{
+  flex:1;padding:14px;border:none;background:transparent;
+  font-size:14px;font-weight:600;cursor:pointer;color:#888;
+  border-bottom:3px solid transparent;margin-bottom:-2px
+}
+.sp-tab.active{color:#1a1a2e;border-bottom-color:#1a1a2e}
+.sp-body{flex:1;overflow-y:auto;padding:0}
+.sp-body::-webkit-scrollbar{width:4px}
+.sp-body::-webkit-scrollbar-thumb{background:#ddd}
+.sp-instructions{
+  display:flex;align-items:center;gap:8px;
+  padding:12px 16px;border-bottom:1px solid #f0f0f0;
+  cursor:pointer;font-size:14px;color:#555
+}
+/* legend */
+.sp-legend{
+  display:flex;flex-wrap:wrap;gap:12px;
+  padding:12px 16px;border-bottom:1px solid #f0f0f0
+}
+.leg-item{display:flex;align-items:center;gap:7px;font-size:12px;color:#555}
+.leg-dot{
+  width:20px;height:20px;border-radius:50%;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  font-size:10px
+}
+.leg-star{background:transparent;font-size:18px;color:#f44336}
+.leg-grey{background:#bbb}
+.leg-blue{background:#2196f3}
+.leg-white{background:#fff;border:1.5px solid #ccc}
+/* section block */
+.sp-sec-block{border-bottom:1px solid #f0f0f0}
+.sp-sec-hdr{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:12px 16px;cursor:pointer;font-weight:700;font-size:14px
+}
+.sp-sec-stats{
+  display:flex;align-items:center;gap:12px;
+  padding:4px 16px 10px;font-size:13px
+}
+.sp-stat{display:flex;align-items:center;gap:5px}
+.sp-stat .dot{width:14px;height:14px;border-radius:50%;flex-shrink:0}
+.sp-pal{
+  display:flex;flex-wrap:wrap;gap:8px;
+  padding:4px 16px 14px
+}
+.pal-btn{
+  width:38px;height:38px;border-radius:50%;
+  border:1.5px solid #ccc;background:#fff;
+  font-size:13px;font-weight:600;color:#555;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;
+  transition:all .15s;flex-shrink:0
+}
+.pal-btn:hover{border-color:#2196f3;color:#2196f3}
+.pal-btn.p-attempted{background:#2196f3;border-color:#2196f3;color:#fff}
+.pal-btn.p-marked{background:#ff9800;border-color:#ff9800;color:#fff}
+.pal-btn.p-correct{background:#4caf50;border-color:#4caf50;color:#fff}
+.pal-btn.p-wrong{background:#f44336;border-color:#f44336;color:#fff}
+.pal-btn.p-current{box-shadow:0 0 0 3px rgba(33,150,243,.4)}
+/* submit btn */
+.sp-submit{
+  flex-shrink:0;padding:14px 16px;
+  border-top:1px solid #e0e0e0
+}
+.sp-submit-btn{
+  width:100%;padding:13px;
+  background:#78909c;color:#fff;
+  border:none;border-radius:6px;
+  font-size:15px;font-weight:700;letter-spacing:.5px;
+  cursor:pointer;text-transform:uppercase
+}
+.sp-submit-btn:hover{background:#546e7a}
+
+/* submit confirm modal */
+#submit-modal{
+  display:none;position:fixed;inset:0;
+  background:rgba(0,0,0,.5);z-index:900;
+  align-items:center;justify-content:center
+}
+#submit-modal.show{display:flex}
+.modal-box{
+  background:#fff;border-radius:12px;
+  padding:24px;width:320px;max-width:90vw
+}
+.modal-row{display:flex;justify-content:space-between;
+  padding:10px 0;border-bottom:1px solid #f0f0f0;font-size:14px}
+.modal-row:last-of-type{border-bottom:none}
+.modal-label{color:#555}
+.modal-val{font-weight:700;color:#333}
+.modal-timer{color:#2196f3;font-weight:700}
+.modal-q{font-weight:700;font-size:15px;margin:16px 0 14px;text-align:center}
+.modal-btns{display:flex;gap:10px;margin-top:4px}
+.modal-yes{
+  flex:1;padding:12px;border:none;border-radius:6px;
+  background:#4a6cf7;color:#fff;font-size:14px;font-weight:700;cursor:pointer
+}
+.modal-no{
+  flex:1;padding:12px;border:none;border-radius:6px;
+  background:#90a4ae;color:#fff;font-size:14px;font-weight:700;cursor:pointer
+}
+
+/* ════════════════════════════════════
+   VIEW / SOLUTIONS MODE
+   ════════════════════════════════════ */
+.view-body{padding:0}
+/* top Q-number filter row */
+.sol-qrow{
+  background:#fff;
+  border-bottom:1px solid #e0e0e0;
+  display:flex;overflow-x:auto;gap:8px;
+  padding:10px 12px;
+  position:sticky;top:104px;z-index:490;
+  scrollbar-width:none
+}
+.sol-qrow::-webkit-scrollbar{display:none}
+.sol-qbtn{
+  width:34px;height:34px;border-radius:50%;flex-shrink:0;
+  border:1.5px solid #ccc;background:#f5f5f5;
+  font-size:12px;font-weight:600;color:#555;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  transition:all .15s
+}
+.sol-qbtn.sq-correct{background:#4caf50;border-color:#4caf50;color:#fff}
+.sol-qbtn.sq-wrong{background:#f44336;border-color:#f44336;color:#fff}
+.sol-qbtn.sq-skip{background:#bbb;border-color:#bbb;color:#fff}
+/* solution question card */
+.sol-card{
+  background:#fff;
+  border-bottom:6px solid #f5f5f5
+}
+.sol-card-hdr{
+  display:flex;align-items:center;gap:8px;
+  padding:12px 14px 8px;border-bottom:1px solid #f0f0f0
+}
+.sol-card-body{padding:12px 14px}
+/* option in solution view */
+.opt-sol{
+  display:flex;align-items:center;
+  padding:12px 14px;
+  border:1px solid #e8e8e8;border-radius:6px;
+  margin-bottom:8px;background:#fff;position:relative
+}
+.opt-sol.sol-correct{
+  border-color:#4caf50;background:#f1f8e9
+}
+.opt-sol.sol-wrong-sel{
+  border-color:#f44336;background:#fce4ec
+}
+.your-answer-badge{
+  display:inline-block;
+  background:#2196f3;color:#fff;
+  font-size:10px;font-weight:700;letter-spacing:.3px;
+  padding:3px 8px;border-radius:10px;
+  margin-left:8px;text-transform:uppercase;flex-shrink:0
+}
+.status-badge{
+  display:inline-block;font-size:12px;font-weight:700;
+  padding:3px 10px;border-radius:4px;border:1px solid transparent;
+  margin-right:6px
+}
+.status-skip{background:#eceff1;color:#546e7a;border-color:#cfd8dc}
+.status-ok{background:#e8f5e9;color:#388e3c;border-color:#c8e6c9}
+.status-err{background:#fce4ec;color:#c62828;border-color:#f8bbd0}
+.opt-sol-num{font-size:13px;color:#888;font-style:italic;
+  margin-right:12px;min-width:18px;flex-shrink:0}
+.opt-sol-body{flex:1;font-size:15px;line-height:1.7;word-break:break-word}
+.opt-sol-body img{max-width:100%;height:auto}
+.opt-sol-icon{
+  margin-left:10px;flex-shrink:0;
+  display:flex;align-items:center;gap:4px
+}
+/* "Correct Answers Is: X" bar */
+.correct-bar{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:10px 14px;font-size:13px;font-weight:600;color:#333;
+  border-top:1px solid #e8e8e8
+}
+.correct-pct{color:#888;font-weight:400}
+/* SOLUTION section */
+.solution-section{padding:12px 14px 4px}
+.sol-heading{
+  font-size:13px;font-weight:700;
+  letter-spacing:.5px;color:#333;
+  text-transform:uppercase;margin-bottom:10px
+}
+.sol-text{font-size:14px;line-height:1.9;word-break:break-word}
+.sol-text img{max-width:100%;height:auto;display:block;margin:8px 0}
+/* bottom bar solutions */
+.sol-bottom-bar{
+  position:fixed;bottom:0;left:0;right:0;
+  background:#fff;border-top:1px solid #e0e0e0;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:8px 14px;z-index:550;gap:10px;
+  box-shadow:0 -2px 6px rgba(0,0,0,.07)
+}
+.sol-reattempt{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:500;color:#333}
+.toggle-wrap{position:relative;width:44px;height:24px;cursor:pointer}
+.toggle-track{
+  width:44px;height:24px;border-radius:12px;
+  background:#4a6cf7;transition:background .2s
+}
+.toggle-track.off{background:#ccc}
+.toggle-thumb{
+  position:absolute;top:3px;left:3px;
+  width:18px;height:18px;border-radius:50%;
+  background:#fff;transition:left .2s;
+  box-shadow:0 1px 3px rgba(0,0,0,.3)
+}
+.toggle-track:not(.off) + .toggle-thumb,
+.toggle-thumb.on{left:23px}
+.sol-nav{display:flex;gap:8px}
+.sol-nav-btn{
+  width:42px;height:42px;border-radius:50%;
+  background:#4a6cf7;border:none;color:#fff;
+  font-size:18px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center
+}
+.sol-nav-btn:disabled{background:#ccc;cursor:default}
+
+/* ── section filter in solutions header ── */
+.sol-sec-dropdown{
+  font-size:13px;color:#4a6cf7;font-weight:600;
+  display:flex;align-items:center;gap:4px;cursor:pointer;
+  padding:4px 0
+}
+
+/* ════════════════════════════════════
+   ANALYSIS / RESULTS PAGE
+   ════════════════════════════════════ */
+#mode-analysis{display:none}
+.analysis-body{max-width:600px;margin:0 auto;padding:16px 14px 80px}
+.analysis-header{
+  background:linear-gradient(135deg,#1a1a2e 0%,#16213e 100%);
+  color:#fff;border-radius:12px;padding:20px;margin-bottom:16px;
+  text-align:center
+}
+.analysis-title{font-size:18px;font-weight:700;margin-bottom:4px}
+.analysis-subtitle{font-size:13px;color:#aaa;margin-bottom:16px}
+.analysis-score-big{font-size:42px;font-weight:800;color:#4a6cf7}
+.analysis-score-max{font-size:16px;color:#aaa;font-weight:400}
+.analysis-stats-row{
+  display:flex;justify-content:space-around;
+  margin-top:18px;padding-top:16px;
+  border-top:1px solid rgba(255,255,255,.15)
+}
+.analysis-stat{text-align:center}
+.analysis-stat-val{font-size:22px;font-weight:700}
+.analysis-stat-label{font-size:11px;color:#aaa;margin-top:2px}
+.analysis-card{
+  background:#fff;border-radius:10px;
+  padding:16px;margin-bottom:12px;
+  box-shadow:0 1px 4px rgba(0,0,0,.08)
+}
+.analysis-card-title{font-size:14px;font-weight:700;color:#333;margin-bottom:12px}
+.rank-row{display:flex;justify-content:space-around;gap:10px}
+.rank-box{flex:1;text-align:center;background:#f4f6ff;border:1px solid #e2e8ff;
+  border-radius:10px;padding:12px 6px}
+.rank-val{font-size:22px;font-weight:800;color:#4a6cf7}
+.rank-label{font-size:11px;color:#888;margin-top:3px}
+.rank-meta{font-size:11.5px;color:#999;margin-top:10px;line-height:1.5}
+.analysis-bar-row{
+  display:flex;align-items:center;gap:10px;margin-bottom:10px
+}
+.analysis-bar-label{font-size:13px;color:#555;min-width:80px}
+.analysis-bar-track{flex:1;height:8px;background:#eee;border-radius:4px;overflow:hidden}
+.analysis-bar-fill{height:100%;border-radius:4px;transition:width .5s}
+.analysis-bar-val{font-size:13px;font-weight:600;min-width:30px;text-align:right}
+.analysis-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.analysis-grid-item{
+  background:#f8f9fa;border-radius:8px;padding:12px;text-align:center
+}
+.analysis-grid-val{font-size:20px;font-weight:700}
+.analysis-grid-label{font-size:11px;color:#888;margin-top:2px}
+.analysis-grid-item.ag-correct .analysis-grid-val{color:#4caf50}
+.analysis-grid-item.ag-wrong .analysis-grid-val{color:#f44336}
+.analysis-grid-item.ag-skip .analysis-grid-val{color:#ff9800}
+.analysis-grid-item.ag-total .analysis-grid-val{color:#2196f3}
+.btn-view-solutions{
+  width:100%;padding:14px;border:none;border-radius:8px;
+  background:#4a6cf7;color:#fff;font-size:15px;font-weight:700;
+  cursor:pointer;margin-top:16px;letter-spacing:.3px
+}
+.btn-view-solutions:hover{background:#3d5ce0}
+
+/* section filter circles (solutions view) */
+.sol-sec-circles{
+  display:flex;gap:6px;align-items:center;padding:2px 0
+}
+.sol-sec-circle{
+  width:28px;height:28px;border-radius:50%;
+  border:2px solid #ccc;background:transparent;
+  font-size:11px;font-weight:700;color:#aaa;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;
+  transition:all .15s
+}
+.sol-sec-circle.sec-active{border-color:#4a6cf7;color:#4a6cf7;background:rgba(74,108,247,.1)}
+.sol-sec-circle.sec-all{font-size:9px;min-width:32px;border-radius:12px;padding:0 6px}
+
+/* offline notice */
+.offline-notice{
+  background:#fff3cd;color:#856404;border-bottom:1px solid #ffc107;
+  padding:6px 14px;font-size:12px;text-align:center;
+  display:none
+}
+
+/* ── responsive ── */
+@media(min-width:780px){
+  .attempt-body{padding:12px 20px 80px}
+  .bottom-bar{padding:8px 20px}
+}
+</style>
+</head>
+<body>
+
+<div class="offline-notice" id="offline-notice">
+  ⚠ Offline Mode — Images won't load. Everything else works normally.
+</div>
+
+<!-- ════════ ATTEMPT MODE HEADER ════════ -->
+<header id="hdr-attempt">
+  <div class="hdr-left">
+    <button class="hdr-pause" id="btn-pause" onclick="togglePause()">⏸</button>
+    <div>
+      <div class="hdr-timer" id="hdr-timer">25:00:00</div>
+      <div class="hdr-testname">PYST 21: SSC MTS 2024 - Numerical and Mathematical Ability (Held On: 17 Oct, 2024 - Shift 1)</div>
+    </div>
+  </div>
+  <button class="hdr-hamburger" onclick="openPanel()">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<!-- ════════ VIEW MODE HEADER ════════ -->
+<header id="hdr-view">
+  <button class="hdr-back" onclick="switchMode('attempt')">‹</button>
+  <div>
+    <div class="hdr-vtitle">PYST 21: SSC MTS 2024 - Numerical and Mathematical Ability (Held On: 17 Oct, 2024 - Shift 1)</div>
+    <div class="sol-sec-circles" id="sol-sec-circles"></div>
+  </div>
+  <div class="hdr-lang-icon">E अ</div>
+  <button class="hdr-hamburger2" onclick="openPanel()">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<!-- ════════ SECTION TABS ════════ -->
+<nav class="sec-tabs" id="sec-tabs"></nav>
+
+<!-- ════════ ATTEMPT MODE ════════ -->
+<div id="mode-attempt">
+  <div class="attempt-body" id="attempt-body"></div>
+</div>
+
+<!-- ════════ VIEW / SOLUTIONS MODE ════════ -->
+<div id="mode-view">
+  <div class="sol-qrow" id="sol-qrow"></div>
+  <div class="view-body" id="view-body"></div>
+</div>
+
+<!-- ════════ ANALYSIS / RESULTS PAGE ════════ -->
+<div id="mode-analysis">
+  <header id="hdr-analysis" style="display:flex;align-items:center;background:#1a1a2e;color:#fff;height:56px;padding:0 14px;gap:12px;box-shadow:0 2px 6px rgba(0,0,0,.3)">
+    <button class="hdr-back" onclick="switchMode('attempt')">&#8249;</button>
+    <div class="hdr-vtitle">PYST 21: SSC MTS 2024 - Numerical and Mathematical Ability (Held On: 17 Oct, 2024 - Shift 1)</div>
+  </header>
+  <div class="analysis-body">
+    <div class="analysis-header">
+      <div class="analysis-title">PYST 21: SSC MTS 2024 - Numerical and Mathematical Ability (Held On: 17 Oct, 2024 - Shift 1)</div>
+      <div class="analysis-subtitle">QUICK SUMMARY</div>
+      <div class="analysis-score-big"><span id="ana-score">0</span><span class="analysis-score-max"> / <span id="ana-max">0</span></span></div>
+      <div class="analysis-stats-row">
+        <div class="analysis-stat">
+          <div class="analysis-stat-val" id="ana-accuracy">0%</div>
+          <div class="analysis-stat-label">Accuracy</div>
+        </div>
+        <div class="analysis-stat">
+          <div class="analysis-stat-val" id="ana-attempted">0</div>
+          <div class="analysis-stat-label">Qs. Attempted</div>
+        </div>
+        <div class="analysis-stat">
+          <div class="analysis-stat-val" style="color:#4caf50" id="ana-correct-count">0</div>
+          <div class="analysis-stat-label">Correct</div>
+        </div>
+        <div class="analysis-stat">
+          <div class="analysis-stat-val" style="color:#f44336" id="ana-wrong-count">0</div>
+          <div class="analysis-stat-label">Incorrect</div>
+        </div>
+      </div>
+    </div>
+    <!-- Rank / percentile — shown only when Testbook attempt stats are present -->
+    <div class="analysis-card" id="ana-rank-card" style="display:none">
+      <div class="analysis-card-title">Rank &amp; Percentile <span style="font-size:11px;color:#999;font-weight:400">(estimated)</span></div>
+      <div class="rank-row">
+        <div class="rank-box">
+          <div class="rank-val" id="ana-rank">-</div>
+          <div class="rank-label">Est. Rank</div>
+        </div>
+        <div class="rank-box">
+          <div class="rank-val" id="ana-percentile">-</div>
+          <div class="rank-label">Percentile</div>
+        </div>
+        <div class="rank-box">
+          <div class="rank-val" id="ana-attempts">-</div>
+          <div class="rank-label">Total Attempts</div>
+        </div>
+      </div>
+      <div class="rank-meta" id="ana-rank-meta"></div>
+    </div>
+    <div class="analysis-card">
+      <div class="analysis-card-title">Question Analysis</div>
+      <div class="analysis-grid" id="ana-grid"></div>
+    </div>
+    <div class="analysis-card">
+      <div class="analysis-card-title">Section-wise Performance</div>
+      <div id="ana-sections"></div>
+    </div>
+    <button class="btn-view-solutions" onclick="switchMode('view')">Solutions &#8594;</button>
+  </div>
+</div>
+
+<!-- ════════ ATTEMPT BOTTOM BAR ════════ -->
+<div class="bottom-bar" id="attempt-bar">
+  <button class="btn-mark-next" onclick="prevQ()" id="btn-prevq" style="flex:0.6">&#8592; Prev</button>
+  <button class="btn-mark-next" onclick="markAndNext()">Mark &amp; Next</button>
+  <button class="btn-clear" onclick="clearCurrent()">Clear</button>
+  <button class="btn-save-next" onclick="saveAndNext()">Save &amp; Next</button>
+</div>
+
+<!-- ════════ SOLUTIONS BOTTOM BAR ════════ -->
+<div class="sol-bottom-bar" id="sol-bar" style="display:none">
+  <div class="sol-reattempt">
+    <div class="toggle-wrap" onclick="toggleReattempt()">
+      <div class="toggle-track" id="rt-track"></div>
+      <div class="toggle-thumb" id="rt-thumb"></div>
+    </div>
+    Reattempt Mode
+  </div>
+  <div class="sol-nav">
+    <button class="sol-nav-btn" id="btn-prev" onclick="solNav(-1)">←</button>
+    <button class="sol-nav-btn" id="btn-next" onclick="solNav(1)">→</button>
+  </div>
+</div>
+
+<!-- ════════ SIDE PANEL ════════ -->
+<div id="side-overlay" onclick="closePanel()"></div>
+<div id="side-panel">
+  <div class="sp-tabs">
+    <button class="sp-tab active" onclick="spTab(0)">Grid View</button>
+    <button class="sp-tab" onclick="spTab(1)">List View</button>
+  </div>
+  <div class="sp-body" id="sp-body">
+    <div class="sp-instructions">
+      <span style="font-size:18px;color:#555">ℹ</span>
+      <span>View Instructions</span>
+    </div>
+    <div class="sp-legend">
+      <div class="leg-item"><span class="leg-dot leg-star">★</span> Marked for Review</div>
+      <div class="leg-item"><div class="leg-dot leg-grey"></div> Unattempted</div>
+      <div class="leg-item"><div class="leg-dot leg-blue"></div> Attempted</div>
+      <div class="leg-item"><div class="leg-dot leg-white"></div> Unseen</div>
+    </div>
+    <div id="sp-sections"></div>
+  </div>
+  <div class="sp-submit">
+    <button class="sp-submit-btn" onclick="openSubmitModal()">Submit Test</button>
+  </div>
+</div>
+
+<!-- ════════ SUBMIT CONFIRM MODAL ════════ -->
+<div id="submit-modal">
+  <div class="modal-box">
+    <div class="modal-row">
+      <span class="modal-label">Time Left</span>
+      <span class="modal-val modal-timer" id="modal-timer">25:00:00</span>
+    </div>
+    <div class="modal-row">
+      <span class="modal-label">Attempted</span>
+      <span class="modal-val" id="modal-attempted">0</span>
+    </div>
+    <div class="modal-row">
+      <span class="modal-label">Unattempted</span>
+      <span class="modal-val" id="modal-unattempted">20</span>
+    </div>
+    <div class="modal-row">
+      <span class="modal-label">Marked</span>
+      <span class="modal-val" id="modal-marked">0</span>
+    </div>
+    <div class="modal-q">Are you sure you want to submit the test?</div>
+    <div class="modal-btns">
+      <button class="modal-yes" onclick="confirmSubmit()">Yes</button>
+      <button class="modal-no" onclick="closeSubmitModal()">No</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════════════════
+// DATA
+// ══════════════════════════════════════════
+var Q_MAP      = {"1": {"correct": 0, "pos": 1, "neg": 0, "si": 0}, "2": {"correct": 2, "pos": 1, "neg": 0, "si": 0}, "3": {"correct": 1, "pos": 1, "neg": 0, "si": 0}, "4": {"correct": 2, "pos": 1, "neg": 0, "si": 0}, "5": {"correct": 3, "pos": 1, "neg": 0, "si": 0}, "6": {"correct": 3, "pos": 1, "neg": 0, "si": 0}, "7": {"correct": 0, "pos": 1, "neg": 0, "si": 0}, "8": {"correct": 3, "pos": 1, "neg": 0, "si": 0}, "9": {"correct": 3, "pos": 1, "neg": 0, "si": 0}, "10": {"correct": 0, "pos": 1, "neg": 0, "si": 0}, "11": {"correct": 1, "pos": 1, "neg": 0, "si": 0}, "12": {"correct": 1, "pos": 1, "neg": 0, "si": 0}, "13": {"correct": 0, "pos": 1, "neg": 0, "si": 0}, "14": {"correct": 1, "pos": 1, "neg": 0, "si": 0}, "15": {"correct": 2, "pos": 1, "neg": 0, "si": 0}, "16": {"correct": 0, "pos": 1, "neg": 0, "si": 0}, "17": {"correct": 1, "pos": 1, "neg": 0, "si": 0}, "18": {"correct": 2, "pos": 1, "neg": 0, "si": 0}, "19": {"correct": 2, "pos": 1, "neg": 0, "si": 0}, "20": {"correct": 0, "pos": 1, "neg": 0, "si": 0}};
+var Q_DATA     = [{"n": 1, "si": 0, "text": "A batsman scored the following runs in the last 5 innings. Find his score in the 4th innings if the average score is 43. Innings Score (in runs)<br />\n1st - 92<br />\n2nd - 53<br />\n3rd - 35<br />\n4th - X<br />\n5th - 27", "comp": "", "opts": ["8", "4", "12", "10"], "cidx": 0, "sol": "<p><strong>Formula Used:</strong></p>\n\n<p>Average score = (Total score in all innings) / (Number of innings)</p>\n\n<p><strong>Calculation:</strong></p>\n\n<p>Let X be the score in the 4th innings.</p>\n\n<p>Total score in all innings = 92 + 53 + 35 + X + 27</p>\n\n<p>Number of innings = 5</p>\n\n<p>Average score = 43</p>\n\n<p>So, we have:</p>\n\n<p>43 = (92 + 53 + 35 + X + 27) / 5</p>\n\n<p>&rArr; 43 &times; 5 = 92 + 53 + 35 + X + 27</p>\n\n<p>&rArr; 215 = 207 + X</p>\n\n<p>&rArr; X = 215 - 207</p>\n\n<p>&rArr; X = 8</p>\n\n<p><strong>The score in the 4th innings is 8.</strong></p>\n", "pos": 0, "neg": 0}, {"n": 2, "si": 0, "text": "A man&#39;s average driving speed for 9 hours is 88 km/hr. During the first five hours of his journey, he drove at 74 km/hr, and last two hours he drove at 82 km/hr. What was his average speed (in km/hr) for the sixth and the seventh hour?", "comp": "", "opts": ["92", "120", "129", "101"], "cidx": 2, "sol": "<span style='display: flex;gap: 6px;align-items: center;'><img height='26px' src='//cdn.testbook.com/resources/lms_creative_elements/shortcut-trick-image.png' width='26px' /> <u style='font-size: 21px; font-weight: 700; display: inline !important;'>Shortcut Trick</u></span>\n<p>Overall <strong>average speed</strong> for 9 hr = 88 km/hr.</p>\n<p>Net deviation for first 5 hr = 5 \u00d7 (74 \u2212 88) = \u221270 km.</p>\n<p>Net deviation for last 2 hr = 2 \u00d7 (82 \u2212 88) = \u221212 km.</p>\n<p>Total deficit = \u221270 \u2212 12 = \u221282 km.</p>\n<p>The 6th and 7th hr must compensate for this deficit: 88 + (82 \u00f7 2) = 129 km/hr.</p>\n<p><strong>\u2234 The correct answer is 129 km/hr.</strong></p>\n\n<p><span style='display: flex;gap: 6px;align-items: center;'><img height='26px' src='//cdn.testbook.com/resources/lms_creative_elements/alternate-methord-image.png' width='26px' /><strong><span style='vertical-align: middle;font-size: 21px;'><u>Alternate Method</u></span></strong></span></p>\n<p><strong>Given:</strong></p>\n<p>Total <strong>time</strong> = 9 hr, Total <strong>average speed</strong> = 88 km/hr.</p>\n<p><strong>Time segment 1</strong> = 5 hr, <strong>Speed</strong> = 74 km/hr.</p>\n<p><strong>Time segment 3</strong> = 2 hr, <strong>Speed</strong> = 82 km/hr.</p>\n<p><strong>Formula:</strong> <strong>Total Distance</strong> = <strong>Average Speed</strong> \u00d7 <strong>Total Time</strong></p>\n<div style=\"text-align: left;\"><img src=\"https://cdn.testbook.com/tb_solImg_501b535e.png/1784057477.png\" style=\"max-width: 100%; height: auto;\"></div>\n<p>\u21d2 <strong>Total Distance</strong> = 88 \u00d7 9 = 792 km</p>\n<p>\u21d2 <strong>Distance</strong> in first 5 hr = 74 \u00d7 5 = 370 km</p>\n<p>\u21d2 <strong>Distance</strong> in last 2 hr = 82 \u00d7 2 = 164 km</p>\n<p>\u21d2 <strong>Sum</strong> of known distances = 370 + 164 = 534 km</p>\n<p>\u21d2 <strong>Remaining distance</strong> (6th + 7th hr) = 792 \u2212 534 = 258 km</p>\n<p>\u21d2 <strong>Average speed</strong> for 6th and 7th hr = 258 \u00f7 2 = 129 km/hr</p>\n<p><strong>\u2234 The correct answer is 129 km/hr.</strong></p>\n\n<p><span style='display: flex;gap: 6px;align-items: center;'><img height='26px' src='//cdn.testbook.com/resources/lms_creative_elements/additional-information-image.png' width='26px' /><strong><span style='vertical-align: middle;font-size: 21px;'><u>Additional Information</u></span></strong></span></p>\n<p style='margin:8px 0 2px 0;font-weight:700;color:#222222;'>Average Speed for Equal Time Intervals</p>\n<p style='margin:0 0 8px 0;color:#444444;'>When time intervals are equal, the <strong>Average Speed</strong> is the <strong>Arithmetic Mean</strong> of the individual speeds: V<sub>avg</sub> = (v<sub>1</sub> + v<sub>2</sub> + ... + v<sub>n</sub>) \u00f7 n.</p>\n<p style='margin:8px 0 2px 0;font-weight:700;color:#222222;'>Average Speed for Equal Distances</p>\n<p style='margin:0 0 8px 0;color:#444444;'>If two equal distances are covered at speeds 'a' and 'b', the <strong>Average Speed</strong> is the <strong>Harmonic Mean</strong>: 2ab \u00f7 (a + b).</p>\n<p style='margin:8px 0 2px 0;font-weight:700;color:#222222;'>Weighted Average Method</p>\n<p style='margin:0 0 8px 0;color:#444444;'>The overall average speed can be calculated using the <strong>weighted average</strong> formula: V<sub>avg</sub> = (n<sub>1</sub>v<sub>1</sub> + n<sub>2</sub>v<sub>2</sub> + ...) \u00f7 (n<sub>1</sub> + n<sub>2</sub> + ...), where n represents the time spent at each speed.</p>", "pos": 0, "neg": 0}, {"n": 3, "si": 0, "text": "Find the simple interest (in \u20b9) on \u20b92500 as a sum borrowed at 8% per year rate of interest for 2 years.", "comp": "", "opts": ["340", "400", "440", "360"], "cidx": 1, "sol": "<p><strong>Given:</strong></p>\n\n<p>Principal (P) = \u20b92500</p>\n\n<p>Rate of Interest (R) = 8% per year</p>\n\n<p>Time (T) = 2 years</p>\n\n<p><strong>Formula Used:</strong></p>\n\n<p>Simple Interest (SI) = (P &times; R &times; T) / 100</p>\n\n<p><strong>Calculation:</strong></p>\n\n<p>SI = (\u20b92500 &times; 8 &times; 2) / 100</p>\n\n<p>&rArr; SI = \u20b9400</p>\n\n<p><strong>The simple interest on \u20b92500 at an 8% per year rate of interest for 2 years is \u20b9400.</strong></p>\n", "pos": 0, "neg": 0}, {"n": 4, "si": 0, "text": "Pure ghee costs \u20b9100 per kg. After adulterating it with vegetable oil costing \u20b950 per kg, a shopkeeper sells the mixture at the rate of \u20b996 per kg, thereby making a profit of 20%. In what ratio does he mix the two?", "comp": "", "opts": ["4 : 1", "1 : 2", "3 : 2", "3 : 1"], "cidx": 2, "sol": "<p><strong>Given:</strong></p>\n\n<p>Cost price of pure ghee = \u20b9100 per kg</p>\n\n<p>Cost price of vegetable oil = \u20b950 per kg</p>\n\n<p>Selling price of the mixture = \u20b996 per kg</p>\n\n<p>Profit percentage = 20%</p>\n\n<p><span style=\"font-weight: bolder;\">Calculations:</span></p>\n\n<p>Let:&nbsp;Quantity of pure ghee = x&nbsp;kg</p>\n\n<p>Quantity of vegetable oil = y&nbsp;kg</p>\n\n<p>Cost of x&nbsp;kg ghee = 100x</p>\n\n<p>Cost of y&nbsp;kg oil = 50y</p>\n\n<p>Total Cost Price (CP) = 100x + 50y</p>\n\n<p>Total Quantity = x + y&nbsp;kg</p>\n\n<p>Selling Price per kg = \u20b996</p>\n\n<p>Total Selling Price (SP) = 96(x + y)</p>\n\n<p>SP = CP + 20% of CP</p>\n\n<p>SP = 1.20 &times; CP</p>\n\n<p>96(x + y) = 1.20 (100x + 50y)</p>\n\n<p>96x + 96y = 120x + 60y</p>\n\n<p>96y - 60y = 120x - 96x</p>\n\n<p>36y = 24x</p>\n\n<p><span class=\"math-tex\">\\(\\frac{x}{y} = \\frac{36}{24} = \\frac{3}{2}\\)</span></p>\n\n<p><strong>The ratio in which he mixes pure ghee and vegetable oil is 3:2.</strong></p>\n", "pos": 0, "neg": 0}, {"n": 5, "si": 0, "text": "Three candidates contested an election and received 1234, 8448 and 20180 votes, respectively. What percentage of the total votes did the winning candidate get? (Rounded off to 2 decimal places)", "comp": "", "opts": ["55.26%&nbsp;", "48.25%&nbsp;", "58.25%&nbsp;", "<p>67.58%</p>\n"], "cidx": 3, "sol": "<p><strong>Given:</strong></p>\n\n<p>Votes received by candidate 1 = 1234</p>\n\n<p>Votes received by candidate 2 = 8448</p>\n\n<p>Votes received by candidate 3 = 20180</p>\n\n<p><strong>Formula Used:</strong></p>\n\n<p>Percentage of total votes = (Votes received by the winning candidate / Total votes) &times; 100</p>\n\n<p><strong>Calculation:</strong></p>\n\n<p>Total votes = 1234 + 8448 + 20180</p>\n\n<p>Total votes = 29862</p>\n\n<p>Votes received by the winning candidate = 20180</p>\n\n<p>Percentage of total votes = (20180 / 29862) &times; 100</p>\n\n<p>Percentage of total votes = 0.6758 &times; 100</p>\n\n<p>Percentage of total votes = 67.58%</p>\n\n<p><strong>The percentage of total votes the winning candidate got is 67.58%.</strong></p>\n", "pos": 0, "neg": 0}, {"n": 6, "si": 0, "text": "<p data-sourcepos=\"1:1-1:59\">Study the given table and answer the question that follows.</p>\n\n<p data-sourcepos=\"3:1-3:128\">The given table shows the data regarding population and literacy/illiteracy rate among the population in three different Cities.</p>\n\n<div class=\"horizontal-scroll-wrapper\">\n<div class=\"table-block-component\"><response-element ng-version=\"0.0.0-PLACEHOLDER\"><table-block _nghost-ng-c3969243753=\"\" class=\"ng-star-inserted\">\n<div _ngcontent-ng-c3969243753=\"\" class=\"table-block\">\n<div _ngcontent-ng-c3969243753=\"\" class=\"table-content not-end-of-paragraph\" not-end-of-paragraph=\"\">\n<table data-sourcepos=\"5:1-9:119\" style=\"width:400px;\">\n\t<tbody>\n\t\t<tr data-sourcepos=\"5:1-5:212\">\n\t\t\t<th data-sourcepos=\"5:0-5:6\">Cities</th>\n\t\t\t<th data-sourcepos=\"5:8-5:67\"><span class=\"citation-0\">Respective ratio between number of males and females</span></th>\n\t\t\t<th data-sourcepos=\"5:69-5:137\"><span class=\"citation-0\">Percentage of literates (Males and females) out of total population</span></th>\n\t\t\t<th data-sourcepos=\"5:139-5:211\"><span class=\"citation-0 citation-end-0\">Number of illiterates (Males and females) out of total population<source-footnote _nghost-ng-c2773262678=\"\" ng-version=\"0.0.0-PLACEHOLDER\"></source-footnote></span></th>\n\t\t</tr>\n\t\t<tr data-sourcepos=\"7:1-7:119\">\n\t\t\t<td data-sourcepos=\"7:0-7:6\">X</td>\n\t\t\t<td data-sourcepos=\"7:8-7:59\">7:9</td>\n\t\t\t<td data-sourcepos=\"7:61-7:112\">78</td>\n\t\t\t<td data-sourcepos=\"7:114-7:118\">2560</td>\n\t\t</tr>\n\t\t<tr data-sourcepos=\"8:1-8:119\">\n\t\t\t<td data-sourcepos=\"8:0-8:6\">Y</td>\n\t\t\t<td data-sourcepos=\"8:8-8:59\">3:7</td>\n\t\t\t<td data-sourcepos=\"8:61-8:112\">83</td>\n\t\t\t<td data-sourcepos=\"8:114-8:118\">2780</td>\n\t\t</tr>\n\t\t<tr data-sourcepos=\"9:1-9:119\">\n\t\t\t<td data-sourcepos=\"9:0-9:6\">Z</td>\n\t\t\t<td data-sourcepos=\"9:8-9:59\">5:2</td>\n\t\t\t<td data-sourcepos=\"9:61-9:112\">92</td>\n\t\t\t<td data-sourcepos=\"9:114-9:118\">3540</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</div>\n<sources-carousel-inline _nghost-ng-c3558853786=\"\" ng-version=\"0.0.0-PLACEHOLDER\"><sources-carousel _ngcontent-ng-c3558853786=\"\" _nghost-ng-c3417911051=\"\" class=\"ng-tns-c3417911051-15 hide-from-message-actions ng-star-inserted\" hide-from-message-actions=\"\" id=\"sources\" style=\"display: flex; visibility: hidden;\">\n<div _ngcontent-ng-c3417911051=\"\" class=\"container ng-tns-c3417911051-15 hide\" jslog=\"220997;BardVeMetadataKey:[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,[1,null,1]]\">\n<div _ngcontent-ng-c3417911051=\"\" class=\"carousel-container ng-tns-c3417911051-15\">\n<div _ngcontent-ng-c3417911051=\"\" class=\"carousel-content ng-tns-c3417911051-15\">\n<div _ngcontent-ng-c3417911051=\"\" class=\"sources-carousel-source ng-tns-c3417911051-15 ng-star-inserted hide\" data-test-id=\"sources-carousel-source\">&nbsp;</div>\n</div>\n</div>\n</div>\n</sources-carousel></sources-carousel-inline></div>\n</table-block></response-element></div>\n</div>\n\n<p data-sourcepos=\"11:1-11:121\">The number of illiterates in village Y is what percentage less than that in village Z? (Rounded off to 2 decimal places.)</p>\n", "comp": "", "opts": ["20.36%", "18.27%", "23.25%", "21.47%"], "cidx": 3, "sol": "<p><strong>Given:</strong></p>\n\n<p>Number of illiterates in village Y = 2780</p>\n\n<p>Number of illiterates in village Z = 3540</p>\n\n<p><strong>Calculations:</strong></p>\n\n<p>Difference in the number of illiterates between village Z and village Y:</p>\n\n<p>Difference = 3540 - 2780 = 760</p>\n\n<p>Percentage by which the number of illiterates in village Y is less than that in village Z:</p>\n\n<p>Percentage less = <span class=\"math-tex\">\\(\\left( \\frac{\\text{Difference}}{\\text{Number of illiterates in Z}} \\right) \u00d7 100\\)</span></p>\n\n<p>Percentage less = <span class=\"math-tex\">\\(\\left( \\frac{760}{3540} \\right) \u00d7 100\\)</span></p>\n\n<p>Percentage less = <span class=\"math-tex\">\\(\\frac{76}{354} \u00d7 100\\)</span></p>\n\n<p>Percentage less = <span class=\"math-tex\">\\(\\frac{38}{177} \u00d7 100\\)</span></p>\n\n<p>Percentage less &asymp;&nbsp;0.2146892655 &times;&nbsp;100</p>\n\n<p>Percentage less &asymp; 21.4689%&nbsp;&asymp; 21.47 \\%$</p>\n\n<p><strong>The number of illiterates in village Y is approximately 21.47% less than that in village Z.</strong></p>\n", "pos": 0, "neg": 0}, {"n": 7, "si": 0, "text": "Find the simple interest (in \u20b9) on \u20b92000 as a sum borrowed at 6% per year rate of interest for 5 years.", "comp": "", "opts": ["600", "560", "640", "540"], "cidx": 0, "sol": "<p><strong>Given:</strong></p>\n\n<p>Principal (P) = \u20b92000</p>\n\n<p>Rate of Interest (R) = 6% per year</p>\n\n<p>Time (T) = 5 years</p>\n\n<p><strong>Formula Used:</strong></p>\n\n<p>Simple Interest (SI) = (P &times; R &times; T) / 100</p>\n\n<p><strong>Calculation:</strong></p>\n\n<p>SI = (\u20b92000 &times; 6 &times; 5) / 100</p>\n\n<p>&rArr; SI = \u20b9600</p>\n\n<p><strong>The simple interest is \u20b9600.</strong></p>\n", "pos": 0, "neg": 0}, {"n": 8, "si": 0, "text": "The ratio of the perpendicular height and the slant height of a right circular cone is given as 4 : 5 and the volume of the cone is given as 12,936 cm&sup3;. Find the radius (in cm) of the base of the given cone. (Use <span class=\"math-tex\">\\(\\pi = \\frac{22}{7}\\)</span>.)", "comp": "", "opts": ["28", "35", "24", "21"], "cidx": 3, "sol": "<p><strong>Given:</strong></p>\n\n<p>Ratio of perpendicular height (h) and slant height (l) = 4 : 5</p>\n\n<p>Volume (V) = 12936 cm<sup>3</sup></p>\n\n<p><strong>Formula Used:</strong></p>\n\n<p>l<sup>2</sup> = r<sup>2</sup> + h<sup>2</sup></p>\n\n<p>V = <span class=\"math-tex\">\\(\\frac{1}{3}\\pi r^2 h\\)</span></p>\n\n<p><strong>Calculation:</strong></p>\n\n<p>Let h = 4x and l = 5x</p>\n\n<p>l<sup>2</sup> = r<sup>2</sup> + h<sup>2</sup></p>\n\n<p>&rArr; (5x)<sup>2</sup> = r<sup>2</sup> + (4x)<sup>2</sup></p>\n\n<p>&rArr; 25x<sup>2</sup> = r<sup>2</sup> + 16x<sup>2</sup></p>\n\n<p>&rArr; r<sup>2</sup> = 25x<sup>2</sup> - 16x<sup>2</sup></p>\n\n<p>&rArr; r<sup>2</sup> = 9x<sup>2</sup></p>\n\n<p>&rArr; r = 3x</p>\n\n<p>V = <span class=\"math-tex\">\\(\\frac{1}{3}\\pi r^2 h\\)</span></p>\n\n<p>&rArr; 12936 = <span class=\"math-tex\">\\(\\frac{1}{3} \\times \\frac{22}{7} \\times (3x)^2 \\times 4x\\)</span></p>\n\n<p>&rArr; 12936 = <span class=\"math-tex\">\\(\\frac{1}{3} \\times \\frac{22}{7} \\times 9x^2 \\times 4x\\)</span></p>\n\n<p>&rArr; 12936 = <span class=\"math-tex\">\\(\\frac{264}{7} x^3\\)</span></p>\n\n<p>&rArr; x<sup>3</sup> = <span class=\"math-tex\">\\(\\frac{12936 \\times 7}{264}\\)</span></p>\n\n<p>&rArr; x<sup>3</sup> = <span class=\"math-tex\">\\(\\frac{90552}{264}\\)</span></p>\n\n<p>&rArr; x<sup>3</sup> = 343</p>\n\n<p>&rArr; x = <span class=\"math-tex\">\\(\\sqrt[3]{343}\\)</span></p>\n\n<p>&rArr; x = 7</p>\n\n<p>r = 3x</p>\n\n<p>&rArr; r = 3 &times; 7</p>\n\n<p>&rArr; r = 21</p>\n\n<p><strong>The radius of the base of the cone is 21 cm.</strong></p>\n", "pos": 0, "neg": 0}, {"n": 9, "si": 0, "text": "<p>Which of the following options is equal to the radius of the new sphere, if three spheres of radii 5cm, 3cm and 4cm are melted into form a new sphere?</p>\n", "comp": "", "opts": ["5 cm", "8 cm", "6.5 cm", "6 cm"], "cidx": 3, "sol": "<p><strong>Given:</strong></p>\n\n<p>r<sub>1</sub>&nbsp;= 5 cm, r<sub>2</sub>&nbsp;= 3 cm, r<sub>3&nbsp;</sub>= 4 cm</p>\n\n<p><strong>Formula Used:</strong></p>\n\n<p>Volume of a sphere = 4/3&nbsp;&pi;r<sup>3</sup></p>\n\n<p><strong>Calcualtion:</strong></p>\n\n<p>Sum of the volumes of three spheres&nbsp;</p>\n\n<p>&rArr;&nbsp;<span style=\"\">4/3 &pi;(r<sub>1</sub>)<sup>3</sup>&nbsp;+&nbsp;4/3 &pi;(r<sub>2</sub>)<sup>3</sup>&nbsp;+&nbsp;4/3 &pi;(r<sub>3</sub>)<sup>3</sup></span></p>\n\n<p><span style=\"\">&rArr; 4/3 &pi; [(r<sub>1</sub>)<sup>3</sup>&nbsp;+ (r<sub>2</sub>)<sup>3</sup>&nbsp;+ (r<sub>3</sub>)<sup>3</sup>]</span></p>\n\n<p><span style=\"\">&rArr; 4/3 &pi;[5<sup>3</sup>&nbsp;+ 3<sup>3</sup>&nbsp;+ 4<sup>3</sup>]</span></p>\n\n<p><span style=\"\">&rArr; 4/3 &pi; [125 + 27 + 64]</span></p>\n\n<p><span style=\"\">&rArr; 4/3 &pi; (216)</span></p>\n\n<p><span style=\"\">&rArr; 4/3 &pi; (6)<sup>3</sup></span></p>\n\n<p><span style=\"\">Let R be the radius of new sphere, so</span></p>\n\n<p><span style=\"\">&rArr; 4/3 &pi; (6)<sup>3</sup>&nbsp;=&nbsp;4/3 &pi; (R)<sup>3</sup></span></p>\n\n<p><span style=\"\">&rArr; R<sup>3</sup>&nbsp;= (6)<sup>3</sup></span></p>\n\n<p><span style=\"\">&rArr; R = 6 cm</span></p>\n\n<p><strong><span style=\"\">Hence, the correct answer is 6 cm.</span></strong></p>\n", "pos": 0, "neg": 0}, {"n": 10, "si": 0, "text": "A cone of radius 16 cm and height 12 cm is cut, parallel to the base, at some height closer to the top. If the ratio of the heights of the solids is 1\u2236 3, then the ratio of the total surface areas of the two solids formed is approximately given by:", "comp": "", "opts": ["9 : 143", "1 : 8", "2 : 15", "7 : 180"], "cidx": 0, "sol": "<p><strong>Given:</strong></p>\n\n<p>Radius of the original cone (R) = 16 cm</p>\n\n<p>Height of the original cone (H) = 12 cm</p>\n\n<p>Ratio of the heights of the two solids (smaller cone : frustum) = 1 : 3</p>\n\n<p><strong>Formula Used:</strong></p>\n\n<p>Slant height of a cone (l) = <span class=\"math-tex\">\\(\\sqrt{r^2 + h^2}\\)</span></p>\n\n<p>Total surface area of a cone = <span class=\"math-tex\">\\(\u03c0 r (l + r)\\)</span></p>\n\n<p>Total surface area of a frustum = <span class=\"math-tex\">\\(\u03c0 (r_1 + r_2)l' + \u03c0 r_1^2 + \u03c0 r_2^2\\)</span>, where l&#39; is the slant height of the frustum.</p>\n\n<p><strong>Calculation:</strong></p>\n\n<p>Height of the smaller cone (h) = <span class=\"math-tex\">\\(\\frac{1}{1+3} \\times 12 = \\frac{1}{4} \\times 12 = 3\\)</span> cm</p>\n\n<p>Height of the frustum (H - h) = 12 - 3 = 9 cm</p>\n\n<p>Using similar triangles for the radii: <span class=\"math-tex\">\\(\\frac{r}{h} = \\frac{R}{H}\\)</span></p>\n\n<p>&rArr; <span class=\"math-tex\">\\(\\frac{r}{3} = \\frac{16}{12}\\)</span></p>\n\n<p>&rArr; r = <span class=\"math-tex\">\\(\\frac{16 \\times 3}{12} = 4\\)</span> cm (radius of the top of the frustum)</p>\n\n<p>Slant height of the original cone (L) = <span class=\"math-tex\">\\(\\sqrt{16^2 + 12^2} = \\sqrt{256 + 144} = \\sqrt{400} = 20\\)</span> cm</p>\n\n<p>Slant height of the smaller cone (l) = <span class=\"math-tex\">\\(\\sqrt{4^2 + 3^2} = \\sqrt{16 + 9} = \\sqrt{25} = 5\\)</span> cm</p>\n\n<p>Slant height of the frustum (l&#39;) = L - l = 20 - 5 = 15 cm</p>\n\n<p>Total surface area of the smaller cone (TSA<sub>1</sub>) = <span class=\"math-tex\">\\(\u03c0 r (l + r) = \u03c0 \\times 4 (5 + 4) = \u03c0 \\times 4 \\times 9 = 36\u03c0\\)</span> cm<sup>2</sup></p>\n\n<p>Total surface area of the frustum (TSA<sub>2</sub>) = <span class=\"math-tex\">\\(\u03c0 (r + R)l' + \u03c0 r^2 + \u03c0 R^2\\)</span></p>\n\n<p>&rArr; TSA<sub>2</sub> = <span class=\"math-tex\">\\(\u03c0 (4 + 16) \\times 15 + \u03c0 (4)^2 + \u03c0 (16)^2\\)</span></p>\n\n<p>&rArr; TSA<sub>2</sub> = <span class=\"math-tex\">\\(\u03c0 (20) \\times 15 + 16\u03c0 + 256\u03c0\\)</span></p>\n\n<p>&rArr; TSA<sub>2</sub> = <span class=\"math-tex\">\\(300\u03c0 + 16\u03c0 + 256\u03c0 = 572\u03c0\\)</span> cm<sup>2</sup></p>\n\n<p>Ratio of the total surface areas = TSA<sub>1</sub> : TSA<sub>2</sub> = 36&pi;&nbsp;: 572&pi;&nbsp;</p>\n\n<p>&rArr; Ratio = 36 : 572 =&nbsp;9 : 143</p>\n\n<p><strong>&there4; The correct answer is option 1.</strong></p>\n", "pos": 0, "neg": 0}, {"n": 11, "si": 0, "text": "The average weight of 20 boys is 60 kg. Together with 30 girls, the average weight of all boys and girls is 54 kg. What is the average weight of 30 girls in kg?", "comp": "", "opts": ["54", "50", "52", "55"], "cidx": 1, "sol": "<p><strong>Given:</strong></p>\n\n<p>Number of boys (n<sub>b</sub>) = 20</p>\n\n<p>Average weight of boys (avg<sub>b</sub>) = 60 kg</p>\n\n<p>Number of girls (n<sub>g</sub>) = 30</p>\n\n<p>Average weight of all (avg<sub>all</sub>) = 54 kg</p>\n\n<p><strong>Formula Used:</strong></p>\n\n<p>Sum of weights = Number of individuals &times; Average weight</p>\n\n<p><strong>Calculation:</strong></p>\n\n<p>Total weight of 20 boys = n<sub>b</sub> &times; avg<sub>b</sub> = 20 &times; 60 = 1200 kg</p>\n\n<p>Total number of boys and girls = n<sub>b</sub> + n<sub>g</sub> = 20 + 30 = 50</p>\n\n<p>Total weight of all boys and girls = (n<sub>b</sub> + n<sub>g</sub>) &times; avg<sub>all</sub> = 50 &times; 54 = 2700 kg</p>\n\n<p>Total weight of 30 girls = Total weight of all - Total weight of boys</p>\n\n<p>&rArr; Total weight of girls = 2700 - 1200 = 1500 kg</p>\n\n<p>Average weight of 30 girls = Total weight of girls / n<sub>g</sub></p>\n\n<p>&rArr; Average weight of girls = 1500 / 30 = 50 kg</p>\n\n<p><strong>The average weight of 30 girls is 50 kg.</strong></p>\n", "pos": 0, "neg": 0}, {"n": 12, "si": 0, "text": "A student&#39;s overall grade is determined by their scores in three subjects: Mathematics, English, and Science, with weights of 40%, 30%, and 30%, respectively. If the student scores 80, 90, and 75 in these subjects, respectively, the overall grade of the student is:", "comp": "", "opts": ["82", "81.5", "82.5", "81"], "cidx": 1, "sol": "<p><strong>Given:</strong></p>\n\n<p>Mathematics score = 80</p>\n\n<p>English score = 90</p>\n\n<p>Science score = 75</p>\n\n<p>Weight of Mathematics = 40%</p>\n\n<p>Weight of English = 30%</p>\n\n<p>Weight of Science = 30%</p>\n\n<p><strong>Formula Used:</strong></p>\n\n<p>Overall grade = (Mathematics score &times; Weight of Mathematics) + (English score &times; Weight of English) + (Science score &times; Weight of Science)</p>\n\n<p><strong>Calculation:</strong></p>\n\n<p>Mathematics contribution = 80 &times; 0.4&nbsp;= 32</p>\n\n<p>English contribution = 90 &times; 0.3&nbsp;= 27</p>\n\n<p>Science contribution = 75 &times; 0.3&nbsp;= 22.5</p>\n\n<p>Overall grade = 32 + 27 + 22.5&nbsp;= 81.5</p>\n\n<p><strong>The overall grade of the student is 81.5.</strong></p>\n", "pos": 0, "neg": 0}, {"n": 13, "si": 0, "text": "By selling an article for \u20b920, a dealer makes a profit of 10%. By how much should he increase his selling price (in \u20b9, rounded off to two decimal place) so as to make a profit of 45%?", "comp": "", "opts": ["6.36", "8.36", "7.36", "9.36"], "cidx": 0, "sol": "<p><strong>Given:</strong></p>\n\n<p>Selling Price (SP<sub>1</sub>) = \u20b920</p>\n\n<p>Profit Percentage (P<sub>1</sub>%) = 10%</p>\n\n<p>Desired Profit Percentage (P<sub>2</sub>%) = 45%</p>\n\n<p><strong>Formula Used:</strong></p>\n\n<p>Cost Price (CP) = <span class=\"math-tex\">\\(\\frac{SP_1}{1 + \\frac{P_1\\%}{100}}\\)</span></p>\n\n<p>Selling Price (SP<sub>2</sub>) = CP &times; <span class=\"math-tex\">\\((1 + \\frac{P_2\\%}{100})\\)</span></p>\n\n<p>Increase in Selling Price = SP<sub>2</sub> - SP<sub>1</sub></p>\n\n<p><strong>Calculation:</strong></p>\n\n<p>CP = <span class=\"math-tex\">\\(\\frac{20}{1 + \\frac{10}{100}} = \\frac{20}{1 + 0.1} = \\frac{20}{1.1}\\)</span></p>\n\n<p>CP = \u20b9<span class=\"math-tex\">\\(\\frac{200}{11}\\)</span></p>\n\n<p>SP<sub>2</sub> = <span class=\"math-tex\">\\(\\frac{200}{11} \\times (1 + \\frac{45}{100}) = \\frac{200}{11} \\times (1 + 0.45) = \\frac{200}{11} \\times 1.45\\)</span></p>\n\n<p>SP<sub>2</sub> = \u20b9<span class=\"math-tex\">\\(\\frac{290}{11}\\)</span></p>\n\n<p>SP<sub>2</sub> &asymp; \u20b926.3636</p>\n\n<p>Increase in Selling Price = SP<sub>2</sub> - SP<sub>1</sub></p>\n\n<p>&rArr; Increase = \u20b926.3636 - \u20b920</p>\n\n<p>&rArr; Increase = \u20b96.3636</p>\n\n<p>Rounded off to two decimal places, the increase is \u20b96.36.</p>\n\n<p><strong>The dealer should increase his selling price by approximately \u20b96.36.</strong></p>\n", "pos": 0, "neg": 0}, {"n": 14, "si": 0, "text": "A shopkeeper offers two schemes, the first being a single discount of 30%, and the second being two successive discounts of 25% and 5%. What is the difference (in \u20b9) in the discounts of both the schemes if the customer did the shopping of \u20b95,000 each in both the schemes?", "comp": "", "opts": ["67.50", "62.50", "70", "65"], "cidx": 1, "sol": "<p><strong>Given:</strong></p>\n\n<p>Shopping amount = \u20b95000</p>\n\n<p>Scheme 1: Single discount = 30%</p>\n\n<p>Scheme 2: Successive discounts = 25% and 5%</p>\n\n<p><strong>Formula Used:</strong></p>\n\n<p>Discount amount = Discount percentage &times; Marked Price</p>\n\n<p>For successive discounts, the total discount is calculated as:</p>\n\n<p>Total Discount % = D<sub>1</sub>% + D<sub>2</sub>% - <span class=\"math-tex\">\\(\\frac{D_1 \\times D_2}{100}\\)</span>%</p>\n\n<p><strong>Calculation:</strong></p>\n\n<p>Discount in Scheme 1 = 30% of \u20b95000 = <span class=\"math-tex\">\\(\\frac{30}{100} \\times 5000\\)</span> = \u20b91500</p>\n\n<p>For Scheme 2, successive discounts are 25% and 5%.</p>\n\n<p>Total Discount % in Scheme 2 = 25 + 5 - <span class=\"math-tex\">\\(\\frac{25 \\times 5}{100}\\)</span>%</p>\n\n<p>&rArr; Total Discount % = 30 - <span class=\"math-tex\">\\(\\frac{125}{100}\\)</span>%</p>\n\n<p>&rArr; Total Discount % = 30 - 1.25 = 28.75%</p>\n\n<p>Discount in Scheme 2 = 28.75% of \u20b95000 = <span class=\"math-tex\">\\(\\frac{28.75}{100} \\times 5000\\)</span> = 28.75 &times; 50 = \u20b91437.50</p>\n\n<p>Difference in discounts = Discount in Scheme 1 - Discount in Scheme 2</p>\n\n<p>&rArr; Difference = \u20b91500 - \u20b91437.50 = \u20b962.50</p>\n\n<p><strong>The difference in the discounts of both the schemes is \u20b962.50.</strong></p>\n", "pos": 0, "neg": 0}, {"n": 15, "si": 0, "text": "A policeman saw a thief at a distance of 800m. When the policeman started chasing the thief, the thief started running. If the ratio of the speeds of the policeman to the thief is 3:2, then the distance travelled by the policeman to catch the thief is", "comp": "", "opts": ["1.6 km", "3.2 km", "2.4 km", "2 km"], "cidx": 2, "sol": "<span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/shortcut-trick-image.png\" width=\"26px\" /> <u style=\"font-size: 21px; font-weight: 700; display: inline !important;\">Shortcut Trick</u></span>\n<p>Since the <strong>time</strong> of the chase is constant for both the policeman and the thief, <strong>Distance</strong> is directly proportional to <strong>Speed</strong>.</p>\n<p>Ratio of Speeds (Policeman : Thief) = 3 : 2 \u21d2 Ratio of Distances = 3 : 2.</p>\n<p>Difference in distance units = 3 \u2212 2 = 1 unit.</p>\n<p>Given, 1 unit = 800 m.</p>\n<p>Total distance traveled by the policeman = 3 units = 3 \u00d7 800 m = 2400 m = 2.4 km.</p>\n<p><strong>\u2234 The correct answer is 2.4 km.</strong></p>\n\n<p><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/alternate-methord-image.png\" width=\"26px\" /><strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Alternate Method</u></span></strong></span></p>\n<p><strong>Given:</strong></p>\n<p>Initial distance between <strong>Policeman</strong> and <strong>Thief</strong> = 800 m.</p>\n<p>Ratio of speed of <strong>Policeman</strong> (V<sub>p</sub>) to <strong>Thief</strong> (V<sub>t</sub>) = 3 : 2.</p>\n\n<div style=\"text-align: left;\"><img src=\"https://cdn.testbook.com/tb_solImg_01a3469b.png/1784057379.png\" style=\"max-width: 100%; height: auto;\"></div>\n\n<p><strong>Calculations:</strong></p>\n<p>Let the speed of the <strong>policeman</strong> be 3x and the speed of the <strong>thief</strong> be 2x.</p>\n<p>\u21d2 Relative speed in same direction = 3x \u2212 2x = x.</p>\n<p>\u21d2 Time taken to catch the thief = Initial Distance \u00f7 Relative Speed</p>\n<p>\u21d2 Time (T) = 800 \u00f7 x</p>\n<p>\u21d2 Distance covered by the <strong>policeman</strong> = Speed of policeman \u00d7 Time</p>\n<p>\u21d2 Distance = 3x \u00d7 (800 \u00f7 x)</p>\n<p>\u21d2 Distance = 3 \u00d7 800 = 2400 m</p>\n<p>\u21d2 Distance in km = 2400 \u00f7 1000 = 2.4 km</p>\n<p><strong>\u2234 The correct answer is 2.4 km.</strong></p>\n\n<p><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/additional-information-image.png\" width=\"26px\" /><strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Additional Information</u></span></strong></span></p>\n<p style=\"margin:8px 0 2px 0;font-weight:700;color:#222222;\">Relative Speed Concept</p>\n<p style=\"margin:0 0 8px 0;color:#444444;\">When two objects move in the <strong>same direction</strong>, the relative speed is the difference between their speeds: (u \u2212 v).</p>\n<p style=\"margin:8px 0 2px 0;font-weight:700;color:#222222;\">Distance and Speed Relation</p>\n<p style=\"margin:0 0 8px 0;color:#444444;\">When time is constant, the ratio of distances covered is <strong>directly proportional</strong> to the ratio of speeds (D<sub>1</sub>/D<sub>2</sub> = S<sub>1</sub>/S<sub>2</sub>).</p>\n<p style=\"margin:8px 0 2px 0;font-weight:700;color:#222222;\">Unit Conversion</p>\n<p style=\"margin:0 0 8px 0;color:#444444;\">To convert <strong>meters</strong> to <strong>kilometers</strong>, divide the value by 1000 (1 km = 1000 m).</p>", "pos": 0, "neg": 0}, {"n": 16, "si": 0, "text": "Study the given bar graph and answer the question that follows.<br />\nThe given bar graph represents the average percentage marks obtained in English, Hindi and General Knowledge by students of four centres (A, B, C and D).<br />\n<img alt=\"\" src=\"https://storage.googleapis.com/tb-img/production/25/05/9-5-2025%20IMG-1295%20Nishi%20Dhariwal%20-%2850%29.png\" style=\"width: 500px; height: 286px;\" /><br />\nIf the full marks in English is 150, Hindi is 50 and General Knowledge is 200, then find the difference between the total marks of the centre A and D.", "comp": "", "opts": ["27.5", "28.25", "29.5", "25"], "cidx": 0, "sol": "<p><strong>Given:</strong></p>\n\n<p>Full marks in English = 150</p>\n\n<p>Full marks in Hindi = 50</p>\n\n<p>Full marks in General Knowledge = 200</p>\n\n<p><strong>Formula Used:</strong></p>\n\n<p>Total marks = Full marks &times; (Average percentage / 100)</p>\n\n<p>Difference in total marks = Total marks of Centre A - Total marks of Centre D</p>\n\n<p><strong>Calculation:</strong></p>\n\n<p>For Centre A:</p>\n\n<p>Marks in English for Centre A = 150 &times; (90 / 100) = 150 &times; 0.9 = 135</p>\n\n<p>Marks in Hindi for Centre A = 50 &times; (60 / 100) = 50 &times; 0.6 = 30</p>\n\n<p>Marks in General Knowledge for Centre A = 200 &times; (80 / 100) = 200 &times; 0.8 = 160</p>\n\n<p>Total marks of Centre A = 135 + 30 + 160 = 325</p>\n\n<p>For Centre D:</p>\n\n<p>Marks in English for Centre D = 150 &times; (85 / 100) = 150 &times; 0.85 = 127.5</p>\n\n<p>Marks in Hindi for Centre D = 50 &times; (90 / 100) = 50 &times; 0.9 = 45</p>\n\n<p>Marks in General Knowledge for Centre D = 200 &times; (90 / 100) = 200 &times; 0.9 = 180</p>\n\n<p>Total marks of Centre D = 127.5 + 45 + 180 = 352.5</p>\n\n<p>Difference between the total marks of Centre A and D = |Total marks of Centre A - Total marks of Centre D|</p>\n\n<p>&rArr; Difference = |325 - 352.5| = |-27.5| = 27.5</p>\n\n<p><strong>The difference between the total marks of Centre A and D is 27.5.</strong></p>\n", "pos": 0, "neg": 0}, {"n": 17, "si": 0, "text": "The ratio of prices of coffee and tea is 5 : 7 and the ratio of their quantities consumed by a family is 7 : 9. Find the ratio of expenditures on coffee and tea.", "comp": "", "opts": ["7 : 5", "5 : 9", "7 : 9", "9 : 5"], "cidx": 1, "sol": "<p><strong>Given:</strong></p>\n\n<p>Ratio of prices of coffee and tea = 5 : 7</p>\n\n<p>Ratio of quantities consumed by a family = 7 : 9</p>\n\n<p><strong>Formula Used:</strong></p>\n\n<p>Expenditure ratio = Price ratio &times; Quantity ratio</p>\n\n<p><strong>Calculation:</strong></p>\n\n<p>Let the price of coffee be 5x and the price of tea be 7x.</p>\n\n<p>Let the quantity of coffee consumed be 7y and the quantity of tea consumed be 9y.</p>\n\n<p>Expenditure on coffee = 5x &times; 7y = 35xy</p>\n\n<p>Expenditure on tea = 7x &times; 9y = 63xy</p>\n\n<p>Ratio of expenditures on coffee and tea = 35xy : 63xy</p>\n\n<p>&rArr; 35 : 63</p>\n\n<p>&rArr; 5 : 9</p>\n\n<p><strong>The ratio of expenditures on coffee and tea is 5 : 9.</strong></p>\n", "pos": 0, "neg": 0}, {"n": 18, "si": 0, "text": "A certain sum of money will be \u20b910,800 in 5 years. If simple interest is two-third of the principal, then the rate of interest p.a. is equal to:", "comp": "", "opts": ["<span class=\"math-tex\">\\(12\\frac{1}{2}\\%\\)</span>", "<span class=\"math-tex\">\\(12\\frac{2}{3}\\%\\)</span>", "<span class=\"math-tex\">\\(\\ 13\\frac{1}{3}\\%\\)</span>", "<span class=\"math-tex\">\\(\\ 13\\frac{2}{3}\\%\\)</span>"], "cidx": 2, "sol": "<p><strong>Given:</strong></p>\n\n<p>Future Value (A) = \u20b910,800</p>\n\n<p>Time (T) = 5 years</p>\n\n<p>Simple interest (SI) = 2/3 of Principal (P)</p>\n\n<p><strong>Formula Used:</strong></p>\n\n<p>Simple Interest (SI) = P &times; R &times; T / 100</p>\n\n<p>Future Value (A) = Principal (P) + Simple Interest (SI)</p>\n\n<p><strong>Calculation:</strong></p>\n\n<p>Let the Principal be P.</p>\n\n<p>Simple Interest (SI) = 2/3 &times; P</p>\n\n<p>Future Value (A) = P + SI</p>\n\n<p>&rArr; 10,800 = P + (2/3)P</p>\n\n<p>&rArr; 10,800 = (3P + 2P) / 3</p>\n\n<p>&rArr; 10,800 = 5P / 3</p>\n\n<p>&rArr; P = 6,480</p>\n\n<p>Simple Interest (SI) = 2/3 &times; 6,480 =&nbsp;4,320</p>\n\n<p>SI = P &times; R &times; T / 100</p>\n\n<p>&rArr; 4,320 = 6,480 &times; R &times; 5 / 100</p>\n\n<p>&rArr; 4,320 = 32,400R / 100</p>\n\n<p>&rArr; 4,320 = 324R</p>\n\n<p>&rArr; R = 4,320 / 324</p>\n\n<p>&rArr; R = <span class=\"math-tex\">\\(\\ 13\\frac{1}{3}\\%\\)</span></p>\n\n<p><strong>The rate of interest p.a. is <span class=\"math-tex\">\\(\\ 13\\frac{1}{3}\\%\\)</span>.</strong></p>\n", "pos": 0, "neg": 0}, {"n": 19, "si": 0, "text": "The average weight of a family of five members (in kg) whose weights are 40 kg, 49 kg, 56 kg, 72 kg and 37 kg is:", "comp": "", "opts": ["51.8", "49.8", "50.8", "52.8"], "cidx": 2, "sol": "<p><strong>Given:</strong></p>\n\n<p>Weights of the family members: 40 kg, 49 kg, 56 kg, 72 kg, 37 kg</p>\n\n<p><strong>Formula Used:</strong></p>\n\n<p>Average weight = (Sum of all weights) / (Number of family members)</p>\n\n<p><strong>Calculation:</strong></p>\n\n<p>Sum of all weights = 40 + 49 + 56 + 72 + 37</p>\n\n<p>&rArr; Sum of all weights = 254 kg</p>\n\n<p>Number of family members = 5</p>\n\n<p>Average weight = 254 / 5</p>\n\n<p>&rArr; Average weight = 50.8 kg</p>\n\n<p><strong>The average weight of the family is 50.8 kg.</strong></p>\n", "pos": 0, "neg": 0}, {"n": 20, "si": 0, "text": "The length and the breadth of the floor of a rectangular hall are 98 feet and 70 feet, respectively. If all persons in the hall are allotted equal square spaces as workstations, what will be the area of the largest such workstation that can be allotted to any user, assuming no space in the hall is left unoccupied?", "comp": "", "opts": ["196 sq. ft", "144 sq. ft", "100 sq. ft", "256 sq. ft"], "cidx": 0, "sol": "<p><strong>Given:</strong></p>\n\n<p>Length of the floor = 98 feet</p>\n\n<p>Breadth of the floor = 70 feet</p>\n\n<p><strong>Formula Used:</strong></p>\n\n<p>Area of the largest square workstation = (GCD of Length and Breadth)<sup>2</sup></p>\n\n<p><strong>Calculation:</strong></p>\n\n<p>Length = 98 feet</p>\n\n<p>Breadth = 70 feet</p>\n\n<p>GCD of 98 and 70:</p>\n\n<p>98 = 2 &times; 7 &times; 7</p>\n\n<p>70 = 2 &times; 5 &times; 7</p>\n\n<p>GCD (98, 70) = 2 &times; 7 = 14</p>\n\n<p>Area of the largest square workstation = 14<sup>2</sup></p>\n\n<p>Area = 196 sq. ft</p>\n\n<p><strong>The area of the largest workstation that can be allotted to any user is 196 sq. ft.</strong></p>\n", "pos": 0, "neg": 0}];
+var SEC_NAMES  = ["Test"];
+var SEC_QNUMS  = [[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]];
+var ANALYSIS   = {};   // attempt/rank stats from Testbook (may be empty)
+var TOTAL      = 20;
+var NUM_SECS   = SEC_NAMES.length;
+
+// State
+var answers   = {};  // qnum(str) -> optIdx or -1
+var marked    = {};  // qnum(str) -> bool
+var qTimes    = {};  // qnum(str) -> seconds spent
+var qVisited  = {};  // qnum(str) -> bool
+var submitted = false;
+var reattempt = true;
+
+var curQ   = 1;       // 1-based
+var curSec = 0;
+var curMode = 'attempt'; // 'attempt' | 'view'
+var solFilter = -1;   // -1 = all sections, else section index
+
+// timer
+var timerSecs = 90000;
+var timerInterval = null;
+var paused = false;
+var qStartTime = Date.now();
+
+// init
+Object.keys(Q_MAP).forEach(function(k){
+  answers[k] = -1;
+  marked[k]  = false;
+  qTimes[k]  = 0;
+  qVisited[k] = false;
+});
+
+// ══════════════════════════════════════════
+// BUILD DOM
+// ══════════════════════════════════════════
+function buildAll() {
+  buildSecTabs();
+  buildAttemptCards();
+  buildSidePanel();
+  buildSolQRow();
+  buildSolSecCircles();
+  buildViewCards();
+  goToQ(1);
+  startTimer();
+}
+
+function buildSecTabs() {
+  var t = document.getElementById('sec-tabs');
+  t.innerHTML = '';
+  SEC_NAMES.forEach(function(name, i) {
+    var b = document.createElement('button');
+    b.className = 'stab' + (i===0?' active':'');
+    b.textContent = name;
+    b.onclick = function(){ secTabClick(i); };
+    t.appendChild(b);
+  });
+}
+
+function buildAttemptCards() {
+  var body = document.getElementById('attempt-body');
+  body.innerHTML = '';
+  Q_DATA.forEach(function(q) {
+    var div = document.createElement('div');
+    div.className = 'qcard-attempt';
+    div.id = 'acard' + q.n;
+    div.innerHTML = buildAttemptCard(q);
+    body.appendChild(div);
+  });
+}
+
+function buildAttemptCard(q) {
+  var pos = q.pos || ''; var neg = q.neg || '';
+  var badges = '';
+  if(pos) badges += '<span class="badge-pos">+ ' + pos + '</span>';
+  if(neg) badges += '<span class="badge-neg">- ' + neg + '</span>';
+
+  var comp = q.comp ? '<div class="passage">' + q.comp + '</div>' : '';
+
+  var opts = '';
+  q.opts.forEach(function(ot, oi) {
+    opts += '<div class="opt-a" id="opta_' + q.n + '_' + oi + '" onclick="selectOpt(' + q.n + ',' + oi + ')">' +
+      '<span class="opt-num">' + (oi+1) + '.</span>' +
+      '<span class="opt-body-a">' + ot + '</span>' +
+      '<span class="opt-icon" id="oicon_' + q.n + '_' + oi + '"></span>' +
+      '</div>';
+  });
+
+  return '<div class="qrow-hdr">' +
+    '<div class="qnum-circle" id="qnc' + q.n + '">' + q.n + '</div>' +
+    '<div class="qtimer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span id="qt' + q.n + '">00:00</span></div>' +
+    badges +
+    '<div class="qicons">' +
+      '<button class="qicon-btn" id="qibookmark' + q.n + '" onclick="toggleBookmark(' + q.n + ',event)" title="Bookmark">🔖</button>' +
+      '<button class="qicon-btn" id="qistar' + q.n + '" onclick="toggleStar(' + q.n + ',event)" title="Mark">☆</button>' +
+    '</div>' +
+    '</div>' +
+    '<div class="qcard-body-a">' +
+    comp +
+    '<div class="qtext">' + q.text + '</div>' +
+    '<div class="opts-wrap">' + opts + '</div>' +
+    '</div>';
+}
+
+function buildSidePanel() {
+  var sp = document.getElementById('sp-sections');
+  sp.innerHTML = '';
+  SEC_NAMES.forEach(function(name, si) {
+    var block = document.createElement('div');
+    block.className = 'sp-sec-block';
+    block.id = 'spblock' + si;
+    block.innerHTML =
+      '<div class="sp-sec-hdr" onclick="toggleSpSec(' + si + ')">' +
+        '<span>' + name + '</span>' +
+        '<span id="sp-arrow' + si + '">∧</span>' +
+      '</div>' +
+      '<div class="sp-sec-stats" id="spstats' + si + '"></div>' +
+      '<div class="sp-pal" id="sppal' + si + '"></div>';
+    sp.appendChild(block);
+  });
+  // Build palette buttons
+  Q_DATA.forEach(function(q) {
+    var btn = document.createElement('button');
+    btn.className = 'pal-btn';
+    btn.id = 'palbtn' + q.n;
+    btn.textContent = q.n;
+    btn.onclick = function(){ goToQ(q.n); closePanel(); };
+    document.getElementById('sppal' + q.si).appendChild(btn);
+  });
+  refreshPalette();
+}
+
+function buildSolQRow() {
+  var row = document.getElementById('sol-qrow');
+  row.innerHTML = '';
+  Q_DATA.forEach(function(q) {
+    var btn = document.createElement('button');
+    btn.className = 'sol-qbtn';
+    btn.id = 'sqbtn' + q.n;
+    btn.textContent = q.n;
+    btn.onclick = function(){ solScrollToQ(q.n); };
+    row.appendChild(btn);
+  });
+}
+
+function buildViewCards() {
+  var body = document.getElementById('view-body');
+  body.innerHTML = '';
+  Q_DATA.forEach(function(q) {
+    var div = document.createElement('div');
+    div.className = 'sol-card';
+    div.id = 'vcard' + q.n;
+    div.innerHTML = buildViewCard(q);
+    body.appendChild(div);
+  });
+}
+
+function buildViewCard(q) {
+  var pos = q.pos||''; var neg = q.neg||'';
+  var badges = '';
+
+  var myAns   = answers[String(q.n)];
+  var correct = q.cidx;
+
+  // Status badge — show whether the user skipped / got it right / got it wrong
+  if(myAns === -1 || myAns === undefined) {
+    badges += '<span class="status-badge status-skip">⏭ Skipped</span>';
+  } else if(myAns === correct) {
+    badges += '<span class="status-badge status-ok">✓ Correct</span>';
+  } else {
+    badges += '<span class="status-badge status-err">✗ Incorrect</span>';
+  }
+
+  if(pos) badges += '<span class="badge-pos">+ '+pos+'</span>';
+  if(neg) badges += '<span class="badge-neg">- '+neg+'</span>';
+
+  var comp = q.comp ? '<div class="passage">'+q.comp+'</div>' : '';
+
+  var opts = '';
+  q.opts.forEach(function(ot, oi) {
+    var cls = 'opt-sol';
+    var icon = '';
+    var youLabel = '';
+    var isCorrect = (oi === correct);
+    var isMine    = (myAns !== -1 && myAns !== undefined && oi === myAns);
+
+    if(isCorrect) {
+      cls += ' sol-correct';
+      icon = '<span class="opt-sol-icon" style="color:#4caf50;font-size:18px">✓</span>';
+    }
+    if(isMine && !isCorrect) {
+      cls += ' sol-wrong-sel';
+      icon = '<span class="opt-sol-icon" style="color:#f44336;font-size:18px">✗</span>';
+    }
+    if(isMine) {
+      youLabel = '<span class="your-answer-badge">Your Answer</span>';
+    }
+
+    opts += '<div class="' + cls + '">' +
+      '<span class="opt-sol-num">' + (oi+1) + '.</span>' +
+      '<span class="opt-sol-body">' + ot + '</span>' +
+      youLabel +
+      icon +
+      '</div>';
+  });
+
+  var correctAns = correct + 1;
+  var pctHtml = '<span class="correct-pct">-- got this right</span>';
+
+  var solHtml = '';
+  if(q.sol) {
+    solHtml = '<div class="solution-section">' +
+      '<div class="sol-heading">Solution</div>' +
+      '<div class="sol-text">' + q.sol + '</div>' +
+      '</div>';
+  }
+
+  var timeSpent = qTimes[String(q.n)] || 0;
+  var ts = timeSpent < 3 ? timeSpent + 'sec' : Math.floor(timeSpent/60) ? Math.floor(timeSpent/60)+'min '+( timeSpent%60)+'sec' : timeSpent+'sec';
+
+  return '<div class="sol-card-hdr">' +
+    '<div class="qnum-circle ' + stateClass(q.n) + '" style="width:28px;height:28px;font-size:12px">' + q.n + '</div>' +
+    '<div class="qtimer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>' + ts + '</div>' +
+    badges +
+    '</div>' +
+    '<div class="sol-card-body">' +
+    comp +
+    '<div class="qtext">' + q.text + '</div>' +
+    '<div class="opts-wrap" style="margin-top:14px">' + opts + '</div>' +
+    '<div class="correct-bar"><span>Correct Answers Is: ' + correctAns + '</span>' + pctHtml + '</div>' +
+    solHtml +
+    '</div>';
+}
+
+// ══════════════════════════════════════════
+// NAVIGATION
+// ══════════════════════════════════════════
+function goToQ(n) {
+  // save time for previous question
+  if(curQ && curMode === 'attempt') {
+    qTimes[String(curQ)] += Math.round((Date.now() - qStartTime) / 1000);
+    qVisited[String(curQ)] = true;
+    // update per-question timer display
+    var ts = qTimes[String(curQ)];
+    var el = document.getElementById('qt' + curQ);
+    if(el) el.textContent = (ts >= 60 ? Math.floor(ts/60)+':'+pad(ts%60) : '00:'+pad(ts));
+  }
+  // hide previous card
+  var prevCard = document.getElementById('acard' + curQ);
+  if(prevCard) prevCard.classList.remove('active-card');
+
+  qStartTime = Date.now();
+  curQ = n;
+  qVisited[String(n)] = true;
+
+  var q = Q_DATA[n-1];
+  curSec = q.si;
+  // update sec tabs
+  document.querySelectorAll('.stab').forEach(function(b,i){
+    b.classList.toggle('active', i === curSec);
+  });
+  // show current card only
+  var card = document.getElementById('acard' + n);
+  if(card) {
+    card.classList.add('active-card');
+    window.scrollTo(0, 0);
+  }
+  refreshPalette();
+}
+
+function secTabClick(si) {
+  curSec = si;
+  document.querySelectorAll('.stab').forEach(function(b,i){
+    b.classList.toggle('active', i===si);
+  });
+  // go to first q of this section
+  if(SEC_QNUMS[si] && SEC_QNUMS[si].length) goToQ(SEC_QNUMS[si][0]);
+}
+
+function saveAndNext() {
+  // just advance
+  nextQ();
+}
+
+function markAndNext() {
+  marked[String(curQ)] = true;
+  refreshPalette();
+  updateQCircle(curQ);
+  nextQ();
+}
+
+function clearCurrent() {
+  answers[String(curQ)] = -1;
+  marked[String(curQ)] = false;
+  renderOpts(curQ);
+  updateQCircle(curQ);
+  refreshPalette();
+}
+
+function nextQ() {
+  if(curQ < TOTAL) goToQ(curQ + 1);
+}
+
+function prevQ() {
+  if(curQ > 1) goToQ(curQ - 1);
+}
+
+// ══════════════════════════════════════════
+// OPTION SELECT
+// ══════════════════════════════════════════
+function selectOpt(qn, oi) {
+  if(submitted && !reattempt) return;
+  if(submitted && reattempt) {
+    // reattempt mode: allow re-selection
+    answers[String(qn)] = oi;
+    renderOpts(qn);
+    return;
+  }
+  // toggle
+  if(answers[String(qn)] === oi) {
+    answers[String(qn)] = -1;
+  } else {
+    answers[String(qn)] = oi;
+  }
+  renderOpts(qn);
+  updateQCircle(qn);
+  refreshPalette();
+}
+
+function renderOpts(qn) {
+  var q = Q_DATA[qn-1];
+  q.opts.forEach(function(_, oi) {
+    var el = document.getElementById('opta_' + qn + '_' + oi);
+    if(!el) return;
+    el.classList.remove('sel','reveal-correct','reveal-wrong');
+    var icon = document.getElementById('oicon_' + qn + '_' + oi);
+    if(icon) icon.innerHTML = '';
+
+    if(submitted && !reattempt) {
+      if(oi === q.cidx) {
+        el.classList.add('reveal-correct');
+        if(icon) icon.innerHTML = '<span style="color:#4caf50;font-size:18px">✓</span>';
+      } else if(oi === answers[String(qn)] && answers[String(qn)] !== q.cidx) {
+        el.classList.add('reveal-wrong');
+        if(icon) icon.innerHTML = '<span style="color:#f44336">✗ <span style="color:#aaa;font-size:12px">○</span> <span style="color:#4caf50">↺</span></span>';
+      }
+    } else if(answers[String(qn)] === oi) {
+      el.classList.add('sel');
+    }
+  });
+}
+
+// ══════════════════════════════════════════
+// Q CIRCLE / PALETTE
+// ══════════════════════════════════════════
+function stateClass(qn) {
+  if(submitted) {
+    var ans = answers[String(qn)];
+    var correct = Q_MAP[String(qn)].correct;
+    if(ans === -1) return '';
+    return ans === correct ? 'correct' : 'wrong';
+  }
+  if(marked[String(qn)]) return 'marked';
+  if(answers[String(qn)] !== -1) return 'attempted';
+  return '';
+}
+
+function updateQCircle(qn) {
+  var el = document.getElementById('qnc' + qn);
+  if(!el) return;
+  el.className = 'qnum-circle ' + stateClass(qn);
+}
+
+function refreshPalette() {
+  // update palette buttons
+  Q_DATA.forEach(function(q) {
+    var btn = document.getElementById('palbtn' + q.n);
+    if(!btn) return;
+    btn.className = 'pal-btn';
+    var sc = stateClass(q.n);
+    if(sc === 'attempted') btn.classList.add('p-attempted');
+    else if(sc === 'marked') btn.classList.add('p-marked');
+    else if(sc === 'correct') btn.classList.add('p-correct');
+    else if(sc === 'wrong') btn.classList.add('p-wrong');
+    if(q.n === curQ) btn.classList.add('p-current');
+  });
+  // update section stats
+  SEC_NAMES.forEach(function(_, si) {
+    var qns = SEC_QNUMS[si];
+    var att=0, mrk=0, unatt=0, unseen=0;
+    qns.forEach(function(qn) {
+      if(marked[String(qn)]) mrk++;
+      else if(answers[String(qn)] !== -1) att++;
+      else if(!qVisited[String(qn)]) unseen++;
+      else unatt++;
+    });
+    var el = document.getElementById('spstats' + si);
+    if(el) el.innerHTML =
+      '<div class="sp-stat"><div class="dot" style="background:#f44336"></div><span style="color:#f44336">★ '+mrk+'</span></div>' +
+      '<div class="sp-stat"><div class="dot" style="background:#2196f3"></div><span>'+att+'</span></div>' +
+      '<div class="sp-stat"><div class="dot" style="background:#bbb"></div><span>'+unatt+'</span></div>' +
+      '<div class="sp-stat"><div class="dot" style="border:1.5px solid #ccc;background:#fff"></div><span>'+unseen+'</span></div>';
+  });
+  // update q circles for all
+  Q_DATA.forEach(function(q) { updateQCircle(q.n); });
+}
+
+function toggleSpSec(si) {
+  var pal = document.getElementById('sppal'+si);
+  var arrow = document.getElementById('sp-arrow'+si);
+  if(!pal) return;
+  if(pal.style.display === 'none') {
+    pal.style.display = '';
+    if(arrow) arrow.textContent = '∧';
+  } else {
+    pal.style.display = 'none';
+    if(arrow) arrow.textContent = '∨';
+  }
+}
+
+// ══════════════════════════════════════════
+// BOOKMARK / STAR
+// ══════════════════════════════════════════
+function toggleBookmark(qn, e) {
+  e.stopPropagation();
+  var btn = document.getElementById('qibookmark'+qn);
+  if(!btn) return;
+  btn.classList.toggle('bookmark-on');
+}
+function toggleStar(qn, e) {
+  e.stopPropagation();
+  marked[String(qn)] = !marked[String(qn)];
+  var btn = document.getElementById('qistar'+qn);
+  if(btn) { btn.classList.toggle('star-on', marked[String(qn)]); btn.textContent = marked[String(qn)] ? '★' : '☆'; }
+  updateQCircle(qn);
+  refreshPalette();
+}
+
+// ══════════════════════════════════════════
+// PANEL
+// ══════════════════════════════════════════
+function openPanel() {
+  document.getElementById('side-overlay').style.display = 'block';
+  document.getElementById('side-panel').classList.add('open');
+  refreshPalette();
+}
+function closePanel() {
+  document.getElementById('side-overlay').style.display = 'none';
+  document.getElementById('side-panel').classList.remove('open');
+}
+function spTab(i) {
+  document.querySelectorAll('.sp-tab').forEach(function(b,idx){ b.classList.toggle('active',idx===i); });
+}
+
+// ══════════════════════════════════════════
+// SUBMIT
+// ══════════════════════════════════════════
+function openSubmitModal() {
+  var att=0, mrk=0;
+  Object.keys(answers).forEach(function(k){ if(answers[k]!==-1) att++; if(marked[k]) mrk++; });
+  document.getElementById('modal-attempted').textContent    = att;
+  document.getElementById('modal-unattempted').textContent  = TOTAL - att;
+  document.getElementById('modal-marked').textContent       = mrk;
+  document.getElementById('modal-timer').textContent        = document.getElementById('hdr-timer').textContent;
+  document.getElementById('submit-modal').classList.add('show');
+  closePanel();
+}
+function closeSubmitModal() {
+  document.getElementById('submit-modal').classList.remove('show');
+}
+function confirmSubmit() {
+  closeSubmitModal();
+  submitted = true;
+  clearInterval(timerInterval);
+  // reveal all opts in attempt mode
+  Q_DATA.forEach(function(q) { renderOpts(q.n); });
+  refreshPalette();
+  // show analysis page
+  showAnalysis();
+}
+
+function normCdf(z) {
+  // Abramowitz-Stegun approximation of the standard normal CDF.
+  var t = 1/(1+0.2316419*Math.abs(z));
+  var d = 0.3989423*Math.exp(-z*z/2);
+  var p = d*t*(0.3193815+t*(-0.3565638+t*(1.781478+t*(-1.821256+t*1.330274))));
+  return z>0 ? 1-p : p;
+}
+
+function renderRank(score, maxScore) {
+  var card = document.getElementById('ana-rank-card');
+  var A = ANALYSIS || {};
+  var attempts = A.attempts || 0;
+  var maxMarks = A.maxMarks || maxScore || 0;
+  var topper   = A.topperMarks || 0;
+  var avg      = A.avgMarks;
+  // Nothing useful to estimate from → hide the card entirely.
+  if(!attempts && (avg===undefined||avg===null) && !topper) { card.style.display='none'; return; }
+  // Approximate the score distribution as a normal curve.
+  if(avg===undefined||avg===null) avg = topper ? topper*0.45 : maxMarks*0.35;
+  var std = (topper && topper>avg) ? (topper-avg)/3 : Math.max(1,(maxMarks||1)*0.15);
+  if(std<=0) std = Math.max(1,(maxMarks||1)*0.15);
+  var z = (score-avg)/std;
+  var pct = normCdf(z)*100;
+  if(topper && score>=topper) pct = 99.9;
+  pct = Math.max(0.1, Math.min(99.9, pct));
+  document.getElementById('ana-percentile').textContent = pct.toFixed(1) + ' %ile';
+  if(attempts) {
+    var rank = Math.max(1, Math.round((1-pct/100)*attempts));
+    if(topper && score>=topper) rank = 1;
+    document.getElementById('ana-rank').textContent = '#' + rank.toLocaleString();
+    document.getElementById('ana-attempts').textContent = attempts.toLocaleString();
+  } else {
+    document.getElementById('ana-rank').textContent = '-';
+    document.getElementById('ana-attempts').textContent = '-';
+  }
+  var meta = [];
+  if(topper) meta.push('Topper: ' + (topper%1===0?topper:topper.toFixed(1)) + ' / ' + maxMarks);
+  if(A.avgMarks!==undefined && A.avgMarks!==null) meta.push('Avg: ' + (A.avgMarks%1===0?A.avgMarks:A.avgMarks.toFixed(1)));
+  if(A.cutoff) meta.push('Cutoff: ' + A.cutoff);
+  meta.push('Estimated from Testbook attempt data — actual rank may vary.');
+  document.getElementById('ana-rank-meta').innerHTML = meta.join(' &nbsp;•&nbsp; ');
+  card.style.display = 'block';
+}
+
+function showAnalysis() {
+  var totalCorrect=0, totalWrong=0, totalSkip=0;
+  var totalScore=0, maxScore=0;
+  Q_DATA.forEach(function(q) {
+    var ans = answers[String(q.n)];
+    var pos = Q_MAP[String(q.n)].pos || 1;
+    var neg = Q_MAP[String(q.n)].neg || 0;
+    maxScore += pos;
+    if(ans === -1) { totalSkip++; }
+    else if(ans === q.cidx) { totalCorrect++; totalScore += pos; }
+    else { totalWrong++; totalScore -= neg; }
+  });
+  var attempted = totalCorrect + totalWrong;
+  var accuracy = attempted > 0 ? Math.round((totalCorrect / attempted) * 100) : 0;
+
+  document.getElementById('ana-score').textContent = totalScore % 1 === 0 ? totalScore : totalScore.toFixed(2);
+  document.getElementById('ana-max').textContent = maxScore % 1 === 0 ? maxScore : maxScore.toFixed(2);
+  document.getElementById('ana-accuracy').textContent = accuracy + ' %';
+  document.getElementById('ana-attempted').textContent = attempted + '/' + TOTAL;
+  document.getElementById('ana-correct-count').textContent = totalCorrect;
+  document.getElementById('ana-wrong-count').textContent = totalWrong;
+
+  // Estimated rank & percentile (only when Testbook attempt stats exist)
+  renderRank(totalScore, maxScore);
+
+  // Question analysis grid
+  document.getElementById('ana-grid').innerHTML =
+    '<div class="analysis-grid-item ag-correct"><div class="analysis-grid-val">' + totalCorrect + '</div><div class="analysis-grid-label">Correct</div></div>' +
+    '<div class="analysis-grid-item ag-wrong"><div class="analysis-grid-val">' + totalWrong + '</div><div class="analysis-grid-label">Incorrect</div></div>' +
+    '<div class="analysis-grid-item ag-skip"><div class="analysis-grid-val">' + totalSkip + '</div><div class="analysis-grid-label">Unattempted</div></div>' +
+    '<div class="analysis-grid-item ag-total"><div class="analysis-grid-val">' + TOTAL + '</div><div class="analysis-grid-label">Total Questions</div></div>';
+
+  // Section-wise breakdown
+  var secHtml = '';
+  SEC_NAMES.forEach(function(name, si) {
+    var qns = SEC_QNUMS[si];
+    var sc=0, wc=0, sk=0, secScore=0, secMax=0;
+    qns.forEach(function(qn) {
+      var ans = answers[String(qn)];
+      var pos = Q_MAP[String(qn)].pos || 1;
+      var neg = Q_MAP[String(qn)].neg || 0;
+      secMax += pos;
+      if(ans === -1) sk++;
+      else if(ans === Q_MAP[String(qn)].correct) { sc++; secScore += pos; }
+      else { wc++; secScore -= neg; }
+    });
+    var pct = secMax > 0 ? Math.round(Math.max(0, secScore) / secMax * 100) : 0;
+    secHtml += '<div class="analysis-bar-row">' +
+      '<span class="analysis-bar-label">' + name + '</span>' +
+      '<div class="analysis-bar-track"><div class="analysis-bar-fill" style="width:' + pct + '%;background:' + (pct >= 50 ? '#4caf50' : '#f44336') + '"></div></div>' +
+      '<span class="analysis-bar-val">' + (secScore % 1 === 0 ? secScore : secScore.toFixed(1)) + '/' + secMax + '</span>' +
+      '</div>';
+  });
+  document.getElementById('ana-sections').innerHTML = secHtml;
+
+  switchMode('analysis');
+}
+
+// ══════════════════════════════════════════
+// MODE SWITCH
+// ══════════════════════════════════════════
+function switchMode(mode) {
+  curMode = mode;
+  var isAttempt = mode === 'attempt';
+  var isView = mode === 'view';
+  var isAnalysis = mode === 'analysis';
+  document.getElementById('hdr-attempt').style.display = isAttempt ? 'flex' : 'none';
+  document.getElementById('hdr-view').style.display    = isView ? 'flex' : 'none';
+  document.getElementById('mode-attempt').style.display = isAttempt ? 'block' : 'none';
+  document.getElementById('mode-view').style.display    = isView ? 'block' : 'none';
+  document.getElementById('mode-analysis').style.display = isAnalysis ? 'block' : 'none';
+  document.getElementById('attempt-bar').style.display  = isAttempt ? 'flex' : 'none';
+  document.getElementById('sol-bar').style.display      = isView ? 'flex' : 'none';
+  document.getElementById('sec-tabs').style.display     = isAnalysis ? 'none' : 'flex';
+  if(isView) {
+    // rebuild view cards with current answer state
+    buildViewCards();
+    refreshSolQRow();
+    solScrollToQ(1);
+  }
+}
+
+function refreshSolQRow() {
+  Q_DATA.forEach(function(q) {
+    var btn = document.getElementById('sqbtn' + q.n);
+    if(!btn) return;
+    btn.className = 'sol-qbtn';
+    var ans = answers[String(q.n)];
+    if(ans === -1) btn.classList.add('sq-skip');
+    else if(ans === q.cidx) btn.classList.add('sq-correct');
+    else btn.classList.add('sq-wrong');
+  });
+}
+
+function solScrollToQ(n) {
+  curQ = n;
+  var card = document.getElementById('vcard' + n);
+  if(card) card.scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+function solNav(dir) {
+  var newQ = curQ + dir;
+  if(newQ < 1) newQ = 1;
+  if(newQ > TOTAL) newQ = TOTAL;
+  solScrollToQ(newQ);
+  document.getElementById('btn-prev').disabled = (newQ <= 1);
+  document.getElementById('btn-next').disabled = (newQ >= TOTAL);
+}
+
+function buildSolSecCircles() {
+  var container = document.getElementById('sol-sec-circles');
+  if(!container) return;
+  container.innerHTML = '';
+  var allBtn = document.createElement('button');
+  allBtn.className = 'sol-sec-circle sec-all sec-active';
+  allBtn.textContent = 'All';
+  allBtn.onclick = function() { filterSolSec(-1); };
+  allBtn.id = 'sol-sec-all';
+  container.appendChild(allBtn);
+  SEC_NAMES.forEach(function(name, i) {
+    var btn = document.createElement('button');
+    btn.className = 'sol-sec-circle';
+    btn.textContent = (i + 1);
+    btn.title = name;
+    btn.id = 'sol-sec-btn' + i;
+    btn.onclick = function() { filterSolSec(i); };
+    container.appendChild(btn);
+  });
+}
+
+function filterSolSec(si) {
+  solFilter = si;
+  var allBtn = document.getElementById('sol-sec-all');
+  if(allBtn) allBtn.classList.toggle('sec-active', si === -1);
+  SEC_NAMES.forEach(function(_, i) {
+    var btn = document.getElementById('sol-sec-btn' + i);
+    if(btn) btn.classList.toggle('sec-active', i === si);
+  });
+  Q_DATA.forEach(function(q) {
+    var card = document.getElementById('vcard' + q.n);
+    var qbtn = document.getElementById('sqbtn' + q.n);
+    var show = (si === -1 || q.si === si);
+    if(card) card.style.display = show ? 'block' : 'none';
+    if(qbtn) qbtn.style.display = show ? 'flex' : 'none';
+  });
+}
+
+// ══════════════════════════════════════════
+// REATTEMPT TOGGLE
+// ══════════════════════════════════════════
+function toggleReattempt() {
+  reattempt = !reattempt;
+  var track = document.getElementById('rt-track');
+  var thumb = document.getElementById('rt-thumb');
+  track.classList.toggle('off', !reattempt);
+  thumb.classList.toggle('on', reattempt);
+}
+
+// ══════════════════════════════════════════
+// TIMER
+// ══════════════════════════════════════════
+function startTimer() {
+  timerInterval = setInterval(function() {
+    if(paused) return;
+    timerSecs--;
+    if(timerSecs <= 0) { timerSecs = 0; clearInterval(timerInterval); confirmSubmit(); }
+    var h = Math.floor(timerSecs/3600);
+    var m = Math.floor((timerSecs%3600)/60);
+    var s = timerSecs%60;
+    var str = pad(h)+':'+pad(m)+':'+pad(s);
+    document.getElementById('hdr-timer').textContent = str;
+    document.getElementById('modal-timer').textContent = str;
+  }, 1000);
+}
+function pad(n){ return n<10?'0'+n:n; }
+function togglePause() {
+  paused = !paused;
+  document.getElementById('btn-pause').textContent = paused ? '▶' : '⏸';
+}
+
+// ══════════════════════════════════════════
+// OFFLINE SUPPORT
+// ══════════════════════════════════════════
+if(!navigator.onLine) {
+  document.getElementById('offline-notice').style.display = 'block';
+}
+window.addEventListener('offline', function() {
+  document.getElementById('offline-notice').style.display = 'block';
+});
+window.addEventListener('online', function() {
+  document.getElementById('offline-notice').style.display = 'none';
+});
+document.addEventListener('error', function(e) {
+  if(e.target.tagName === 'IMG' && !e.target.dataset.fixed) {
+    e.target.dataset.fixed = '1';
+    var src = e.target.getAttribute('src') || '';
+    // Fix protocol-relative URL
+    if(src.indexOf('//') === 0) {
+      e.target.src = 'https:' + src;
+      return;
+    }
+    // Show small placeholder only after fixing attempt
+    e.target.style.cssText = 'max-width:100%;min-height:40px;background:#f5f5f5;border:1px dashed #ddd;border-radius:4px';
+    e.target.alt = navigator.onLine ? 'Image failed to load' : 'Offline - image unavailable';
+  }
+}, true);
+
+// ══════════════════════════════════════════
+// INIT
+// ══════════════════════════════════════════
+buildAll();
+</script>
+</body>
+</html>

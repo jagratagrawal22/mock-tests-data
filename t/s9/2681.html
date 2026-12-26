@@ -1,0 +1,1483 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script>MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},options:{skipHtmlTags:['script','noscript','style','textarea','pre']}};</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<title>Chapter 12 - Magnetic Effects of Electric Current</title>
+<style>
+/* ── RESET ── */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Sans',sans-serif;
+  background:#f5f5f5;color:#1a1a1a;font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+
+/* ════════════════════════════════════
+   ATTEMPT MODE — BLACK HEADER (exact)
+   ════════════════════════════════════ */
+#hdr-attempt{
+  display:flex;align-items:center;justify-content:space-between;
+  background:#1a1a2e;color:#fff;
+  height:56px;padding:0 14px;
+  position:sticky;top:0;z-index:600;
+  box-shadow:0 2px 6px rgba(0,0,0,.4)
+}
+.hdr-left{display:flex;align-items:center;gap:10px}
+.hdr-pause{
+  width:34px;height:34px;border-radius:50%;
+  border:2px solid #fff;background:transparent;
+  color:#fff;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  font-size:14px;flex-shrink:0
+}
+.hdr-timer{font-size:20px;font-weight:700;letter-spacing:.5px;color:#fff}
+.hdr-testname{font-size:13px;color:#ccc;max-width:200px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hdr-hamburger{
+  width:34px;height:34px;background:transparent;
+  border:none;color:#fff;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px
+}
+.hdr-hamburger span{width:22px;height:2px;background:#fff;border-radius:2px;display:block}
+
+/* ════════════════════════════════════
+   VIEW MODE — WHITE HEADER
+   ════════════════════════════════════ */
+#hdr-view{
+  display:none;
+  align-items:center;
+  background:#1a1a2e;color:#fff;
+  height:56px;padding:0 14px;gap:12px;
+  position:sticky;top:0;z-index:600;
+  box-shadow:0 2px 6px rgba(0,0,0,.3)
+}
+.hdr-back{background:transparent;border:none;color:#fff;
+  font-size:22px;cursor:pointer;padding:4px 6px}
+.hdr-vtitle{font-size:15px;font-weight:600;color:#fff;flex:1;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hdr-lang-icon{
+  width:34px;height:34px;border-radius:4px;
+  background:rgba(255,255,255,.15);
+  display:flex;align-items:center;justify-content:center;
+  font-size:12px;font-weight:700;color:#fff;cursor:pointer
+}
+.hdr-hamburger2{
+  width:34px;height:34px;background:transparent;
+  border:none;color:#fff;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px
+}
+.hdr-hamburger2 span{width:22px;height:2px;background:#fff;border-radius:2px;display:block}
+
+/* ════════════════════════════════════
+   SECTION TABS (both modes)
+   ════════════════════════════════════ */
+.sec-tabs{
+  background:#fff;
+  border-bottom:1px solid #e0e0e0;
+  display:flex;overflow-x:auto;
+  position:sticky;top:56px;z-index:500;
+  scrollbar-width:none
+}
+.sec-tabs::-webkit-scrollbar{display:none}
+.stab{
+  padding:0 18px;height:48px;
+  border:none;background:transparent;
+  font-size:14px;font-weight:500;color:#666;
+  cursor:pointer;white-space:nowrap;
+  border-bottom:3px solid transparent;
+  margin-bottom:-1px;transition:color .15s
+}
+.stab.active{color:#1a1a2e;border-bottom-color:#1a1a2e;font-weight:700}
+.stab:hover{color:#1a1a2e}
+
+/* ════════════════════════════════════
+   ATTEMPT MODE LAYOUT — single column
+   ════════════════════════════════════ */
+#mode-attempt{display:block}
+#mode-view{display:none}
+.attempt-body{max-width:780px;margin:0 auto;padding:12px 12px 80px}
+
+/* ── per-question header row (Q number + time + marks + icons) ── */
+.qrow-hdr{
+  display:flex;align-items:center;gap:8px;
+  padding:10px 0 6px;
+  border-bottom:1px solid #ebebeb;
+  margin-bottom:0
+}
+.qnum-circle{
+  width:32px;height:32px;border-radius:50%;
+  background:#bbb;color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  font-size:13px;font-weight:700;flex-shrink:0;
+  transition:background .2s
+}
+.qnum-circle.attempted{background:#2196f3}
+.qnum-circle.marked{background:#ff9800}
+.qnum-circle.correct{background:#4caf50}
+.qnum-circle.wrong{background:#f44336}
+.qtimer{display:flex;align-items:center;gap:4px;font-size:12px;color:#888}
+.qtimer svg{opacity:.6}
+.badge-pos{
+  background:#e8f5e9;color:#388e3c;
+  font-size:12px;font-weight:700;
+  padding:2px 8px;border-radius:4px;border:1px solid #c8e6c9
+}
+.badge-neg{
+  background:#fce4ec;color:#c62828;
+  font-size:12px;font-weight:700;
+  padding:2px 8px;border-radius:4px;border:1px solid #f8bbd0
+}
+.qicons{margin-left:auto;display:flex;align-items:center;gap:14px}
+.qicon-btn{background:none;border:none;cursor:pointer;color:#aaa;
+  display:flex;align-items:center;font-size:18px;padding:2px}
+.qicon-btn.star-on{color:#f59e0b}
+.qicon-btn.bookmark-on{color:#2196f3}
+
+/* ── question card (attempt) ── */
+.qcard-attempt{
+  background:#fff;
+  border-radius:0;
+  margin-bottom:0;
+  padding-bottom:14px;
+  border-bottom:6px solid #f5f5f5;
+  display:none
+}
+.qcard-attempt.active-card{
+  display:block
+}
+.qcard-body-a{padding:14px 0 0}
+.qtext{font-size:15px;line-height:1.9;word-break:break-word;color:#1a1a1a}
+.qtext img{max-width:100%;height:auto;display:block;margin:8px 0;border-radius:4px}
+.passage{
+  background:#fff8e1;border-left:3px solid #fbc02d;
+  padding:10px 12px;margin-bottom:12px;
+  border-radius:0 4px 4px 0;font-size:14px;line-height:1.8
+}
+.passage img{max-width:100%;height:auto}
+
+/* ── options (attempt) ── */
+.opts-wrap{margin-top:14px;display:flex;flex-direction:column;gap:0}
+.opt-a{
+  display:flex;align-items:center;
+  padding:13px 14px;
+  border:1px solid #e0e0e0;
+  border-radius:6px;
+  margin-bottom:8px;
+  cursor:pointer;
+  background:#fff;
+  transition:border-color .12s,background .12s;
+  position:relative
+}
+.opt-a:hover{border-color:#aaa}
+.opt-num{
+  font-size:13px;color:#888;font-style:italic;
+  margin-right:12px;min-width:18px;flex-shrink:0
+}
+.opt-body-a{flex:1;font-size:15px;line-height:1.7;word-break:break-word}
+.opt-body-a img{max-width:100%;height:auto}
+
+/* selected (blue border + light blue bg) */
+.opt-a.sel{
+  border-color:#2196f3;
+  background:#e3f2fd
+}
+/* after submit — correct */
+.opt-a.reveal-correct{
+  border-color:#4caf50;background:#e8f5e9
+}
+/* after submit — user wrong */
+.opt-a.reveal-wrong{
+  border-color:#f44336;background:#fce4ec
+}
+.opt-a .opt-icon{
+  margin-left:10px;flex-shrink:0;
+  font-size:18px
+}
+
+/* ── bottom 3-button bar (attempt) ── */
+.bottom-bar{
+  position:fixed;bottom:0;left:0;right:0;
+  background:#fff;
+  border-top:1px solid #e0e0e0;
+  display:flex;align-items:center;gap:0;
+  padding:8px 12px;z-index:550;
+  box-shadow:0 -2px 8px rgba(0,0,0,.07)
+}
+.btn-mark-next{
+  flex:1;padding:11px 4px;
+  border:1.5px solid #888;border-radius:6px;
+  background:#fff;color:#333;
+  font-size:13px;font-weight:600;cursor:pointer;
+  margin-right:8px
+}
+.btn-clear{
+  flex:1;padding:11px 4px;
+  border:1.5px solid #888;border-radius:6px;
+  background:#fff;color:#333;
+  font-size:13px;font-weight:600;cursor:pointer;
+  margin-right:8px
+}
+.btn-save-next{
+  flex:1;padding:11px 4px;
+  border:none;border-radius:6px;
+  background:#4a6cf7;color:#fff;
+  font-size:13px;font-weight:600;cursor:pointer
+}
+
+/* ════════════════════════════════════
+   SIDE PANEL (hamburger drawer)
+   ════════════════════════════════════ */
+#side-overlay{
+  display:none;position:fixed;inset:0;
+  background:rgba(0,0,0,.45);z-index:700
+}
+#side-panel{
+  position:fixed;top:0;right:0;bottom:0;width:320px;
+  background:#fff;z-index:800;
+  transform:translateX(100%);transition:transform .25s ease;
+  display:flex;flex-direction:column;overflow:hidden
+}
+#side-panel.open{transform:translateX(0)}
+.sp-tabs{
+  display:flex;border-bottom:2px solid #f0f0f0;flex-shrink:0
+}
+.sp-tab{
+  flex:1;padding:14px;border:none;background:transparent;
+  font-size:14px;font-weight:600;cursor:pointer;color:#888;
+  border-bottom:3px solid transparent;margin-bottom:-2px
+}
+.sp-tab.active{color:#1a1a2e;border-bottom-color:#1a1a2e}
+.sp-body{flex:1;overflow-y:auto;padding:0}
+.sp-body::-webkit-scrollbar{width:4px}
+.sp-body::-webkit-scrollbar-thumb{background:#ddd}
+.sp-instructions{
+  display:flex;align-items:center;gap:8px;
+  padding:12px 16px;border-bottom:1px solid #f0f0f0;
+  cursor:pointer;font-size:14px;color:#555
+}
+/* legend */
+.sp-legend{
+  display:flex;flex-wrap:wrap;gap:12px;
+  padding:12px 16px;border-bottom:1px solid #f0f0f0
+}
+.leg-item{display:flex;align-items:center;gap:7px;font-size:12px;color:#555}
+.leg-dot{
+  width:20px;height:20px;border-radius:50%;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  font-size:10px
+}
+.leg-star{background:transparent;font-size:18px;color:#f44336}
+.leg-grey{background:#bbb}
+.leg-blue{background:#2196f3}
+.leg-white{background:#fff;border:1.5px solid #ccc}
+/* section block */
+.sp-sec-block{border-bottom:1px solid #f0f0f0}
+.sp-sec-hdr{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:12px 16px;cursor:pointer;font-weight:700;font-size:14px
+}
+.sp-sec-stats{
+  display:flex;align-items:center;gap:12px;
+  padding:4px 16px 10px;font-size:13px
+}
+.sp-stat{display:flex;align-items:center;gap:5px}
+.sp-stat .dot{width:14px;height:14px;border-radius:50%;flex-shrink:0}
+.sp-pal{
+  display:flex;flex-wrap:wrap;gap:8px;
+  padding:4px 16px 14px
+}
+.pal-btn{
+  width:38px;height:38px;border-radius:50%;
+  border:1.5px solid #ccc;background:#fff;
+  font-size:13px;font-weight:600;color:#555;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;
+  transition:all .15s;flex-shrink:0
+}
+.pal-btn:hover{border-color:#2196f3;color:#2196f3}
+.pal-btn.p-attempted{background:#2196f3;border-color:#2196f3;color:#fff}
+.pal-btn.p-marked{background:#ff9800;border-color:#ff9800;color:#fff}
+.pal-btn.p-correct{background:#4caf50;border-color:#4caf50;color:#fff}
+.pal-btn.p-wrong{background:#f44336;border-color:#f44336;color:#fff}
+.pal-btn.p-current{box-shadow:0 0 0 3px rgba(33,150,243,.4)}
+/* submit btn */
+.sp-submit{
+  flex-shrink:0;padding:14px 16px;
+  border-top:1px solid #e0e0e0
+}
+.sp-submit-btn{
+  width:100%;padding:13px;
+  background:#78909c;color:#fff;
+  border:none;border-radius:6px;
+  font-size:15px;font-weight:700;letter-spacing:.5px;
+  cursor:pointer;text-transform:uppercase
+}
+.sp-submit-btn:hover{background:#546e7a}
+
+/* submit confirm modal */
+#submit-modal{
+  display:none;position:fixed;inset:0;
+  background:rgba(0,0,0,.5);z-index:900;
+  align-items:center;justify-content:center
+}
+#submit-modal.show{display:flex}
+.modal-box{
+  background:#fff;border-radius:12px;
+  padding:24px;width:320px;max-width:90vw
+}
+.modal-row{display:flex;justify-content:space-between;
+  padding:10px 0;border-bottom:1px solid #f0f0f0;font-size:14px}
+.modal-row:last-of-type{border-bottom:none}
+.modal-label{color:#555}
+.modal-val{font-weight:700;color:#333}
+.modal-timer{color:#2196f3;font-weight:700}
+.modal-q{font-weight:700;font-size:15px;margin:16px 0 14px;text-align:center}
+.modal-btns{display:flex;gap:10px;margin-top:4px}
+.modal-yes{
+  flex:1;padding:12px;border:none;border-radius:6px;
+  background:#4a6cf7;color:#fff;font-size:14px;font-weight:700;cursor:pointer
+}
+.modal-no{
+  flex:1;padding:12px;border:none;border-radius:6px;
+  background:#90a4ae;color:#fff;font-size:14px;font-weight:700;cursor:pointer
+}
+
+/* ════════════════════════════════════
+   VIEW / SOLUTIONS MODE
+   ════════════════════════════════════ */
+.view-body{padding:0}
+/* top Q-number filter row */
+.sol-qrow{
+  background:#fff;
+  border-bottom:1px solid #e0e0e0;
+  display:flex;overflow-x:auto;gap:8px;
+  padding:10px 12px;
+  position:sticky;top:104px;z-index:490;
+  scrollbar-width:none
+}
+.sol-qrow::-webkit-scrollbar{display:none}
+.sol-qbtn{
+  width:34px;height:34px;border-radius:50%;flex-shrink:0;
+  border:1.5px solid #ccc;background:#f5f5f5;
+  font-size:12px;font-weight:600;color:#555;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  transition:all .15s
+}
+.sol-qbtn.sq-correct{background:#4caf50;border-color:#4caf50;color:#fff}
+.sol-qbtn.sq-wrong{background:#f44336;border-color:#f44336;color:#fff}
+.sol-qbtn.sq-skip{background:#bbb;border-color:#bbb;color:#fff}
+/* solution question card */
+.sol-card{
+  background:#fff;
+  border-bottom:6px solid #f5f5f5
+}
+.sol-card-hdr{
+  display:flex;align-items:center;gap:8px;
+  padding:12px 14px 8px;border-bottom:1px solid #f0f0f0
+}
+.sol-card-body{padding:12px 14px}
+/* option in solution view */
+.opt-sol{
+  display:flex;align-items:center;
+  padding:12px 14px;
+  border:1px solid #e8e8e8;border-radius:6px;
+  margin-bottom:8px;background:#fff;position:relative
+}
+.opt-sol.sol-correct{
+  border-color:#4caf50;background:#f1f8e9
+}
+.opt-sol.sol-wrong-sel{
+  border-color:#f44336;background:#fce4ec
+}
+.your-answer-badge{
+  display:inline-block;
+  background:#2196f3;color:#fff;
+  font-size:10px;font-weight:700;letter-spacing:.3px;
+  padding:3px 8px;border-radius:10px;
+  margin-left:8px;text-transform:uppercase;flex-shrink:0
+}
+.status-badge{
+  display:inline-block;font-size:12px;font-weight:700;
+  padding:3px 10px;border-radius:4px;border:1px solid transparent;
+  margin-right:6px
+}
+.status-skip{background:#eceff1;color:#546e7a;border-color:#cfd8dc}
+.status-ok{background:#e8f5e9;color:#388e3c;border-color:#c8e6c9}
+.status-err{background:#fce4ec;color:#c62828;border-color:#f8bbd0}
+.opt-sol-num{font-size:13px;color:#888;font-style:italic;
+  margin-right:12px;min-width:18px;flex-shrink:0}
+.opt-sol-body{flex:1;font-size:15px;line-height:1.7;word-break:break-word}
+.opt-sol-body img{max-width:100%;height:auto}
+.opt-sol-icon{
+  margin-left:10px;flex-shrink:0;
+  display:flex;align-items:center;gap:4px
+}
+/* "Correct Answers Is: X" bar */
+.correct-bar{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:10px 14px;font-size:13px;font-weight:600;color:#333;
+  border-top:1px solid #e8e8e8
+}
+.correct-pct{color:#888;font-weight:400}
+/* SOLUTION section */
+.solution-section{padding:12px 14px 4px}
+.sol-heading{
+  font-size:13px;font-weight:700;
+  letter-spacing:.5px;color:#333;
+  text-transform:uppercase;margin-bottom:10px
+}
+.sol-text{font-size:14px;line-height:1.9;word-break:break-word}
+.sol-text img{max-width:100%;height:auto;display:block;margin:8px 0}
+/* bottom bar solutions */
+.sol-bottom-bar{
+  position:fixed;bottom:0;left:0;right:0;
+  background:#fff;border-top:1px solid #e0e0e0;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:8px 14px;z-index:550;gap:10px;
+  box-shadow:0 -2px 6px rgba(0,0,0,.07)
+}
+.sol-reattempt{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:500;color:#333}
+.toggle-wrap{position:relative;width:44px;height:24px;cursor:pointer}
+.toggle-track{
+  width:44px;height:24px;border-radius:12px;
+  background:#4a6cf7;transition:background .2s
+}
+.toggle-track.off{background:#ccc}
+.toggle-thumb{
+  position:absolute;top:3px;left:3px;
+  width:18px;height:18px;border-radius:50%;
+  background:#fff;transition:left .2s;
+  box-shadow:0 1px 3px rgba(0,0,0,.3)
+}
+.toggle-track:not(.off) + .toggle-thumb,
+.toggle-thumb.on{left:23px}
+.sol-nav{display:flex;gap:8px}
+.sol-nav-btn{
+  width:42px;height:42px;border-radius:50%;
+  background:#4a6cf7;border:none;color:#fff;
+  font-size:18px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center
+}
+.sol-nav-btn:disabled{background:#ccc;cursor:default}
+
+/* ── section filter in solutions header ── */
+.sol-sec-dropdown{
+  font-size:13px;color:#4a6cf7;font-weight:600;
+  display:flex;align-items:center;gap:4px;cursor:pointer;
+  padding:4px 0
+}
+
+/* ════════════════════════════════════
+   ANALYSIS / RESULTS PAGE
+   ════════════════════════════════════ */
+#mode-analysis{display:none}
+.analysis-body{max-width:600px;margin:0 auto;padding:16px 14px 80px}
+.analysis-header{
+  background:linear-gradient(135deg,#1a1a2e 0%,#16213e 100%);
+  color:#fff;border-radius:12px;padding:20px;margin-bottom:16px;
+  text-align:center
+}
+.analysis-title{font-size:18px;font-weight:700;margin-bottom:4px}
+.analysis-subtitle{font-size:13px;color:#aaa;margin-bottom:16px}
+.analysis-score-big{font-size:42px;font-weight:800;color:#4a6cf7}
+.analysis-score-max{font-size:16px;color:#aaa;font-weight:400}
+.analysis-stats-row{
+  display:flex;justify-content:space-around;
+  margin-top:18px;padding-top:16px;
+  border-top:1px solid rgba(255,255,255,.15)
+}
+.analysis-stat{text-align:center}
+.analysis-stat-val{font-size:22px;font-weight:700}
+.analysis-stat-label{font-size:11px;color:#aaa;margin-top:2px}
+.analysis-card{
+  background:#fff;border-radius:10px;
+  padding:16px;margin-bottom:12px;
+  box-shadow:0 1px 4px rgba(0,0,0,.08)
+}
+.analysis-card-title{font-size:14px;font-weight:700;color:#333;margin-bottom:12px}
+.rank-row{display:flex;justify-content:space-around;gap:10px}
+.rank-box{flex:1;text-align:center;background:#f4f6ff;border:1px solid #e2e8ff;
+  border-radius:10px;padding:12px 6px}
+.rank-val{font-size:22px;font-weight:800;color:#4a6cf7}
+.rank-label{font-size:11px;color:#888;margin-top:3px}
+.rank-meta{font-size:11.5px;color:#999;margin-top:10px;line-height:1.5}
+.analysis-bar-row{
+  display:flex;align-items:center;gap:10px;margin-bottom:10px
+}
+.analysis-bar-label{font-size:13px;color:#555;min-width:80px}
+.analysis-bar-track{flex:1;height:8px;background:#eee;border-radius:4px;overflow:hidden}
+.analysis-bar-fill{height:100%;border-radius:4px;transition:width .5s}
+.analysis-bar-val{font-size:13px;font-weight:600;min-width:30px;text-align:right}
+.analysis-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.analysis-grid-item{
+  background:#f8f9fa;border-radius:8px;padding:12px;text-align:center
+}
+.analysis-grid-val{font-size:20px;font-weight:700}
+.analysis-grid-label{font-size:11px;color:#888;margin-top:2px}
+.analysis-grid-item.ag-correct .analysis-grid-val{color:#4caf50}
+.analysis-grid-item.ag-wrong .analysis-grid-val{color:#f44336}
+.analysis-grid-item.ag-skip .analysis-grid-val{color:#ff9800}
+.analysis-grid-item.ag-total .analysis-grid-val{color:#2196f3}
+.btn-view-solutions{
+  width:100%;padding:14px;border:none;border-radius:8px;
+  background:#4a6cf7;color:#fff;font-size:15px;font-weight:700;
+  cursor:pointer;margin-top:16px;letter-spacing:.3px
+}
+.btn-view-solutions:hover{background:#3d5ce0}
+
+/* section filter circles (solutions view) */
+.sol-sec-circles{
+  display:flex;gap:6px;align-items:center;padding:2px 0
+}
+.sol-sec-circle{
+  width:28px;height:28px;border-radius:50%;
+  border:2px solid #ccc;background:transparent;
+  font-size:11px;font-weight:700;color:#aaa;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;
+  transition:all .15s
+}
+.sol-sec-circle.sec-active{border-color:#4a6cf7;color:#4a6cf7;background:rgba(74,108,247,.1)}
+.sol-sec-circle.sec-all{font-size:9px;min-width:32px;border-radius:12px;padding:0 6px}
+
+/* offline notice */
+.offline-notice{
+  background:#fff3cd;color:#856404;border-bottom:1px solid #ffc107;
+  padding:6px 14px;font-size:12px;text-align:center;
+  display:none
+}
+
+/* ── responsive ── */
+@media(min-width:780px){
+  .attempt-body{padding:12px 20px 80px}
+  .bottom-bar{padding:8px 20px}
+}
+</style>
+</head>
+<body>
+
+<div class="offline-notice" id="offline-notice">
+  ⚠ Offline Mode — Images won't load. Everything else works normally.
+</div>
+
+<!-- ════════ ATTEMPT MODE HEADER ════════ -->
+<header id="hdr-attempt">
+  <div class="hdr-left">
+    <button class="hdr-pause" id="btn-pause" onclick="togglePause()">⏸</button>
+    <div>
+      <div class="hdr-timer" id="hdr-timer">15:00:00</div>
+      <div class="hdr-testname">Chapter 12 - Magnetic Effects of Electric Current</div>
+    </div>
+  </div>
+  <button class="hdr-hamburger" onclick="openPanel()">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<!-- ════════ VIEW MODE HEADER ════════ -->
+<header id="hdr-view">
+  <button class="hdr-back" onclick="switchMode('attempt')">‹</button>
+  <div>
+    <div class="hdr-vtitle">Chapter 12 - Magnetic Effects of Electric Current</div>
+    <div class="sol-sec-circles" id="sol-sec-circles"></div>
+  </div>
+  <div class="hdr-lang-icon">E अ</div>
+  <button class="hdr-hamburger2" onclick="openPanel()">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<!-- ════════ SECTION TABS ════════ -->
+<nav class="sec-tabs" id="sec-tabs"></nav>
+
+<!-- ════════ ATTEMPT MODE ════════ -->
+<div id="mode-attempt">
+  <div class="attempt-body" id="attempt-body"></div>
+</div>
+
+<!-- ════════ VIEW / SOLUTIONS MODE ════════ -->
+<div id="mode-view">
+  <div class="sol-qrow" id="sol-qrow"></div>
+  <div class="view-body" id="view-body"></div>
+</div>
+
+<!-- ════════ ANALYSIS / RESULTS PAGE ════════ -->
+<div id="mode-analysis">
+  <header id="hdr-analysis" style="display:flex;align-items:center;background:#1a1a2e;color:#fff;height:56px;padding:0 14px;gap:12px;box-shadow:0 2px 6px rgba(0,0,0,.3)">
+    <button class="hdr-back" onclick="switchMode('attempt')">&#8249;</button>
+    <div class="hdr-vtitle">Chapter 12 - Magnetic Effects of Electric Current</div>
+  </header>
+  <div class="analysis-body">
+    <div class="analysis-header">
+      <div class="analysis-title">Chapter 12 - Magnetic Effects of Electric Current</div>
+      <div class="analysis-subtitle">QUICK SUMMARY</div>
+      <div class="analysis-score-big"><span id="ana-score">0</span><span class="analysis-score-max"> / <span id="ana-max">0</span></span></div>
+      <div class="analysis-stats-row">
+        <div class="analysis-stat">
+          <div class="analysis-stat-val" id="ana-accuracy">0%</div>
+          <div class="analysis-stat-label">Accuracy</div>
+        </div>
+        <div class="analysis-stat">
+          <div class="analysis-stat-val" id="ana-attempted">0</div>
+          <div class="analysis-stat-label">Qs. Attempted</div>
+        </div>
+        <div class="analysis-stat">
+          <div class="analysis-stat-val" style="color:#4caf50" id="ana-correct-count">0</div>
+          <div class="analysis-stat-label">Correct</div>
+        </div>
+        <div class="analysis-stat">
+          <div class="analysis-stat-val" style="color:#f44336" id="ana-wrong-count">0</div>
+          <div class="analysis-stat-label">Incorrect</div>
+        </div>
+      </div>
+    </div>
+    <!-- Rank / percentile — shown only when Testbook attempt stats are present -->
+    <div class="analysis-card" id="ana-rank-card" style="display:none">
+      <div class="analysis-card-title">Rank &amp; Percentile <span style="font-size:11px;color:#999;font-weight:400">(estimated)</span></div>
+      <div class="rank-row">
+        <div class="rank-box">
+          <div class="rank-val" id="ana-rank">-</div>
+          <div class="rank-label">Est. Rank</div>
+        </div>
+        <div class="rank-box">
+          <div class="rank-val" id="ana-percentile">-</div>
+          <div class="rank-label">Percentile</div>
+        </div>
+        <div class="rank-box">
+          <div class="rank-val" id="ana-attempts">-</div>
+          <div class="rank-label">Total Attempts</div>
+        </div>
+      </div>
+      <div class="rank-meta" id="ana-rank-meta"></div>
+    </div>
+    <div class="analysis-card">
+      <div class="analysis-card-title">Question Analysis</div>
+      <div class="analysis-grid" id="ana-grid"></div>
+    </div>
+    <div class="analysis-card">
+      <div class="analysis-card-title">Section-wise Performance</div>
+      <div id="ana-sections"></div>
+    </div>
+    <button class="btn-view-solutions" onclick="switchMode('view')">Solutions &#8594;</button>
+  </div>
+</div>
+
+<!-- ════════ ATTEMPT BOTTOM BAR ════════ -->
+<div class="bottom-bar" id="attempt-bar">
+  <button class="btn-mark-next" onclick="prevQ()" id="btn-prevq" style="flex:0.6">&#8592; Prev</button>
+  <button class="btn-mark-next" onclick="markAndNext()">Mark &amp; Next</button>
+  <button class="btn-clear" onclick="clearCurrent()">Clear</button>
+  <button class="btn-save-next" onclick="saveAndNext()">Save &amp; Next</button>
+</div>
+
+<!-- ════════ SOLUTIONS BOTTOM BAR ════════ -->
+<div class="sol-bottom-bar" id="sol-bar" style="display:none">
+  <div class="sol-reattempt">
+    <div class="toggle-wrap" onclick="toggleReattempt()">
+      <div class="toggle-track" id="rt-track"></div>
+      <div class="toggle-thumb" id="rt-thumb"></div>
+    </div>
+    Reattempt Mode
+  </div>
+  <div class="sol-nav">
+    <button class="sol-nav-btn" id="btn-prev" onclick="solNav(-1)">←</button>
+    <button class="sol-nav-btn" id="btn-next" onclick="solNav(1)">→</button>
+  </div>
+</div>
+
+<!-- ════════ SIDE PANEL ════════ -->
+<div id="side-overlay" onclick="closePanel()"></div>
+<div id="side-panel">
+  <div class="sp-tabs">
+    <button class="sp-tab active" onclick="spTab(0)">Grid View</button>
+    <button class="sp-tab" onclick="spTab(1)">List View</button>
+  </div>
+  <div class="sp-body" id="sp-body">
+    <div class="sp-instructions">
+      <span style="font-size:18px;color:#555">ℹ</span>
+      <span>View Instructions</span>
+    </div>
+    <div class="sp-legend">
+      <div class="leg-item"><span class="leg-dot leg-star">★</span> Marked for Review</div>
+      <div class="leg-item"><div class="leg-dot leg-grey"></div> Unattempted</div>
+      <div class="leg-item"><div class="leg-dot leg-blue"></div> Attempted</div>
+      <div class="leg-item"><div class="leg-dot leg-white"></div> Unseen</div>
+    </div>
+    <div id="sp-sections"></div>
+  </div>
+  <div class="sp-submit">
+    <button class="sp-submit-btn" onclick="openSubmitModal()">Submit Test</button>
+  </div>
+</div>
+
+<!-- ════════ SUBMIT CONFIRM MODAL ════════ -->
+<div id="submit-modal">
+  <div class="modal-box">
+    <div class="modal-row">
+      <span class="modal-label">Time Left</span>
+      <span class="modal-val modal-timer" id="modal-timer">15:00:00</span>
+    </div>
+    <div class="modal-row">
+      <span class="modal-label">Attempted</span>
+      <span class="modal-val" id="modal-attempted">0</span>
+    </div>
+    <div class="modal-row">
+      <span class="modal-label">Unattempted</span>
+      <span class="modal-val" id="modal-unattempted">20</span>
+    </div>
+    <div class="modal-row">
+      <span class="modal-label">Marked</span>
+      <span class="modal-val" id="modal-marked">0</span>
+    </div>
+    <div class="modal-q">Are you sure you want to submit the test?</div>
+    <div class="modal-btns">
+      <button class="modal-yes" onclick="confirmSubmit()">Yes</button>
+      <button class="modal-no" onclick="closeSubmitModal()">No</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════════════════
+// DATA
+// ══════════════════════════════════════════
+var Q_MAP      = {"1": {"correct": 2, "pos": 1, "neg": 0, "si": 0}, "2": {"correct": 0, "pos": 1, "neg": 0, "si": 0}, "3": {"correct": 0, "pos": 1, "neg": 0, "si": 0}, "4": {"correct": 0, "pos": 1, "neg": 0, "si": 0}, "5": {"correct": 3, "pos": 1, "neg": 0, "si": 0}, "6": {"correct": 0, "pos": 1, "neg": 0, "si": 0}, "7": {"correct": 3, "pos": 1, "neg": 0, "si": 0}, "8": {"correct": 0, "pos": 1, "neg": 0, "si": 0}, "9": {"correct": 3, "pos": 1, "neg": 0, "si": 0}, "10": {"correct": 3, "pos": 1, "neg": 0, "si": 0}, "11": {"correct": 2, "pos": 1, "neg": 0, "si": 0}, "12": {"correct": 2, "pos": 1, "neg": 0, "si": 0}, "13": {"correct": 3, "pos": 1, "neg": 0, "si": 0}, "14": {"correct": 3, "pos": 1, "neg": 0, "si": 0}, "15": {"correct": 1, "pos": 1, "neg": 0, "si": 0}, "16": {"correct": 2, "pos": 1, "neg": 0, "si": 0}, "17": {"correct": 2, "pos": 1, "neg": 0, "si": 0}, "18": {"correct": 2, "pos": 1, "neg": 0, "si": 0}, "19": {"correct": 2, "pos": 1, "neg": 0, "si": 0}, "20": {"correct": 0, "pos": 1, "neg": 0, "si": 0}};
+var Q_DATA     = [{"n": 1, "si": 0, "text": "In 1820, who found that electric current causes a nearby magnetic needle to move and thus discovered electromagnetism?", "comp": "", "opts": ["Benjamin Franklin", "James Clerk Maxwell", "Hans Christian Oersted", "Andre-Marie Ampere"], "cidx": 2, "sol": "<p>The correct answer is&nbsp;<u><strong><span style=\"\">Hans Christian Oersted</span></strong></u><span style=\"\">.</span></p>\n<u><strong><span style=\"\"><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/key-point-image.png\" width=\"26px\" /><strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Key Points</u></span></strong></span></span></strong></u>\n\n<ul>\n\t<li><span style=\"color:  (32, 33, 36);   \">Hans Christian Oersted began a new scientific epoch when he discovered that&nbsp;</span><b style=\"color:  (32, 33, 36);   \">electricity and magnetism are linked</b><span style=\"color:  (32, 33, 36);   \">.</span></li>\n\t<li><span style=\"color:  (32, 33, 36);   \">He showed by experiment that an electric current flowing through a wire could move a nearby magnet.</span></li>\n\t<li><span style=\"color:  (32, 33, 36);   \">Hans Christian Oersted was a&nbsp;</span><b style=\"color:  (32, 33, 36);   \">Danish physicist and chemist</b><span style=\"color:  (32, 33, 36);   \">&nbsp;born on August 14, 1777 &ndash; died on Mach 09, 1851.&nbsp;</span></li>\n\t<li><span style=\"color:  (32, 33, 36);   \">Oersted is still known today for Oersted&#39;s Law, electric current, electromagnetism, piperine discovery, and finally formulation of metallic aluminum.</span><u><span style=\"color:  (32, 33, 36);   \">\u200b</span></u></li>\n</ul>\n\n<p><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/additional-information-image.png\" width=\"26px\" /><strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Additional Information</u></span></strong></span></p>\n\n<ul>\n\t<li><span style=\"color:  (32, 33, 36);   \">One of the leading figures of early American history,<strong> Benjamin Franklin</strong> (1706-1790) was a&nbsp;</span><b style=\"color:  (32, 33, 36);   \">statesman, author, publisher, scientist, inventor, and diplomat</b><span style=\"color:  (32, 33, 36);   \">. <strong>Benjamin Franklin</strong> was many things in his lifetime:&nbsp;</span><b style=\"color:  (32, 33, 36);   \">a printer, a postmaster, an ambassador, an author, a scientist, and a Founding Father</b><span style=\"color:  (32, 33, 36);   \">. Above all, <strong>he was an inventor, creating solutions to common problems, innovating new technology, and even making life a little more musical.</strong></span></li>\n\t<li><span style=\"color:  (32, 33, 36);   \"><strong>James Clerk Maxwel</strong>l is most famous for his <strong>theory of electromagnetism,</strong> which showed that&nbsp;</span><b style=\"color:  (32, 33, 36);   \">light was electromagnetic radiation</b><span style=\"color:  (32, 33, 36);   \">. His theory is considered to have paved the way for both quantum mechanics and Einstein&#39;s theory of special relativity.</span></li>\n\t<li><span style=\"\"><strong>Andre-Marie Ampere</strong>&nbsp;</span><b style=\"color:  (32, 33, 36);   \">the astatic needle</b><span style=\"color:  (32, 33, 36);   \">, a critical component of the modern astatic galvanometer, and was the first to demonstrate that a magnetic field is generated when two parallel wires are charged with electricity. He is generally credited as one of the first to discover <strong>electromagnetism</strong>.</span></li>\n</ul>\n", "pos": 0, "neg": 0}, {"n": 2, "si": 0, "text": "Magnetic field is a", "comp": "", "opts": ["Vector Quantity", "Scalar Quantity", "Vector as well as Scalar", "None"], "cidx": 0, "sol": "<p><u><strong>CONCEPT:</strong></u></p>\n\n<table border=\"1\" cellpadding=\"1\" cellspacing=\"1\" style=\"width:500px;\">\n\t<tbody>\n\t\t<tr>\n\t\t\t<td style=\"text-align: center;\"><strong>Vector Quantity</strong></td>\n\t\t\t<td style=\"text-align: center;\"><strong>Scalar Quantity</strong></td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>The physical quantity where <strong>both magnitude and direction are specified</strong> is called a <strong>vector quantity.</strong></td>\n\t\t\t<td>The physical quantity in which the&nbsp;<strong>only magnitude is specified</strong> is called a <strong>scalar quantity.</strong></td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>It follows the <strong>rule of vector algebra in its calculations.&nbsp;</strong></td>\n\t\t\t<td>It follows the <strong>rule of simple algebra.</strong></td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td><strong>Examples: </strong>- Force, Velocity, displacement, acceleration etc.</td>\n\t\t\t<td><strong>Examples:</strong> - mass, distance, speed, density, charge, etc.</td>\n\t\t</tr>\n\t</tbody>\n</table>\n\n<ul>\n\t<li>When a vector quantity is divided by a scalar quantity, the <strong>result is always a vector quantity.&nbsp;</strong></li>\n\t<li>Magnetic Field: The magnetic <strong>force acting per unit charge at a point is called&nbsp;magnetic field.&nbsp;</strong></li>\n</ul>\n\n<p><u><strong>EXPLANATION:</strong></u></p>\n\n<ul>\n\t<li>The magnetic field is a <strong>ratio of vector quantity force and scalar quantity charge,</strong> it is a vector quantity.</li>\n\t<li>So, the magnetic field at a particular point <strong>includes both magnitude and direction.</strong></li>\n\t<li>Therefore, the magnetic field is a <strong>vector quantity.&nbsp;</strong></li>\n</ul>\n", "pos": 0, "neg": 0}, {"n": 3, "si": 0, "text": "From which direction do the magnetic lines emerge?", "comp": "", "opts": ["North pole", "South pole&nbsp;", "Centre", "Top"], "cidx": 0, "sol": "<p style=\"user-select: auto;\">The correct answer is the<strong style=\"user-select: auto;\"> <u>North Pole.</u></strong></p>\n\n<p style=\"user-select: auto;\"><span style=\"display: flex; gap: 6px; align-items: center; user-select: auto;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/key-point-image.png\" style=\"user-select: auto;\" width=\"26px\" /><strong style=\"user-select: auto;\"><span style=\"vertical-align: middle; font-size: 21px; user-select: auto;\"><u style=\"user-select: auto;\">Key Points</u></span></strong></span></p>\n\n<ul style=\"user-select: auto;\">\n\t<li style=\"user-select: auto;\">The direction of the glamorous field is taken by convention that the field lines crop from the <strong>North pole and blend at the South pole.</strong></li>\n\t<li style=\"user-select: auto;\">The strength of a glamorous field can be observed from the degree of closeness of the field lines.</li>\n\t<li style=\"user-select: auto;\">Magnetic field lines appear to move from the South pole towards the North pole inside a magnet.</li>\n\t<li style=\"user-select: auto;\">Magnetic field lines start from the North pole and end up at the South pole.\u200b</li>\n</ul>\n\n<p style=\"user-select: auto;\"><span style=\"display: flex; gap: 6px; align-items: center; user-select: auto;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/additional-information-image.png\" style=\"user-select: auto;\" width=\"26px\" /><strong style=\"user-select: auto;\"><span style=\"vertical-align: middle; font-size: 21px; user-select: auto;\"><u style=\"user-select: auto;\">Additional Information</u></span>&nbsp;</strong></span></p>\n\n<ul style=\"user-select: auto;\">\n\t<li style=\"user-select: auto;\">Magnetic lines of force are imaginary lines that represent the direction of the glamorous field as we move from one pole to the other.</li>\n\t<li style=\"user-select: auto;\">Magnetic field lines are a visual tool used to represent glamorous fields.</li>\n\t<li style=\"user-select: auto;\">The four parcels of glamorous field lines are as follows\n\t<ul style=\"user-select: auto;\">\n\t\t<li style=\"user-select: auto;\">They&#39;re unrestricted and non-stop curves.</li>\n\t\t<li style=\"user-select: auto;\">They&#39;re directed from the north pole outside the attraction towards the south pole of the magnet.</li>\n\t\t<li style=\"user-select: auto;\">The digression at any point on a field line gives the direction of a glamorous field at that point.</li>\n\t\t<li style=\"user-select: auto;\">Parallel and equidistant filed lines represent an invariant glamorous field. The earth&rsquo;s glamorous field in a limited space is invariant.</li>\n\t</ul>\n\t</li>\n</ul>\n", "pos": 0, "neg": 0}, {"n": 4, "si": 0, "text": "Which one of the following statements about magnetic field line is NOT correct?", "comp": "", "opts": ["They can emanate from a point", "They do not cross each other", "Field lines between two poles cannot be precisely straight lines at the ends.", "There are continuous field lines within a bar magnet"], "cidx": 0, "sol": "<p><strong><u>CONCEPT</u>: </strong></p>\n\n<p><strong>Magnetic field lines:</strong> The <strong>imaginary&nbsp;lines</strong> which represent the <strong>direction of the magnetic field</strong> are called as <strong>magnetic field lines.</strong></p>\n\n<p><strong><img alt=\"\" src=\"https://storage.googleapis.com/tb-img/production/20/04/F2_J.K_Madhu_03.04.20_D2.png\" /></strong></p>\n\n<p>&nbsp;</p>\n\n<ul style=\"list-style-type: disc;\">\n\t<li>The <strong>tangent at any point on the field lines</strong> gives the <strong>direction of the magnetic field</strong> vector at that point.</li>\n\t<li><strong>Magnetic lines of force</strong> always <strong>emerge or start</strong> from the <strong>North Pole </strong>and <strong>terminate</strong> on the<strong> South Pole.</strong></li>\n</ul>\n\n<p><strong><u>EXPLANATION</u>:</strong></p>\n\n<ul style=\"list-style-type: disc;\">\n\t<li>A <strong>magnetic monopoles</strong> <strong>(either North Pole or South Pole) never exists alone</strong> due to which the <strong>magnetic field lines cannot emanate from a point</strong> <strong>or terminate at a point</strong>.</li>\n\t<li>The <strong>two magnetic field lines do not intersect each other</strong> because if they do it means <strong>at the point of intersect</strong> the <strong>compass needle is showing two different directions which is not possible</strong>.</li>\n\t<li>There&nbsp;<strong>can&#39;t&nbsp;be such&nbsp;straight field lines between magnetic poles&nbsp;</strong>as the&nbsp;<strong>magnetic field always form closed loops</strong>.&nbsp;</li>\n\t<li>There are <strong>continuous field lines exists inside the bar magnet.</strong>&nbsp;</li>\n</ul>\n", "pos": 0, "neg": 0}, {"n": 5, "si": 0, "text": "According to right hand thumb rule, ________ represent(s) the direction of current.", "comp": "", "opts": ["the little finger", "<span style=\"\">the fore finger</span>", "<span style=\"\">the middle finger</span>", "<span style=\"\">the thumb</span>"], "cidx": 3, "sol": "According to the right-hand thumb rule, the thumb represents the direction of the current.\u00a0The direction in which your fingers curl around the conductor represents the direction of the magnetic field lines.", "pos": 0, "neg": 0}, {"n": 6, "si": 0, "text": "<div>The magnetic field produced by a current-carrying straight wire at a point outside the wire depends</div>\n", "comp": "", "opts": ["<span style=\"\">inversely on the distance from it</span>", "<span style=\"\">directly on the distance from it</span>", "<span style=\"\">inversely at short distances and&nbsp;</span><span style=\"\">directly at large distances from it</span>", "<span style=\"\">directly on the distance (at short distances) and inversely on the&nbsp;</span><span style=\"\">distance (at long distances) from it</span>"], "cidx": 0, "sol": "The magnetic field produced by a current-carrying straight wire outside the wire is inversely proportional to the distance from it. The formula for magnetic field intensity shows that the magnetic field generated is inversely proportional to the distance from the wire. This means that as the distance from the wire increases, the magnetic field intensity decreases.", "pos": 0, "neg": 0}, {"n": 7, "si": 0, "text": "The magnetic field lines inside a current carrying long solenoid are in the form of", "comp": "", "opts": ["ellipse", "parabola", "hyperbola", "parallel straight lines"], "cidx": 3, "sol": "The magnetic field lines inside a current carrying long solenoid are in the form of parallel straight lines. This is because the magnetic field created by a current carrying wire is circular, and the field lines inside a solenoid are all aligned in the same direction.", "pos": 0, "neg": 0}, {"n": 8, "si": 0, "text": "The strong magnetic field produced inside a solenoid can be used to magnetise a piece of a magnetic material like soft iron when placed inside the coil. The magnet So formed is called as", "comp": "", "opts": ["Electromagnet", "Permanent magnet", "Paramagnet", "Diamagnet"], "cidx": 0, "sol": "The strong magnetic field inside a solenoid can magnetize a piece of magnetic material like soft iron placed within it. The magnet formed is called an electromagnet. A solenoid is a cylindrical coil of insulated copper wire with uniform magnetic field lines inside, indicating consistency throughout.", "pos": 0, "neg": 0}, {"n": 9, "si": 0, "text": "<span style=\"\">The magnetic field inside a long current-carrying solenoid</span>", "comp": "", "opts": ["<span style=\"\">decreases as we move towards the ends of the solenoid.&nbsp;</span>", "<span style=\"\">increases as we move towards the ends of the solenoid.&nbsp;</span>", "<span style=\"\">is zero along the axis of the solenoid.&nbsp;</span>", "<span style=\"\">is the same at all points inside the solenoid.&nbsp;</span>"], "cidx": 3, "sol": "The magnetic field inside a long current-carrying solenoid is uniform and the same at all points along its axis due to the closely packed turns of the solenoid and consistent current flow. Statements suggesting variation or zero field are incorrect as the field does not change inside the solenoid.", "pos": 0, "neg": 0}, {"n": 10, "si": 0, "text": "The direction of the force acting on a current carrying conductor in the presence of a magnetic field depends on:", "comp": "", "opts": ["neither the direction of the current nor the direction of the magnetic field", "the direction of the current alone", "the direction of the magnetic field alone", "the direction of both, the magnetic field and the current"], "cidx": 3, "sol": "When a current-carrying conductor is exposed to an external magnetic field, a force is experienced by it. The direction of this force is determined by Fleming's left-hand rule, where the thumb points in the direction of the force acting on the conductor. The force is perpendicular to both the direction of the current flow and the direction of the magnetic field. Therefore, the direction of the force acting on a current carrying conductor in the presence of a magnetic field depends on the direction of both, the magnetic field and the current.", "pos": 0, "neg": 0}, {"n": 11, "si": 0, "text": "<div>According to Fleming&#39;s right-hand rule, if the forefinger indicates the direction of the magnetic field and the thumb shows the direction of motion of the conductor, then the stretched middle finger will predict the direction of</div>\n", "comp": "", "opts": ["<span style=\"\">force acting on the conductor</span>", "<span style=\"\">electric field</span>", "<span style=\"\">induced current</span>", "<span style=\"\">current</span>"], "cidx": 2, "sol": "<p><strong><u>CONCEPT:</u></strong></p>\n\n<ul>\n\t<li><strong>Faraday&#39;s Law of electromagnetic induction&nbsp;</strong>states that when a conductor <strong>moves</strong> inside a&nbsp;<strong>Magnetic Field, </strong>an electric current induces in the conductor.</li>\n\t<li><span style=\"font-weight: 700;\">Fleming&#39;s right-hand rule:</span>\n\t<ul>\n\t\t<li>According to Fleming&#39;s right-hand rule, the thumb, forefinger, and middle finger of the right hand are stretched to be perpendicular to each other and if the&nbsp;<span style=\"font-weight: 700;\">thumb&nbsp;</span>represents the&nbsp;<span style=\"font-weight: 700;\">direction of the movement of the conductor</span>, the&nbsp;<span style=\"font-weight: 700;\">fore-finger represents the direction of the magnetic field</span>, then the<span style=\"font-weight: 700;\">&nbsp;middle finger represents the direction of the induced current.</span></li>\n\t\t<li>It is used used to&nbsp;<span style=\"font-weight: 700;\">determine the direction of current in a generator&#39;s windings.</span></li>\n\t</ul>\n\t</li>\n</ul>\n\n<p>&nbsp;</p>\n\n<p style=\"\"><span style=\"font-weight: 700;\">\u200b</span><img alt=\"\" src=\"https://storage.googleapis.com/tb-img/production/21/06/F2_Prakash_Ravi_21.06.21_D1.png\" /></p>\n\n<p><strong><u>EXPLANATION:</u></strong></p>\n\n<ul>\n\t<li>From the figure, it is clear that i<span style=\"\">f the <strong>forefinger indicates the direction of the magnetic field</strong> and the <strong>thumb shows the direction of motion of the conductor</strong>, then the <strong>stretched middle finger will predict the direction of the&nbsp;induced current.</strong></span></li>\n</ul>\n\n<p><u><strong><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/additional-information-image.png\" width=\"26px\" /><strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Additional Information</u></span></strong></span></strong></u></p>\n\n<ul>\n\t<li>Fleming&#39;s Left-Hand Rule states that if we keep our Fore Finger in the direction of the Magnetic Field, Middle Finger in the direction of the Current then the thumb directs the direction of the Force experienced by the conductor.</li>\n</ul>\n", "pos": 0, "neg": 0}, {"n": 12, "si": 0, "text": "Which of the following devices does not involve the principle of &lsquo;magnetic effect of electric current&rsquo; in its working?", "comp": "", "opts": ["Motor", "Generator", "Electric Heater", "Electric Bell"], "cidx": 2, "sol": "An electric heater does not involve the principle of the magnetic effect of electric current in its working.\u00a0Electric heaters work by using the Joule effect, which is the heating effect of an electric current flowing through a resistor.\u00a0", "pos": 0, "neg": 0}, {"n": 13, "si": 0, "text": "<p>An electron enters a magnetic field at right angles to it, as shown in Figure. The direction of force acting on the electron will be-</p>\n\n<p><img alt=\"\" src=\"https://storage.googleapis.com/tb-img/production/22/11/F1_Savita_Teaching_10-11-22_D1.png\" style=\"width: 262px; height: 158px;\" /></p>\n", "comp": "", "opts": ["<span style=\"\">to the right</span>", "<span style=\"\">to the left</span>", "<span style=\"\">out of the page</span>", "<span style=\"\">into the page</span>"], "cidx": 3, "sol": "<p>The correct answer is <u><strong>option 4 i.e.&nbsp;<span style=\"\">into the page.</span></strong></u></p>\n\n<p><u><strong><span style=\"\">Concept:</span></strong></u></p>\n\n<p style=\"\"><span style=\"font-weight: 700;\">Fleming&#39;s left-hand rule</span></p>\n\n<ul style=\"\">\n\t<li><span style=\"font-weight: 700;\">Thumb:</span>&nbsp;It points towards the&nbsp;<span style=\"font-weight: 700;\">direction of force (F)</span></li>\n\t<li><span style=\"font-weight: 700;\">Middle Finger:</span>&nbsp;It represents the<span style=\"font-weight: 700;\">&nbsp;direction of the current (I)</span></li>\n\t<li><span style=\"font-weight: 700;\">Index Finger:</span>&nbsp;It represents the&nbsp;<span style=\"font-weight: 700;\">direction of the magnetic field (B)</span></li>\n</ul>\n\n<p><img src=\"https:https://storage.googleapis.com/tb-img/production/19/05/GATE%20EE_Reported_51.PNG\" style=\"\" /></p>\n\n<ul style=\"\">\n\t<li>Fleming&#39;s left-hand rule is used for&nbsp;<span style=\"font-weight: 700;\">e</span><span style=\"font-weight: 700;\">lectric motors.&nbsp;</span></li>\n\t<li>Fleming&#39;s left-hand&nbsp;rule is used to determine the&nbsp;<span style=\"font-weight: 700;\">direction of the magnetic force&nbsp;</span>acting in an electric motor.</li>\n</ul>\n\n<p><u><strong>Explanation:</strong></u></p>\n\n<ul>\n\t<li>The direction of force is perpendicular to the direction of magnetic field and current as given by<strong> Fleming&rsquo;s left-hand rule.&nbsp;</strong></li>\n\t<li>The direction of current is taken opposite to the direction of motion of electrons.&nbsp;</li>\n\t<li>Here the magnetic field is to the right, and the current is flowing upwards (opposite to the flow of electrons).</li>\n\t<li>Therefore, <strong><u>the force is directed into the page.</u></strong></li>\n</ul>\n\n<p><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/additional-information-image.png\" width=\"26px\" /><strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Additional Information</u></span></strong></span></p>\n\n<p style=\"\"><span style=\"font-weight: 700;\">Fleming&#39;s Right-Hand Rule:</span></p>\n\n<ul style=\"\">\n\t<li><span style=\"font-weight: 700;\">Fleming&#39;s right-hand rule:</span>&nbsp;</li>\n\t<li>Stretch your thumb, forefinger, and middle finger perpendicular to each other.&nbsp;</li>\n\t<li><span style=\"font-weight: 700;\">Thumb</span>&nbsp;is directed toward<span style=\"font-weight: 700;\">&nbsp;the motion of the conductor</span>.</li>\n\t<li><span style=\"font-weight: 700;\">Forefinger&nbsp;</span>points in<span style=\"font-weight: 700;\">&nbsp;direction</span>&nbsp;of the&nbsp;<span style=\"font-weight: 700;\">magnetic field.</span>&nbsp;</li>\n\t<li>Then&nbsp;<span style=\"font-weight: 700;\">middle finger</span>&nbsp;shows the<span style=\"font-weight: 700;\">&nbsp;direction</span>&nbsp;of<span style=\"font-weight: 700;\">&nbsp;the induced current</span>&nbsp;in a conductor.&nbsp;</li>\n\t<li>It is used to determine the direction of current in the generator&#39;s winding.</li>\n\t<li>Fleming&#39;s right-hand rule is used for<span style=\"font-weight: 700;\">&nbsp;electric generators</span>.</li>\n\t<li>Fleming&#39;s right-hand rule is used to determine the<span style=\"font-weight: 700;\">&nbsp;direction of induced curren</span>t when a conductor moves in a magnetic field.</li>\n</ul>\n\n<p><span style=\"font-weight: 700; \"><img alt=\"\" src=\"https://storage.googleapis.com/tb-img/production/20/08/F2_Shubham_Madhu_07.08.20_D3.png\" /></span></p>\n", "pos": 0, "neg": 0}, {"n": 14, "si": 0, "text": "A positively charged particle projected towards the west is deflected towards the north by a magnetic field. What is the direction of the magnetic field?", "comp": "", "opts": ["towards the south", "towards the east", "downwards", "upwards"], "cidx": 3, "sol": "The magnetic field direction is upwards. Using Fleming's Left-hand Rule, the thumb indicates the force (north), the forefinger represents the magnetic field, and the middle finger shows current direction (west, same as the positively charged particle). Thus, the magnetic field points upwards.", "pos": 0, "neg": 0}, {"n": 15, "si": 0, "text": "MRI scans produce detailed images of the organs and tissues in the body. What is the full form of MRI?", "comp": "", "opts": ["Magnified Retrieved Ionizing&nbsp;", "Magnetic Resonance Imaging&nbsp;", "Magnetic Resource Intersection&nbsp;", "Magnified Resource Imaging"], "cidx": 1, "sol": "<span style=\"\">MRI scans produce detailed images of the organs and tissues in the body. <strong>MRI stands for\u00a0Magnetic Resonance Imaging</strong>. It\u00a0</span>is a test that uses powerful magnets, radio waves, and a computer to make detailed pictures of organs and tissues within the body. MRIs employ powerful magnets which produce a strong magnetic field that forces protons in the body to align with that field.", "pos": 0, "neg": 0}, {"n": 16, "si": 0, "text": "The connecting cable of electrical appliances like electric iron, water heater or room heater contains three insulated copper wires of three different colours-red, green and black. Which one of the following is the correct colour code?", "comp": "", "opts": ["Red-live wire, Green-neutral wire, Black-ground wire", "Red-neutral wire, Green-ground wire, Black-live wire", "Red-live wire, Green-ground wire, Black-neutral wire", "Red-ground wire, Green-live wire, Black-neutral wire"], "cidx": 2, "sol": "<p><u><strong>CONCEPT</strong></u><strong>:</strong></p>\n\n<ul>\n\t<li>The <strong>device </strong>which uses&nbsp;<strong>electricity&nbsp;</strong>to do a function is called an electrical appliance.</li>\n\t<li><strong>For example</strong>&nbsp;electric iron, water heater, or room heater.</li>\n\t<li><strong>Resistor Colour Coding</strong>&nbsp;is a method that uses <strong>color bands</strong> <strong>to identify a&nbsp;resistor&rsquo;s&nbsp;resistance value</strong> and its <strong>percentage tolerance</strong> easily.</li>\n</ul>\n\n<p>There are three types of wires in connecting cables:</p>\n\n<p><strong>1. Live wire: </strong></p>\n\n<p>The wire <strong>which carries electric current</strong> to the <strong>appliances </strong>is called a&nbsp;<strong>live wire.</strong></p>\n\n<p><strong>2. Neutral wire: </strong></p>\n\n<p>The wire <strong>which completes the circuit</strong> by forming a way to <strong>current back to the mains</strong> is called a <strong>Neutral wire. </strong>The <strong>neutral</strong>&nbsp;<strong>wire </strong>is at <strong>zero volts generally</strong>.</p>\n\n<p><strong>3. Earth wire:</strong></p>\n\n<p>The wire of <strong>very low resistance</strong> which is generally <strong>connected to the earth </strong>is called&nbsp;<strong>earth wire.</strong></p>\n\n<p><u><strong>EXPLANATION</strong></u><strong>:</strong></p>\n\n<ul>\n\t<li>The <strong>color </strong>of the&nbsp;<strong>live wire</strong> is taken as <strong>red</strong> in which <strong>current flows to the appliances</strong>.</li>\n\t<li>The <strong>color </strong>of the&nbsp;<strong>neutral</strong> <strong>wire </strong>is taken as <strong>black</strong> which <strong>completes the circuit</strong>.</li>\n\t<li>The color of the&nbsp;<strong>earth wire</strong>&nbsp;taken is <strong>green</strong>. Hence option 3&nbsp;is correct.</li>\n</ul>\n", "pos": 0, "neg": 0}, {"n": 17, "si": 0, "text": "When the metal body of the instrument is placed in earth contact, what does it protect the equipment from?", "comp": "", "opts": ["Breakdown voltage&nbsp;", "Over current", "Leakage <span style=\"\">c</span>urrent", "Under current"], "cidx": 2, "sol": "<p><u><strong><span style=\"\">Earth Wire:</span></strong></u></p>\n\n<p>The earth wire is a&nbsp;wire with low resistance and a high melting point that avoids live wire overloading and current leakage through the ground.</p>\n\n<p>The function of an earth wire:</p>\n\n<ul>\n\t<li><strong><span style=\"\">When the metal body of the instrument is placed in earth contact, the equipment is protected from the leakage current.</span></strong></li>\n\t<li>Earthing wire&nbsp;provides an alternate channel for electricity to go back to the source rather than via anybody who comes into contact with a potentially harmful device or electrical box.</li>\n\t<li>The metallic body of electric appliances is connected to earth wire so that any leakage of electric current is transferred to the ground.&nbsp;</li>\n</ul>\n", "pos": 0, "neg": 0}, {"n": 18, "si": 0, "text": "When two phase wires or one phase wire and the neutral wire make direct contact due to insulation breakdown, an exceedingly large current will flow in the circuit. This condition is called:", "comp": "", "opts": ["earth fault", "overload current", "short circuit", "electric shock"], "cidx": 2, "sol": "A short circuit is when an unintended path with low impedance allows an excessive current to flow through the circuit, causing damage. Fuses, circuit breakers or overload protection can prevent damage. During a short circuit, the current generates heat, which can damage the conductor. The heat generated is proportional to the current and resistance of the conductor, and aluminum has the highest resistance and lowest melting point, making it the most susceptible to damage. Heat generated is calculated as I2Rt.", "pos": 0, "neg": 0}, {"n": 19, "si": 0, "text": "The safety device in electrical appliance is&nbsp;", "comp": "", "opts": ["<span style=\"\">Connecting wires</span>", "<span style=\"\">Resistors&nbsp;</span>", "<span style=\"\">Fuse&nbsp;</span>", "<span style=\"\">Battery&nbsp;</span>"], "cidx": 2, "sol": "<p style=\"\">The correct answer is&nbsp;<u><strong><span style=\"\">Fuse</span></strong></u>.</p>\n\n<p style=\"\"><span style=\"display: flex; gap: 6px; align-items: center;\"><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/key-point-image.png\" width=\"26px\" /><strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Key Points</u></span></strong></span></span></p>\n\n<ul style=\"\">\n\t<li><span style=\"font-weight: 700;\">Fuse is an electrical safety device&nbsp;</span>&nbsp;used to protect an electrical or electronic device from over currents.</li>\n\t<li>The electric fuse is connected&nbsp;to the&nbsp;<span style=\"font-weight: 700;\">live wire</span>.</li>\n\t<li>When the current above the rated value of the fuse flows through the fuse, the heat generated will cause the fuse wire to melt, thereby breaking the connection.\n\t<ul>\n\t\t<li><span style=\"font-weight: 700;\">An electric fuse</span>&nbsp;is a protective device that protects electrical equipment in the circuit by breaking the circuit when there is a short circuit.</li>\n\t\t<li>It contains a fuse wire which has a&nbsp;<span style=\"font-weight: 700;\">low melting point</span>, it allows normal current to pass through it safely but if there is any short circuit fuse wire can&rsquo;t withstand the heat produced by that current (infinite current) so it melts and breaks the circuit</li>\n\t\t<li>Hence fuse wire used to have a&nbsp;<span style=\"font-weight: 700;\">low melting point and high resistance</span>&nbsp;to avoid overload or short circuit.</li>\n\t\t<li>Whereas the fuse rating of electrical fuse is the maximum amount of current can pass through it without melting the fuse wire.</li>\n\t</ul>\n\t</li>\n</ul>\n\n<p style=\"\"><span style=\"display: flex; gap: 6px; align-items: center;\"><span style=\"display: flex;gap: 6px;align-items: center;\"><img height=\"26px\" src=\"//cdn.testbook.com/resources/lms_creative_elements/additional-information-image.png\" width=\"26px\" /><strong><span style=\"vertical-align: middle;font-size: 21px;\"><u>Additional Information</u></span></strong></span>&nbsp;</span></p>\n\n<ul style=\"\">\n\t<li>The material used for&nbsp;<span style=\"font-weight: 700;\">fuse</span>&nbsp;elements must be of:\n\n\t<ul>\n\t\t<li>Low melting point, low ohmic loss.</li>\n\t\t<li>High resistivity.</li>\n\t\t<li>Low cost and free from detraction.</li>\n\t\t<li>The material used for making fuse element has a low melting point such as tin, lead, or zinc.</li>\n\t\t<li>A low melting point is, however, available with a high specific resistance metal.</li>\n\t\t<li>The material mainly used for fuse elements are tin, lead, silver, copper, zinc, aluminium,&nbsp; and an alloy of lead and tin.</li>\n\t</ul>\n\t</li>\n</ul>\n", "pos": 0, "neg": 0}, {"n": 20, "si": 0, "text": "What happens to the magnetic field produced by a given current in the conductor when the distance increases?", "comp": "", "opts": ["<span style=\"\">It decreases</span>", "<span style=\"\">It stops</span>", "<span style=\"\">It increases</span>", "<span style=\"\">It stays the same</span>"], "cidx": 0, "sol": "The magnetic field produced by a given current in a conductor decreases as the distance from the conductor increases. A metallic wire carrying an electrical current generates a magnetic field, and its magnitude reduces with increasing distance. Magnetic fields are created by moving electric charges, such as those in current-carrying conductors.", "pos": 0, "neg": 0}];
+var SEC_NAMES  = ["Test"];
+var SEC_QNUMS  = [[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]];
+var ANALYSIS   = {};   // attempt/rank stats from Testbook (may be empty)
+var TOTAL      = 20;
+var NUM_SECS   = SEC_NAMES.length;
+
+// State
+var answers   = {};  // qnum(str) -> optIdx or -1
+var marked    = {};  // qnum(str) -> bool
+var qTimes    = {};  // qnum(str) -> seconds spent
+var qVisited  = {};  // qnum(str) -> bool
+var submitted = false;
+var reattempt = true;
+
+var curQ   = 1;       // 1-based
+var curSec = 0;
+var curMode = 'attempt'; // 'attempt' | 'view'
+var solFilter = -1;   // -1 = all sections, else section index
+
+// timer
+var timerSecs = 54000;
+var timerInterval = null;
+var paused = false;
+var qStartTime = Date.now();
+
+// init
+Object.keys(Q_MAP).forEach(function(k){
+  answers[k] = -1;
+  marked[k]  = false;
+  qTimes[k]  = 0;
+  qVisited[k] = false;
+});
+
+// ══════════════════════════════════════════
+// BUILD DOM
+// ══════════════════════════════════════════
+function buildAll() {
+  buildSecTabs();
+  buildAttemptCards();
+  buildSidePanel();
+  buildSolQRow();
+  buildSolSecCircles();
+  buildViewCards();
+  goToQ(1);
+  startTimer();
+}
+
+function buildSecTabs() {
+  var t = document.getElementById('sec-tabs');
+  t.innerHTML = '';
+  SEC_NAMES.forEach(function(name, i) {
+    var b = document.createElement('button');
+    b.className = 'stab' + (i===0?' active':'');
+    b.textContent = name;
+    b.onclick = function(){ secTabClick(i); };
+    t.appendChild(b);
+  });
+}
+
+function buildAttemptCards() {
+  var body = document.getElementById('attempt-body');
+  body.innerHTML = '';
+  Q_DATA.forEach(function(q) {
+    var div = document.createElement('div');
+    div.className = 'qcard-attempt';
+    div.id = 'acard' + q.n;
+    div.innerHTML = buildAttemptCard(q);
+    body.appendChild(div);
+  });
+}
+
+function buildAttemptCard(q) {
+  var pos = q.pos || ''; var neg = q.neg || '';
+  var badges = '';
+  if(pos) badges += '<span class="badge-pos">+ ' + pos + '</span>';
+  if(neg) badges += '<span class="badge-neg">- ' + neg + '</span>';
+
+  var comp = q.comp ? '<div class="passage">' + q.comp + '</div>' : '';
+
+  var opts = '';
+  q.opts.forEach(function(ot, oi) {
+    opts += '<div class="opt-a" id="opta_' + q.n + '_' + oi + '" onclick="selectOpt(' + q.n + ',' + oi + ')">' +
+      '<span class="opt-num">' + (oi+1) + '.</span>' +
+      '<span class="opt-body-a">' + ot + '</span>' +
+      '<span class="opt-icon" id="oicon_' + q.n + '_' + oi + '"></span>' +
+      '</div>';
+  });
+
+  return '<div class="qrow-hdr">' +
+    '<div class="qnum-circle" id="qnc' + q.n + '">' + q.n + '</div>' +
+    '<div class="qtimer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span id="qt' + q.n + '">00:00</span></div>' +
+    badges +
+    '<div class="qicons">' +
+      '<button class="qicon-btn" id="qibookmark' + q.n + '" onclick="toggleBookmark(' + q.n + ',event)" title="Bookmark">🔖</button>' +
+      '<button class="qicon-btn" id="qistar' + q.n + '" onclick="toggleStar(' + q.n + ',event)" title="Mark">☆</button>' +
+    '</div>' +
+    '</div>' +
+    '<div class="qcard-body-a">' +
+    comp +
+    '<div class="qtext">' + q.text + '</div>' +
+    '<div class="opts-wrap">' + opts + '</div>' +
+    '</div>';
+}
+
+function buildSidePanel() {
+  var sp = document.getElementById('sp-sections');
+  sp.innerHTML = '';
+  SEC_NAMES.forEach(function(name, si) {
+    var block = document.createElement('div');
+    block.className = 'sp-sec-block';
+    block.id = 'spblock' + si;
+    block.innerHTML =
+      '<div class="sp-sec-hdr" onclick="toggleSpSec(' + si + ')">' +
+        '<span>' + name + '</span>' +
+        '<span id="sp-arrow' + si + '">∧</span>' +
+      '</div>' +
+      '<div class="sp-sec-stats" id="spstats' + si + '"></div>' +
+      '<div class="sp-pal" id="sppal' + si + '"></div>';
+    sp.appendChild(block);
+  });
+  // Build palette buttons
+  Q_DATA.forEach(function(q) {
+    var btn = document.createElement('button');
+    btn.className = 'pal-btn';
+    btn.id = 'palbtn' + q.n;
+    btn.textContent = q.n;
+    btn.onclick = function(){ goToQ(q.n); closePanel(); };
+    document.getElementById('sppal' + q.si).appendChild(btn);
+  });
+  refreshPalette();
+}
+
+function buildSolQRow() {
+  var row = document.getElementById('sol-qrow');
+  row.innerHTML = '';
+  Q_DATA.forEach(function(q) {
+    var btn = document.createElement('button');
+    btn.className = 'sol-qbtn';
+    btn.id = 'sqbtn' + q.n;
+    btn.textContent = q.n;
+    btn.onclick = function(){ solScrollToQ(q.n); };
+    row.appendChild(btn);
+  });
+}
+
+function buildViewCards() {
+  var body = document.getElementById('view-body');
+  body.innerHTML = '';
+  Q_DATA.forEach(function(q) {
+    var div = document.createElement('div');
+    div.className = 'sol-card';
+    div.id = 'vcard' + q.n;
+    div.innerHTML = buildViewCard(q);
+    body.appendChild(div);
+  });
+}
+
+function buildViewCard(q) {
+  var pos = q.pos||''; var neg = q.neg||'';
+  var badges = '';
+
+  var myAns   = answers[String(q.n)];
+  var correct = q.cidx;
+
+  // Status badge — show whether the user skipped / got it right / got it wrong
+  if(myAns === -1 || myAns === undefined) {
+    badges += '<span class="status-badge status-skip">⏭ Skipped</span>';
+  } else if(myAns === correct) {
+    badges += '<span class="status-badge status-ok">✓ Correct</span>';
+  } else {
+    badges += '<span class="status-badge status-err">✗ Incorrect</span>';
+  }
+
+  if(pos) badges += '<span class="badge-pos">+ '+pos+'</span>';
+  if(neg) badges += '<span class="badge-neg">- '+neg+'</span>';
+
+  var comp = q.comp ? '<div class="passage">'+q.comp+'</div>' : '';
+
+  var opts = '';
+  q.opts.forEach(function(ot, oi) {
+    var cls = 'opt-sol';
+    var icon = '';
+    var youLabel = '';
+    var isCorrect = (oi === correct);
+    var isMine    = (myAns !== -1 && myAns !== undefined && oi === myAns);
+
+    if(isCorrect) {
+      cls += ' sol-correct';
+      icon = '<span class="opt-sol-icon" style="color:#4caf50;font-size:18px">✓</span>';
+    }
+    if(isMine && !isCorrect) {
+      cls += ' sol-wrong-sel';
+      icon = '<span class="opt-sol-icon" style="color:#f44336;font-size:18px">✗</span>';
+    }
+    if(isMine) {
+      youLabel = '<span class="your-answer-badge">Your Answer</span>';
+    }
+
+    opts += '<div class="' + cls + '">' +
+      '<span class="opt-sol-num">' + (oi+1) + '.</span>' +
+      '<span class="opt-sol-body">' + ot + '</span>' +
+      youLabel +
+      icon +
+      '</div>';
+  });
+
+  var correctAns = correct + 1;
+  var pctHtml = '<span class="correct-pct">-- got this right</span>';
+
+  var solHtml = '';
+  if(q.sol) {
+    solHtml = '<div class="solution-section">' +
+      '<div class="sol-heading">Solution</div>' +
+      '<div class="sol-text">' + q.sol + '</div>' +
+      '</div>';
+  }
+
+  var timeSpent = qTimes[String(q.n)] || 0;
+  var ts = timeSpent < 3 ? timeSpent + 'sec' : Math.floor(timeSpent/60) ? Math.floor(timeSpent/60)+'min '+( timeSpent%60)+'sec' : timeSpent+'sec';
+
+  return '<div class="sol-card-hdr">' +
+    '<div class="qnum-circle ' + stateClass(q.n) + '" style="width:28px;height:28px;font-size:12px">' + q.n + '</div>' +
+    '<div class="qtimer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>' + ts + '</div>' +
+    badges +
+    '</div>' +
+    '<div class="sol-card-body">' +
+    comp +
+    '<div class="qtext">' + q.text + '</div>' +
+    '<div class="opts-wrap" style="margin-top:14px">' + opts + '</div>' +
+    '<div class="correct-bar"><span>Correct Answers Is: ' + correctAns + '</span>' + pctHtml + '</div>' +
+    solHtml +
+    '</div>';
+}
+
+// ══════════════════════════════════════════
+// NAVIGATION
+// ══════════════════════════════════════════
+function goToQ(n) {
+  // save time for previous question
+  if(curQ && curMode === 'attempt') {
+    qTimes[String(curQ)] += Math.round((Date.now() - qStartTime) / 1000);
+    qVisited[String(curQ)] = true;
+    // update per-question timer display
+    var ts = qTimes[String(curQ)];
+    var el = document.getElementById('qt' + curQ);
+    if(el) el.textContent = (ts >= 60 ? Math.floor(ts/60)+':'+pad(ts%60) : '00:'+pad(ts));
+  }
+  // hide previous card
+  var prevCard = document.getElementById('acard' + curQ);
+  if(prevCard) prevCard.classList.remove('active-card');
+
+  qStartTime = Date.now();
+  curQ = n;
+  qVisited[String(n)] = true;
+
+  var q = Q_DATA[n-1];
+  curSec = q.si;
+  // update sec tabs
+  document.querySelectorAll('.stab').forEach(function(b,i){
+    b.classList.toggle('active', i === curSec);
+  });
+  // show current card only
+  var card = document.getElementById('acard' + n);
+  if(card) {
+    card.classList.add('active-card');
+    window.scrollTo(0, 0);
+  }
+  refreshPalette();
+}
+
+function secTabClick(si) {
+  curSec = si;
+  document.querySelectorAll('.stab').forEach(function(b,i){
+    b.classList.toggle('active', i===si);
+  });
+  // go to first q of this section
+  if(SEC_QNUMS[si] && SEC_QNUMS[si].length) goToQ(SEC_QNUMS[si][0]);
+}
+
+function saveAndNext() {
+  // just advance
+  nextQ();
+}
+
+function markAndNext() {
+  marked[String(curQ)] = true;
+  refreshPalette();
+  updateQCircle(curQ);
+  nextQ();
+}
+
+function clearCurrent() {
+  answers[String(curQ)] = -1;
+  marked[String(curQ)] = false;
+  renderOpts(curQ);
+  updateQCircle(curQ);
+  refreshPalette();
+}
+
+function nextQ() {
+  if(curQ < TOTAL) goToQ(curQ + 1);
+}
+
+function prevQ() {
+  if(curQ > 1) goToQ(curQ - 1);
+}
+
+// ══════════════════════════════════════════
+// OPTION SELECT
+// ══════════════════════════════════════════
+function selectOpt(qn, oi) {
+  if(submitted && !reattempt) return;
+  if(submitted && reattempt) {
+    // reattempt mode: allow re-selection
+    answers[String(qn)] = oi;
+    renderOpts(qn);
+    return;
+  }
+  // toggle
+  if(answers[String(qn)] === oi) {
+    answers[String(qn)] = -1;
+  } else {
+    answers[String(qn)] = oi;
+  }
+  renderOpts(qn);
+  updateQCircle(qn);
+  refreshPalette();
+}
+
+function renderOpts(qn) {
+  var q = Q_DATA[qn-1];
+  q.opts.forEach(function(_, oi) {
+    var el = document.getElementById('opta_' + qn + '_' + oi);
+    if(!el) return;
+    el.classList.remove('sel','reveal-correct','reveal-wrong');
+    var icon = document.getElementById('oicon_' + qn + '_' + oi);
+    if(icon) icon.innerHTML = '';
+
+    if(submitted && !reattempt) {
+      if(oi === q.cidx) {
+        el.classList.add('reveal-correct');
+        if(icon) icon.innerHTML = '<span style="color:#4caf50;font-size:18px">✓</span>';
+      } else if(oi === answers[String(qn)] && answers[String(qn)] !== q.cidx) {
+        el.classList.add('reveal-wrong');
+        if(icon) icon.innerHTML = '<span style="color:#f44336">✗ <span style="color:#aaa;font-size:12px">○</span> <span style="color:#4caf50">↺</span></span>';
+      }
+    } else if(answers[String(qn)] === oi) {
+      el.classList.add('sel');
+    }
+  });
+}
+
+// ══════════════════════════════════════════
+// Q CIRCLE / PALETTE
+// ══════════════════════════════════════════
+function stateClass(qn) {
+  if(submitted) {
+    var ans = answers[String(qn)];
+    var correct = Q_MAP[String(qn)].correct;
+    if(ans === -1) return '';
+    return ans === correct ? 'correct' : 'wrong';
+  }
+  if(marked[String(qn)]) return 'marked';
+  if(answers[String(qn)] !== -1) return 'attempted';
+  return '';
+}
+
+function updateQCircle(qn) {
+  var el = document.getElementById('qnc' + qn);
+  if(!el) return;
+  el.className = 'qnum-circle ' + stateClass(qn);
+}
+
+function refreshPalette() {
+  // update palette buttons
+  Q_DATA.forEach(function(q) {
+    var btn = document.getElementById('palbtn' + q.n);
+    if(!btn) return;
+    btn.className = 'pal-btn';
+    var sc = stateClass(q.n);
+    if(sc === 'attempted') btn.classList.add('p-attempted');
+    else if(sc === 'marked') btn.classList.add('p-marked');
+    else if(sc === 'correct') btn.classList.add('p-correct');
+    else if(sc === 'wrong') btn.classList.add('p-wrong');
+    if(q.n === curQ) btn.classList.add('p-current');
+  });
+  // update section stats
+  SEC_NAMES.forEach(function(_, si) {
+    var qns = SEC_QNUMS[si];
+    var att=0, mrk=0, unatt=0, unseen=0;
+    qns.forEach(function(qn) {
+      if(marked[String(qn)]) mrk++;
+      else if(answers[String(qn)] !== -1) att++;
+      else if(!qVisited[String(qn)]) unseen++;
+      else unatt++;
+    });
+    var el = document.getElementById('spstats' + si);
+    if(el) el.innerHTML =
+      '<div class="sp-stat"><div class="dot" style="background:#f44336"></div><span style="color:#f44336">★ '+mrk+'</span></div>' +
+      '<div class="sp-stat"><div class="dot" style="background:#2196f3"></div><span>'+att+'</span></div>' +
+      '<div class="sp-stat"><div class="dot" style="background:#bbb"></div><span>'+unatt+'</span></div>' +
+      '<div class="sp-stat"><div class="dot" style="border:1.5px solid #ccc;background:#fff"></div><span>'+unseen+'</span></div>';
+  });
+  // update q circles for all
+  Q_DATA.forEach(function(q) { updateQCircle(q.n); });
+}
+
+function toggleSpSec(si) {
+  var pal = document.getElementById('sppal'+si);
+  var arrow = document.getElementById('sp-arrow'+si);
+  if(!pal) return;
+  if(pal.style.display === 'none') {
+    pal.style.display = '';
+    if(arrow) arrow.textContent = '∧';
+  } else {
+    pal.style.display = 'none';
+    if(arrow) arrow.textContent = '∨';
+  }
+}
+
+// ══════════════════════════════════════════
+// BOOKMARK / STAR
+// ══════════════════════════════════════════
+function toggleBookmark(qn, e) {
+  e.stopPropagation();
+  var btn = document.getElementById('qibookmark'+qn);
+  if(!btn) return;
+  btn.classList.toggle('bookmark-on');
+}
+function toggleStar(qn, e) {
+  e.stopPropagation();
+  marked[String(qn)] = !marked[String(qn)];
+  var btn = document.getElementById('qistar'+qn);
+  if(btn) { btn.classList.toggle('star-on', marked[String(qn)]); btn.textContent = marked[String(qn)] ? '★' : '☆'; }
+  updateQCircle(qn);
+  refreshPalette();
+}
+
+// ══════════════════════════════════════════
+// PANEL
+// ══════════════════════════════════════════
+function openPanel() {
+  document.getElementById('side-overlay').style.display = 'block';
+  document.getElementById('side-panel').classList.add('open');
+  refreshPalette();
+}
+function closePanel() {
+  document.getElementById('side-overlay').style.display = 'none';
+  document.getElementById('side-panel').classList.remove('open');
+}
+function spTab(i) {
+  document.querySelectorAll('.sp-tab').forEach(function(b,idx){ b.classList.toggle('active',idx===i); });
+}
+
+// ══════════════════════════════════════════
+// SUBMIT
+// ══════════════════════════════════════════
+function openSubmitModal() {
+  var att=0, mrk=0;
+  Object.keys(answers).forEach(function(k){ if(answers[k]!==-1) att++; if(marked[k]) mrk++; });
+  document.getElementById('modal-attempted').textContent    = att;
+  document.getElementById('modal-unattempted').textContent  = TOTAL - att;
+  document.getElementById('modal-marked').textContent       = mrk;
+  document.getElementById('modal-timer').textContent        = document.getElementById('hdr-timer').textContent;
+  document.getElementById('submit-modal').classList.add('show');
+  closePanel();
+}
+function closeSubmitModal() {
+  document.getElementById('submit-modal').classList.remove('show');
+}
+function confirmSubmit() {
+  closeSubmitModal();
+  submitted = true;
+  clearInterval(timerInterval);
+  // reveal all opts in attempt mode
+  Q_DATA.forEach(function(q) { renderOpts(q.n); });
+  refreshPalette();
+  // show analysis page
+  showAnalysis();
+}
+
+function normCdf(z) {
+  // Abramowitz-Stegun approximation of the standard normal CDF.
+  var t = 1/(1+0.2316419*Math.abs(z));
+  var d = 0.3989423*Math.exp(-z*z/2);
+  var p = d*t*(0.3193815+t*(-0.3565638+t*(1.781478+t*(-1.821256+t*1.330274))));
+  return z>0 ? 1-p : p;
+}
+
+function renderRank(score, maxScore) {
+  var card = document.getElementById('ana-rank-card');
+  var A = ANALYSIS || {};
+  var attempts = A.attempts || 0;
+  var maxMarks = A.maxMarks || maxScore || 0;
+  var topper   = A.topperMarks || 0;
+  var avg      = A.avgMarks;
+  // Nothing useful to estimate from → hide the card entirely.
+  if(!attempts && (avg===undefined||avg===null) && !topper) { card.style.display='none'; return; }
+  // Approximate the score distribution as a normal curve.
+  if(avg===undefined||avg===null) avg = topper ? topper*0.45 : maxMarks*0.35;
+  var std = (topper && topper>avg) ? (topper-avg)/3 : Math.max(1,(maxMarks||1)*0.15);
+  if(std<=0) std = Math.max(1,(maxMarks||1)*0.15);
+  var z = (score-avg)/std;
+  var pct = normCdf(z)*100;
+  if(topper && score>=topper) pct = 99.9;
+  pct = Math.max(0.1, Math.min(99.9, pct));
+  document.getElementById('ana-percentile').textContent = pct.toFixed(1) + ' %ile';
+  if(attempts) {
+    var rank = Math.max(1, Math.round((1-pct/100)*attempts));
+    if(topper && score>=topper) rank = 1;
+    document.getElementById('ana-rank').textContent = '#' + rank.toLocaleString();
+    document.getElementById('ana-attempts').textContent = attempts.toLocaleString();
+  } else {
+    document.getElementById('ana-rank').textContent = '-';
+    document.getElementById('ana-attempts').textContent = '-';
+  }
+  var meta = [];
+  if(topper) meta.push('Topper: ' + (topper%1===0?topper:topper.toFixed(1)) + ' / ' + maxMarks);
+  if(A.avgMarks!==undefined && A.avgMarks!==null) meta.push('Avg: ' + (A.avgMarks%1===0?A.avgMarks:A.avgMarks.toFixed(1)));
+  if(A.cutoff) meta.push('Cutoff: ' + A.cutoff);
+  meta.push('Estimated from Testbook attempt data — actual rank may vary.');
+  document.getElementById('ana-rank-meta').innerHTML = meta.join(' &nbsp;•&nbsp; ');
+  card.style.display = 'block';
+}
+
+function showAnalysis() {
+  var totalCorrect=0, totalWrong=0, totalSkip=0;
+  var totalScore=0, maxScore=0;
+  Q_DATA.forEach(function(q) {
+    var ans = answers[String(q.n)];
+    var pos = Q_MAP[String(q.n)].pos || 1;
+    var neg = Q_MAP[String(q.n)].neg || 0;
+    maxScore += pos;
+    if(ans === -1) { totalSkip++; }
+    else if(ans === q.cidx) { totalCorrect++; totalScore += pos; }
+    else { totalWrong++; totalScore -= neg; }
+  });
+  var attempted = totalCorrect + totalWrong;
+  var accuracy = attempted > 0 ? Math.round((totalCorrect / attempted) * 100) : 0;
+
+  document.getElementById('ana-score').textContent = totalScore % 1 === 0 ? totalScore : totalScore.toFixed(2);
+  document.getElementById('ana-max').textContent = maxScore % 1 === 0 ? maxScore : maxScore.toFixed(2);
+  document.getElementById('ana-accuracy').textContent = accuracy + ' %';
+  document.getElementById('ana-attempted').textContent = attempted + '/' + TOTAL;
+  document.getElementById('ana-correct-count').textContent = totalCorrect;
+  document.getElementById('ana-wrong-count').textContent = totalWrong;
+
+  // Estimated rank & percentile (only when Testbook attempt stats exist)
+  renderRank(totalScore, maxScore);
+
+  // Question analysis grid
+  document.getElementById('ana-grid').innerHTML =
+    '<div class="analysis-grid-item ag-correct"><div class="analysis-grid-val">' + totalCorrect + '</div><div class="analysis-grid-label">Correct</div></div>' +
+    '<div class="analysis-grid-item ag-wrong"><div class="analysis-grid-val">' + totalWrong + '</div><div class="analysis-grid-label">Incorrect</div></div>' +
+    '<div class="analysis-grid-item ag-skip"><div class="analysis-grid-val">' + totalSkip + '</div><div class="analysis-grid-label">Unattempted</div></div>' +
+    '<div class="analysis-grid-item ag-total"><div class="analysis-grid-val">' + TOTAL + '</div><div class="analysis-grid-label">Total Questions</div></div>';
+
+  // Section-wise breakdown
+  var secHtml = '';
+  SEC_NAMES.forEach(function(name, si) {
+    var qns = SEC_QNUMS[si];
+    var sc=0, wc=0, sk=0, secScore=0, secMax=0;
+    qns.forEach(function(qn) {
+      var ans = answers[String(qn)];
+      var pos = Q_MAP[String(qn)].pos || 1;
+      var neg = Q_MAP[String(qn)].neg || 0;
+      secMax += pos;
+      if(ans === -1) sk++;
+      else if(ans === Q_MAP[String(qn)].correct) { sc++; secScore += pos; }
+      else { wc++; secScore -= neg; }
+    });
+    var pct = secMax > 0 ? Math.round(Math.max(0, secScore) / secMax * 100) : 0;
+    secHtml += '<div class="analysis-bar-row">' +
+      '<span class="analysis-bar-label">' + name + '</span>' +
+      '<div class="analysis-bar-track"><div class="analysis-bar-fill" style="width:' + pct + '%;background:' + (pct >= 50 ? '#4caf50' : '#f44336') + '"></div></div>' +
+      '<span class="analysis-bar-val">' + (secScore % 1 === 0 ? secScore : secScore.toFixed(1)) + '/' + secMax + '</span>' +
+      '</div>';
+  });
+  document.getElementById('ana-sections').innerHTML = secHtml;
+
+  switchMode('analysis');
+}
+
+// ══════════════════════════════════════════
+// MODE SWITCH
+// ══════════════════════════════════════════
+function switchMode(mode) {
+  curMode = mode;
+  var isAttempt = mode === 'attempt';
+  var isView = mode === 'view';
+  var isAnalysis = mode === 'analysis';
+  document.getElementById('hdr-attempt').style.display = isAttempt ? 'flex' : 'none';
+  document.getElementById('hdr-view').style.display    = isView ? 'flex' : 'none';
+  document.getElementById('mode-attempt').style.display = isAttempt ? 'block' : 'none';
+  document.getElementById('mode-view').style.display    = isView ? 'block' : 'none';
+  document.getElementById('mode-analysis').style.display = isAnalysis ? 'block' : 'none';
+  document.getElementById('attempt-bar').style.display  = isAttempt ? 'flex' : 'none';
+  document.getElementById('sol-bar').style.display      = isView ? 'flex' : 'none';
+  document.getElementById('sec-tabs').style.display     = isAnalysis ? 'none' : 'flex';
+  if(isView) {
+    // rebuild view cards with current answer state
+    buildViewCards();
+    refreshSolQRow();
+    solScrollToQ(1);
+  }
+}
+
+function refreshSolQRow() {
+  Q_DATA.forEach(function(q) {
+    var btn = document.getElementById('sqbtn' + q.n);
+    if(!btn) return;
+    btn.className = 'sol-qbtn';
+    var ans = answers[String(q.n)];
+    if(ans === -1) btn.classList.add('sq-skip');
+    else if(ans === q.cidx) btn.classList.add('sq-correct');
+    else btn.classList.add('sq-wrong');
+  });
+}
+
+function solScrollToQ(n) {
+  curQ = n;
+  var card = document.getElementById('vcard' + n);
+  if(card) card.scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+function solNav(dir) {
+  var newQ = curQ + dir;
+  if(newQ < 1) newQ = 1;
+  if(newQ > TOTAL) newQ = TOTAL;
+  solScrollToQ(newQ);
+  document.getElementById('btn-prev').disabled = (newQ <= 1);
+  document.getElementById('btn-next').disabled = (newQ >= TOTAL);
+}
+
+function buildSolSecCircles() {
+  var container = document.getElementById('sol-sec-circles');
+  if(!container) return;
+  container.innerHTML = '';
+  var allBtn = document.createElement('button');
+  allBtn.className = 'sol-sec-circle sec-all sec-active';
+  allBtn.textContent = 'All';
+  allBtn.onclick = function() { filterSolSec(-1); };
+  allBtn.id = 'sol-sec-all';
+  container.appendChild(allBtn);
+  SEC_NAMES.forEach(function(name, i) {
+    var btn = document.createElement('button');
+    btn.className = 'sol-sec-circle';
+    btn.textContent = (i + 1);
+    btn.title = name;
+    btn.id = 'sol-sec-btn' + i;
+    btn.onclick = function() { filterSolSec(i); };
+    container.appendChild(btn);
+  });
+}
+
+function filterSolSec(si) {
+  solFilter = si;
+  var allBtn = document.getElementById('sol-sec-all');
+  if(allBtn) allBtn.classList.toggle('sec-active', si === -1);
+  SEC_NAMES.forEach(function(_, i) {
+    var btn = document.getElementById('sol-sec-btn' + i);
+    if(btn) btn.classList.toggle('sec-active', i === si);
+  });
+  Q_DATA.forEach(function(q) {
+    var card = document.getElementById('vcard' + q.n);
+    var qbtn = document.getElementById('sqbtn' + q.n);
+    var show = (si === -1 || q.si === si);
+    if(card) card.style.display = show ? 'block' : 'none';
+    if(qbtn) qbtn.style.display = show ? 'flex' : 'none';
+  });
+}
+
+// ══════════════════════════════════════════
+// REATTEMPT TOGGLE
+// ══════════════════════════════════════════
+function toggleReattempt() {
+  reattempt = !reattempt;
+  var track = document.getElementById('rt-track');
+  var thumb = document.getElementById('rt-thumb');
+  track.classList.toggle('off', !reattempt);
+  thumb.classList.toggle('on', reattempt);
+}
+
+// ══════════════════════════════════════════
+// TIMER
+// ══════════════════════════════════════════
+function startTimer() {
+  timerInterval = setInterval(function() {
+    if(paused) return;
+    timerSecs--;
+    if(timerSecs <= 0) { timerSecs = 0; clearInterval(timerInterval); confirmSubmit(); }
+    var h = Math.floor(timerSecs/3600);
+    var m = Math.floor((timerSecs%3600)/60);
+    var s = timerSecs%60;
+    var str = pad(h)+':'+pad(m)+':'+pad(s);
+    document.getElementById('hdr-timer').textContent = str;
+    document.getElementById('modal-timer').textContent = str;
+  }, 1000);
+}
+function pad(n){ return n<10?'0'+n:n; }
+function togglePause() {
+  paused = !paused;
+  document.getElementById('btn-pause').textContent = paused ? '▶' : '⏸';
+}
+
+// ══════════════════════════════════════════
+// OFFLINE SUPPORT
+// ══════════════════════════════════════════
+if(!navigator.onLine) {
+  document.getElementById('offline-notice').style.display = 'block';
+}
+window.addEventListener('offline', function() {
+  document.getElementById('offline-notice').style.display = 'block';
+});
+window.addEventListener('online', function() {
+  document.getElementById('offline-notice').style.display = 'none';
+});
+document.addEventListener('error', function(e) {
+  if(e.target.tagName === 'IMG' && !e.target.dataset.fixed) {
+    e.target.dataset.fixed = '1';
+    var src = e.target.getAttribute('src') || '';
+    // Fix protocol-relative URL
+    if(src.indexOf('//') === 0) {
+      e.target.src = 'https:' + src;
+      return;
+    }
+    // Show small placeholder only after fixing attempt
+    e.target.style.cssText = 'max-width:100%;min-height:40px;background:#f5f5f5;border:1px dashed #ddd;border-radius:4px';
+    e.target.alt = navigator.onLine ? 'Image failed to load' : 'Offline - image unavailable';
+  }
+}, true);
+
+// ══════════════════════════════════════════
+// INIT
+// ══════════════════════════════════════════
+buildAll();
+</script>
+</body>
+</html>
