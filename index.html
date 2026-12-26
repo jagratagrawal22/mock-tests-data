@@ -66,7 +66,6 @@
       transition: background 0.2s, color 0.2s;
     }
 
-    /* Header */
     .header {
       position: sticky;
       top: 0;
@@ -127,14 +126,12 @@
       border-color: var(--accent);
     }
 
-    /* Main Container */
     .container {
       max-width: 1120px;
       margin: 0 auto;
       padding: 16px 14px 48px;
     }
 
-    /* Search Bar */
     .search-wrap {
       position: relative;
       margin-bottom: 14px;
@@ -179,7 +176,6 @@
     }
     .clear-btn.show { display: grid; place-items: center; }
 
-    /* Pills / Tabs */
     .pills-row {
       display: flex;
       gap: 8px;
@@ -221,7 +217,6 @@
       color: #fff;
     }
 
-    /* Series Grid */
     .series-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
@@ -273,7 +268,6 @@
       border-top: 1px dashed var(--border);
     }
 
-    /* Series Detail Header */
     .sub-header {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -299,7 +293,6 @@
     .sub-title-wrap h2 { font-size: 16px; font-weight: 800; margin-bottom: 3px; }
     .sub-title-wrap p { font-size: 12.5px; color: var(--muted); }
 
-    /* Test List */
     .section-heading {
       font-size: 13px;
       font-weight: 700;
@@ -392,11 +385,22 @@
       cursor: pointer;
     }
 
-    /* Loading & Empty */
     .state-box {
       text-align: center;
       padding: 48px 20px;
       color: var(--muted);
+    }
+    .state-box h3 { color: var(--text); margin-bottom: 8px; font-size: 16px; }
+    .retry-btn {
+      margin-top: 14px;
+      border: none;
+      background: var(--accent);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
     }
     .spinner {
       width: 34px;
@@ -409,7 +413,6 @@
     }
     @keyframes spin { to { transform: rotate(360deg); } }
 
-    /* Fullscreen Test Viewer */
     .viewer {
       position: fixed;
       inset: 0;
@@ -460,7 +463,7 @@
 
     @media (max-width: 540px) {
       .test-card { flex-direction: column; align-items: stretch; }
-      .test-actions { justify-content: flex-end; padding-top: 4px; border-top: 1px dashed var(--border); }
+      .test-actions { justify-content: flex-end; padding-top: 6px; border-top: 1px dashed var(--border); }
       .start-btn { flex: 1; text-align: center; }
     }
   </style>
@@ -490,7 +493,6 @@
     </div>
   </main>
 
-  <!-- Inbuilt Test Viewer -->
   <div class="viewer" id="viewer">
     <div class="viewer-bar">
       <button class="viewer-btn" id="closeViewer">← Back</button>
@@ -501,191 +503,567 @@
   </div>
 
   <script>
-    const THEMES = [
-      { id: 'light', label: '☀️ Light' },
-      { id: 'dark',  label: '🌙 Dark' },
-      { id: 'warm',  label: '📜 Warm' },
-      { id: 'white', label: '⬜ White' }
-    ];
+    (function () {
+      const app = document.getElementById('app');
 
-    const state = {
-      series: [],
-      seriesMap: new Map(),
-      tests: [],
-      testMap: new Map(),
-      view: 'home', // 'home' | 'series' | 'saved'
-      group: 'All',
-      search: '',
-      activeSeriesId: null,
-      activeSec: 'All',
-      activeSub: 'All',
-      seriesSearch: '',
-      pageLimit: 50,
-      saved: new Set(JSON.parse(localStorage.getItem('mt_saved') || '[]')),
-      opened: new Set(JSON.parse(localStorage.getItem('mt_opened') || '[]')),
-      viewerOpen: false
-    };
+      function showFatalError(msg) {
+        if (!app) return;
+        app.innerHTML =
+          '<div class="state-box">' +
+          '<h3>Error aa gaya</h3>' +
+          '<p style="word-break:break-word;">' + String(msg || 'Unknown error') + '</p>' +
+          '<button class="retry-btn" onclick="location.reload()">Reload</button>' +
+          '</div>';
+      }
 
-    const app = document.getElementById('app');
-    const viewer = document.getElementById('viewer');
-    const viewerFrame = document.getElementById('viewerFrame');
-    const viewerTitle = document.getElementById('viewerTitle');
-    const openNewTab = document.getElementById('openNewTab');
-    const savedToggle = document.getElementById('savedToggle');
-    const savedCountEl = document.getElementById('savedCount');
-    const themeBtn = document.getElementById('themeBtn');
+      window.addEventListener('error', function (e) {
+        showFatalError(e.message || 'Script error');
+      });
 
-    // Theme Setup
-    let themeIdx = Math.max(0, THEMES.findIndex(t => t.id === (localStorage.getItem('mt_theme') || 'light')));
-    function applyTheme() {
-      const t = THEMES[themeIdx];
-      document.documentElement.setAttribute('data-theme', t.id);
-      themeBtn.textContent = t.label;
-      localStorage.setItem('mt_theme', t.id);
-    }
-    applyTheme();
-    themeBtn.addEventListener('click', () => {
-      themeIdx = (themeIdx + 1) % THEMES.length;
+      function safeGet(key, fallback) {
+        try {
+          const val = localStorage.getItem(key);
+          return val !== null ? val : fallback;
+        } catch (e) {
+          return fallback;
+        }
+      }
+
+      function safeSet(key, val) {
+        try {
+          localStorage.setItem(key, val);
+        } catch (e) {}
+      }
+
+      function safeParseList(key) {
+        try {
+          const parsed = JSON.parse(safeGet(key, '[]'));
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      const THEMES = [
+        { id: 'light', label: '☀️ Light' },
+        { id: 'dark',  label: '🌙 Dark' },
+        { id: 'warm',  label: '📜 Warm' },
+        { id: 'white', label: '⬜ White' }
+      ];
+
+      const state = {
+        series: [],
+        seriesMap: new Map(),
+        tests: [],
+        testMap: new Map(),
+        view: 'home',
+        group: 'All',
+        search: '',
+        activeSeriesId: null,
+        activeSec: 'All',
+        activeSub: 'All',
+        seriesSearch: '',
+        pageLimit: 50,
+        saved: new Set(safeParseList('mt_saved')),
+        opened: new Set(safeParseList('mt_opened')),
+        viewerOpen: false
+      };
+
+      const viewer = document.getElementById('viewer');
+      const viewerFrame = document.getElementById('viewerFrame');
+      const viewerTitle = document.getElementById('viewerTitle');
+      const openNewTab = document.getElementById('openNewTab');
+      const savedToggle = document.getElementById('savedToggle');
+      const savedCountEl = document.getElementById('savedCount');
+      const themeBtn = document.getElementById('themeBtn');
+
+      let themeIdx = Math.max(0, THEMES.findIndex(t => t.id === safeGet('mt_theme', 'light')));
+      function applyTheme() {
+        const t = THEMES[themeIdx];
+        document.documentElement.setAttribute('data-theme', t.id);
+        themeBtn.textContent = t.label;
+        safeSet('mt_theme', t.id);
+      }
       applyTheme();
-    });
+      themeBtn.addEventListener('click', () => {
+        themeIdx = (themeIdx + 1) % THEMES.length;
+        applyTheme();
+      });
 
-    function esc(str) {
-      return String(str || '').replace(/[&<>"']/g, m => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-      }[m]));
-    }
-
-    function grpClass(g) {
-      if (g === 'SSC') return 'grp-SSC';
-      if (g === 'Railway') return 'grp-Railway';
-      if (g && g.startsWith('Police')) return 'grp-Police';
-      return 'grp-Other';
-    }
-
-    function updateSavedBadge() {
-      savedCountEl.textContent = state.saved.size;
-      savedToggle.classList.toggle('active', state.view === 'saved');
-    }
-
-    function persistSets() {
-      localStorage.setItem('mt_saved', JSON.stringify([...state.saved]));
-      localStorage.setItem('mt_opened', JSON.stringify([...state.opened]));
-      updateSavedBadge();
-    }
-
-    // Navigation with Browser Back Support
-    function goHome(push = true) {
-      state.view = 'home';
-      state.activeSeriesId = null;
-      state.pageLimit = 50;
-      if (push) history.pushState({ view: 'home' }, '');
-      updateSavedBadge();
-      render();
-      window.scrollTo({ top: 0, behavior: 'instant' });
-    }
-
-    function openSeries(sid, push = true) {
-      state.view = 'series';
-      state.activeSeriesId = sid;
-      state.activeSec = 'All';
-      state.activeSub = 'All';
-      state.seriesSearch = '';
-      state.pageLimit = 50;
-      if (push) history.pushState({ view: 'series', sid }, '');
-      updateSavedBadge();
-      render();
-      window.scrollTo({ top: 0, behavior: 'instant' });
-    }
-
-    function openSaved(push = true) {
-      state.view = state.view === 'saved' ? 'home' : 'saved';
-      state.pageLimit = 50;
-      if (push) history.pushState({ view: state.view }, '');
-      updateSavedBadge();
-      render();
-      window.scrollTo({ top: 0, behavior: 'instant' });
-    }
-
-    function openTest(testId, push = true) {
-      const test = state.testMap.get(testId);
-      if (!test) return;
-      state.opened.add(testId);
-      persistSets();
-      state.viewerOpen = true;
-      viewerTitle.textContent = test.t;
-      openNewTab.href = test.p;
-      viewerFrame.src = test.p;
-      viewer.classList.add('open');
-      document.body.style.overflow = 'hidden';
-      if (push) history.pushState({ view: 'test', id: testId }, '');
-      // Mark opened badge visually without full re-render
-      const card = app.querySelector(`[data-card-id="${testId}"] .test-meta`);
-      if (card && !card.querySelector('.done')) {
-        card.insertAdjacentHTML('beforeend', '<span class="tag done">✓ Opened</span>');
+      function esc(str) {
+        return String(str || '').replace(/[&<>"']/g, m => ({
+          '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        }[m]));
       }
-    }
 
-    function closeTestViewer() {
-      if (!state.viewerOpen) return;
-      state.viewerOpen = false;
-      viewer.classList.remove('open');
-      viewerFrame.src = 'about:blank';
-      document.body.style.overflow = '';
-    }
-
-    document.getElementById('closeViewer').addEventListener('click', () => {
-      if (history.state && history.state.view === 'test') {
-        history.back();
-      } else {
-        closeTestViewer();
+      function grpClass(g) {
+        if (g === 'SSC') return 'grp-SSC';
+        if (g === 'Railway') return 'grp-Railway';
+        if (g && g.startsWith('Police')) return 'grp-Police';
+        return 'grp-Other';
       }
-    });
 
-    document.getElementById('brandHome').addEventListener('click', () => {
-      closeTestViewer();
-      state.search = '';
-      goHome(true);
-    });
-
-    savedToggle.addEventListener('click', () => {
-      closeTestViewer();
-      openSaved(true);
-    });
-
-    window.addEventListener('popstate', (e) => {
-      if (state.viewerOpen) {
-        closeTestViewer();
-        return;
+      function updateSavedBadge() {
+        savedCountEl.textContent = state.saved.size;
+        savedToggle.classList.toggle('active', state.view === 'saved');
       }
-      const st = e.state;
-      if (!st || st.view === 'home') {
-        goHome(false);
-      } else if (st.view === 'series') {
-        openSeries(st.sid, false);
-      } else if (st.view === 'saved') {
-        state.view = 'saved';
+
+      function persistSets() {
+        safeSet('mt_saved', JSON.stringify([...state.saved]));
+        safeSet('mt_opened', JSON.stringify([...state.opened]));
+        updateSavedBadge();
+      }
+
+      function safePushState(obj) {
+        try { history.pushState(obj, ''); } catch (e) {}
+      }
+
+      function goHome(push = true) {
+        state.view = 'home';
+        state.activeSeriesId = null;
+        state.pageLimit = 50;
+        if (push) safePushState({ view: 'home' });
         updateSavedBadge();
         render();
+        window.scrollTo(0, 0);
       }
-    });
 
-    function renderTestCard(t, showSeriesName = false) {
-      const isSaved = state.saved.has(t.id);
-      const isDone = state.opened.has(t.id);
-      const ser = showSeriesName ? state.seriesMap.get(t.s) : null;
-      return `
-        <div class="test-card" data-card-id="${t.id}">
-          <div class="test-info" data-open-test="${t.id}">
-            <div class="test-title">${esc(t.t)}</div>
-            <div class="test-meta">
-              ${ser ? `<span class="tag">${esc(ser.name)}</span>` : ''}
-              ${t.sec ? `<span class="tag">🗂 ${esc(t.sec)}</span>` : ''}
-              ${t.sub ? `<span class="tag">📁 ${esc(t.sub)}</span>` : ''}
-              ${t.q ? `<span class="tag">❓ ${t.q} Qs</span>` : ''}
-              ${t.l ? `<span class="tag">🌐 ${esc(t.l)}</span>` : ''}
-              ${isDone ? `<span class="tag done">✓ Opened</span>` : ''}
+      function openSeries(sid, push = true) {
+        state.view = 'series';
+        state.activeSeriesId = sid;
+        state.activeSec = 'All';
+        state.activeSub = 'All';
+        state.seriesSearch = '';
+        state.pageLimit = 50;
+        if (push) safePushState({ view: 'series', sid });
+        updateSavedBadge();
+        render();
+        window.scrollTo(0, 0);
+      }
+
+      function openSaved(push = true) {
+        state.view = state.view === 'saved' ? 'home' : 'saved';
+        state.pageLimit = 50;
+        if (push) safePushState({ view: state.view });
+        updateSavedBadge();
+        render();
+        window.scrollTo(0, 0);
+      }
+
+      function openTest(testId, push = true) {
+        const test = state.testMap.get(testId);
+        if (!test) return;
+        state.opened.add(testId);
+        persistSets();
+        state.viewerOpen = true;
+        viewerTitle.textContent = test.t;
+        openNewTab.href = test.p;
+        viewerFrame.src = test.p;
+        viewer.classList.add('open');
+        document.body.style.overflow = 'hidden';
+        if (push) safePushState({ view: 'test', id: testId });
+        const card = app.querySelector(`[data-card-id="${testId}"] .test-meta`);
+        if (card && !card.querySelector('.done')) {
+          card.insertAdjacentHTML('beforeend', '<span class="tag done">✓ Opened</span>');
+        }
+      }
+
+      function closeTestViewer() {
+        if (!state.viewerOpen) return;
+        state.viewerOpen = false;
+        viewer.classList.remove('open');
+        viewerFrame.src = 'about:blank';
+        document.body.style.overflow = '';
+      }
+
+      document.getElementById('closeViewer').addEventListener('click', () => {
+        if (history.state && history.state.view === 'test') {
+          history.back();
+        } else {
+          closeTestViewer();
+        }
+      });
+
+      document.getElementById('brandHome').addEventListener('click', () => {
+        closeTestViewer();
+        state.search = '';
+        goHome(true);
+      });
+
+      savedToggle.addEventListener('click', () => {
+        closeTestViewer();
+        openSaved(true);
+      });
+
+      window.addEventListener('popstate', (e) => {
+        if (state.viewerOpen) {
+          closeTestViewer();
+          return;
+        }
+        const st = e.state;
+        if (!st || st.view === 'home') {
+          goHome(false);
+        } else if (st.view === 'series') {
+          openSeries(st.sid, false);
+        } else if (st.view === 'saved') {
+          state.view = 'saved';
+          updateSavedBadge();
+          render();
+        }
+      });
+
+      function renderTestCard(t, showSeriesName = false) {
+        const isSaved = state.saved.has(t.id);
+        const isDone = state.opened.has(t.id);
+        const ser = showSeriesName ? state.seriesMap.get(t.s) : null;
+        return `
+          <div class="test-card" data-card-id="${t.id}">
+            <div class="test-info" data-open-test="${t.id}">
+              <div class="test-title">${esc(t.t)}</div>
+              <div class="test-meta">
+                ${ser ? `<span class="tag">${esc(ser.name)}</span>` : ''}
+                ${t.sec ? `<span class="tag">🗂 ${esc(t.sec)}</span>` : ''}
+                ${t.sub ? `<span class="tag">📁 ${esc(t.sub)}</span>` : ''}
+                ${t.q ? `<span class="tag">❓ ${t.q} Qs</span>` : ''}
+                ${t.l ? `<span class="tag">🌐 ${esc(t.l)}</span>` : ''}
+                ${isDone ? `<span class="tag done">✓ Opened</span>` : ''}
+              </div>
+            </div>
+            <div class="test-actions">
+              <button class="bm-btn ${isSaved ? 'saved' : ''}" data-bm="${t.id}" title="Save Test">${isSaved ? '★' : '☆'}</button>
+              <button class="start-btn" data-open-test="${t.id}">Start Test →</button>
             </div>
           </div>
-          <div class="test-actions">
-            <button class="bm-btn ${isSaved ? 'saved' : ''}" data-bm="${t.id}" title="Save Test">${isSaved ? '★' : '☆'}</button>
-            <button class="start-btn" data-open-test="${t.id}">Start Test
+        `;
+      }
+
+      function renderHome() {
+        const q = state.search.trim().toLowerCase();
+        const groupOrder = ['SSC', 'Railway', 'Police & Defence', 'Other Exams'];
+        const presentGroups = groupOrder.filter(g => state.series.some(s => s.group === g));
+        const allGroups = ['All', ...presentGroups];
+
+        let html = `
+          <div class="search-wrap">
+            <span class="search-icon">🔍</span>
+            <input id="globalSearch" class="search-input" type="search" placeholder="Search exam, chapter, maths, CGL, NTPC..." value="${esc(state.search)}" />
+            <button id="clearGlobal" class="clear-btn ${q ? 'show' : ''}">✕</button>
+          </div>
+        `;
+
+        if (!q) {
+          html += `<div class="pills-row">`;
+          for (const g of allGroups) {
+            const cnt = g === 'All'
+              ? state.series.length
+              : state.series.filter(s => s.group === g).length;
+            html += `<button class="pill ${state.group === g ? 'active' : ''}" data-group="${esc(g)}">${esc(g)} <span class="cnt">${cnt}</span></button>`;
+          }
+          html += `</div>`;
+
+          const list = state.group === 'All'
+            ? state.series
+            : state.series.filter(s => s.group === state.group);
+
+          html += `<div class="series-grid">`;
+          for (const s of list) {
+            html += `
+              <div class="series-card" data-open-series="${s.id}">
+                <div>
+                  <div class="series-top">
+                    <span class="grp-badge ${grpClass(s.group)}">${esc(s.group)}</span>
+                    <span class="series-count">${s.count} Tests</span>
+                  </div>
+                  <div class="series-name" style="margin-top:10px;">${esc(s.name)}</div>
+                </div>
+                <div class="series-foot">
+                  <span>Open Test Series</span>
+                  <span>→</span>
+                </div>
+              </div>
+            `;
+          }
+          html += `</div>`;
+        } else {
+          const matchedSeries = state.series.filter(s => s.name.toLowerCase().includes(q));
+          const matchedTests = state.tests.filter(t =>
+            (t.t || '').toLowerCase().includes(q) ||
+            (t.sec || '').toLowerCase().includes(q) ||
+            (t.sub || '').toLowerCase().includes(q)
+          );
+
+          if (matchedSeries.length) {
+            html += `<div class="section-heading">Matching Series (${matchedSeries.length})</div><div class="series-grid">`;
+            for (const s of matchedSeries.slice(0, 8)) {
+              html += `
+                <div class="series-card" data-open-series="${s.id}">
+                  <div>
+                    <div class="series-top">
+                      <span class="grp-badge ${grpClass(s.group)}">${esc(s.group)}</span>
+                      <span class="series-count">${s.count} Tests</span>
+                    </div>
+                    <div class="series-name" style="margin-top:8px;">${esc(s.name)}</div>
+                  </div>
+                  <div class="series-foot"><span>Open Series</span><span>→</span></div>
+                </div>
+              `;
+            }
+            html += `</div>`;
+          }
+
+          html += `<div class="section-heading">Matching Tests (${matchedTests.length})</div>`;
+          if (!matchedTests.length) {
+            html += `<div class="state-box"><p>Koi mock test nahi mila. Alag keyword try karein.</p></div>`;
+          } else {
+            const shown = matchedTests.slice(0, state.pageLimit);
+            html += `<div class="test-list">${shown.map(t => renderTestCard(t, true)).join('')}</div>`;
+            if (matchedTests.length > state.pageLimit) {
+              html += `<button class="load-more-btn" id="loadMoreBtn">Load More (${matchedTests.length - state.pageLimit} more)</button>`;
+            }
+          }
+        }
+
+        app.innerHTML = html;
+        bindHomeInputs();
+      }
+
+      function renderSeries() {
+        const ser = state.seriesMap.get(state.activeSeriesId);
+        if (!ser) return goHome(false);
+
+        const seriesTests = state.tests.filter(t => t.s === ser.id);
+
+        const secCounts = new Map();
+        for (const t of seriesTests) {
+          const key = t.sec || 'General';
+          secCounts.set(key, (secCounts.get(key) || 0) + 1);
+        }
+        const sections = ['All', ...secCounts.keys()];
+
+        let filtered = state.activeSec === 'All'
+          ? seriesTests
+          : seriesTests.filter(t => (t.sec || 'General') === state.activeSec);
+
+        const subCounts = new Map();
+        for (const t of filtered) {
+          if (t.sub) subCounts.set(t.sub, (subCounts.get(t.sub) || 0) + 1);
+        }
+        const subs = subCounts.size > 1 ? ['All', ...subCounts.keys()] : [];
+
+        if (subs.length && state.activeSub !== 'All') {
+          filtered = filtered.filter(t => t.sub === state.activeSub);
+        }
+
+        const sq = state.seriesSearch.trim().toLowerCase();
+        if (sq) {
+          filtered = filtered.filter(t =>
+            (t.t || '').toLowerCase().includes(sq) ||
+            (t.sec || '').toLowerCase().includes(sq) ||
+            (t.sub || '').toLowerCase().includes(sq)
+          );
+        }
+
+        let html = `
+          <div class="sub-header">
+            <button class="back-btn" id="seriesBack">← Back</button>
+            <div class="sub-title-wrap">
+              <h2>${esc(ser.name)}</h2>
+              <p>${esc(ser.group)} • ${ser.count} Total Tests</p>
+            </div>
+          </div>
+
+          <div class="search-wrap">
+            <span class="search-icon">🔍</span>
+            <input id="seriesSearch" class="search-input" type="search" placeholder="Is series mein test ya chapter search karein..." value="${esc(state.seriesSearch)}" />
+            <button id="clearSeries" class="clear-btn ${sq ? 'show' : ''}">✕</button>
+          </div>
+        `;
+
+        if (sections.length > 2) {
+          html += `<div class="pills-row">`;
+          for (const sec of sections) {
+            const cnt = sec === 'All' ? seriesTests.length : secCounts.get(sec);
+            html += `<button class="pill ${state.activeSec === sec ? 'active' : ''}" data-sec="${esc(sec)}">${esc(sec)} <span class="cnt">${cnt}</span></button>`;
+          }
+          html += `</div>`;
+        }
+
+        if (subs.length) {
+          html += `<div class="pills-row">`;
+          for (const sub of subs) {
+            const cnt = sub === 'All' ? (state.activeSec === 'All' ? seriesTests.length : secCounts.get(state.activeSec)) : subCounts.get(sub);
+            html += `<button class="pill ${state.activeSub === sub ? 'active' : ''}" data-sub="${esc(sub)}">📁 ${esc(sub)} <span class="cnt">${cnt}</span></button>`;
+          }
+          html += `</div>`;
+        }
+
+        html += `<div class="section-heading">Showing ${filtered.length} Tests</div>`;
+
+        if (!filtered.length) {
+          html += `<div class="state-box"><p>Is filter mein koi test nahi mila.</p></div>`;
+        } else {
+          const shown = filtered.slice(0, state.pageLimit);
+          html += `<div class="test-list">${shown.map(t => renderTestCard(t, false)).join('')}</div>`;
+          if (filtered.length > state.pageLimit) {
+            html += `<button class="load-more-btn" id="loadMoreBtn">Load More (${filtered.length - state.pageLimit} more)</button>`;
+          }
+        }
+
+        app.innerHTML = html;
+        bindSeriesInputs();
+      }
+
+      function renderSaved() {
+        const savedList = state.tests.filter(t => state.saved.has(t.id));
+        let html = `
+          <div class="sub-header">
+            <button class="back-btn" id="seriesBack">← Back</button>
+            <div class="sub-title-wrap">
+              <h2>★ Saved Mock Tests</h2>
+              <p>${savedList.length} Bookmarked Tests</p>
+            </div>
+          </div>
+        `;
+        if (!savedList.length) {
+          html += `<div class="state-box"><p>Abhi koi test bookmark nahi kiya gaya hai. Kisi bhi test par ☆ dabakar save karein.</p></div>`;
+        } else {
+          html += `<div class="test-list">${savedList.map(t => renderTestCard(t, true)).join('')}</div>`;
+        }
+        app.innerHTML = html;
+        const bk = document.getElementById('seriesBack');
+        if (bk) bk.addEventListener('click', () => goHome(true));
+      }
+
+      let searchTimer = null;
+      function bindHomeInputs() {
+        const inp = document.getElementById('globalSearch');
+        const clr = document.getElementById('clearGlobal');
+        if (!inp) return;
+        inp.addEventListener('input', () => {
+          clearTimeout(searchTimer);
+          searchTimer = setTimeout(() => {
+            state.search = inp.value;
+            state.pageLimit = 50;
+            const pos = inp.selectionStart;
+            renderHome();
+            const newInp = document.getElementById('globalSearch');
+            if (newInp) { newInp.focus(); try { newInp.setSelectionRange(pos, pos); } catch (e) {} }
+          }, 180);
+        });
+        clr.addEventListener('click', () => {
+          state.search = '';
+          state.pageLimit = 50;
+          renderHome();
+        });
+      }
+
+      function bindSeriesInputs() {
+        const bk = document.getElementById('seriesBack');
+        if (bk) bk.addEventListener('click', () => goHome(true));
+        const inp = document.getElementById('seriesSearch');
+        const clr = document.getElementById('clearSeries');
+        if (!inp) return;
+        inp.addEventListener('input', () => {
+          clearTimeout(searchTimer);
+          searchTimer = setTimeout(() => {
+            state.seriesSearch = inp.value;
+            state.pageLimit = 50;
+            const pos = inp.selectionStart;
+            renderSeries();
+            const newInp = document.getElementById('seriesSearch');
+            if (newInp) { newInp.focus(); try { newInp.setSelectionRange(pos, pos); } catch (e) {} }
+          }, 180);
+        });
+        clr.addEventListener('click', () => {
+          state.seriesSearch = '';
+          state.pageLimit = 50;
+          renderSeries();
+        });
+      }
+
+      function render() {
+        if (state.view === 'home') renderHome();
+        else if (state.view === 'series') renderSeries();
+        else if (state.view === 'saved') renderSaved();
+      }
+
+      app.addEventListener('click', (e) => {
+        const grpBtn = e.target.closest('[data-group]');
+        if (grpBtn) {
+          state.group = grpBtn.dataset.group;
+          renderHome();
+          return;
+        }
+        const serCard = e.target.closest('[data-open-series]');
+        if (serCard) {
+          openSeries(Number(serCard.dataset.openSeries), true);
+          return;
+        }
+        const secBtn = e.target.closest('[data-sec]');
+        if (secBtn) {
+          state.activeSec = secBtn.dataset.sec;
+          state.activeSub = 'All';
+          state.pageLimit = 50;
+          renderSeries();
+          return;
+        }
+        const subBtn = e.target.closest('[data-sub]');
+        if (subBtn) {
+          state.activeSub = subBtn.dataset.sub;
+          state.pageLimit = 50;
+          renderSeries();
+          return;
+        }
+        const bmBtn = e.target.closest('[data-bm]');
+        if (bmBtn) {
+          e.stopPropagation();
+          const id = Number(bmBtn.dataset.bm);
+          if (state.saved.has(id)) state.saved.delete(id);
+          else state.saved.add(id);
+          persistSets();
+          bmBtn.classList.toggle('saved', state.saved.has(id));
+          bmBtn.textContent = state.saved.has(id) ? '★' : '☆';
+          if (state.view === 'saved') renderSaved();
+          return;
+        }
+        const openBtn = e.target.closest('[data-open-test]');
+        if (openBtn) {
+          openTest(Number(openBtn.dataset.openTest), true);
+          return;
+        }
+        if (e.target.id === 'loadMoreBtn') {
+          state.pageLimit += 50;
+          render();
+        }
+      });
+
+      async function init() {
+        updateSavedBadge();
+        try {
+          const res = await fetch('./data.json', { cache: 'no-cache' });
+          if (!res.ok) throw new Error('data.json HTTP ' + res.status);
+          const text = await res.text();
+          let data;
+          try {
+            data = JSON.parse(text);
+          } catch (pe) {
+            throw new Error('data.json valid JSON nahi hai (shuruat: ' + text.slice(0, 60) + ')');
+          }
+          state.series = data.series || [];
+          state.tests = data.tests || [];
+          state.series.forEach(s => state.seriesMap.set(s.id, s));
+          state.tests.forEach(t => state.testMap.set(t.id, t));
+          document.getElementById('totalSubtitle').textContent =
+            `${state.tests.length.toLocaleString()} Tests • ${state.series.length} Series`;
+          try { history.replaceState({ view: 'home' }, ''); } catch (e) {}
+          render();
+        } catch (err) {
+          showFatalError('data.json load error: ' + (err && err.message ? err.message : err));
+        }
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>
