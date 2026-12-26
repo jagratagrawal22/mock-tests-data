@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Mock Test Hub — 4100+ Free Mock Tests</title>
+  <style>
+    :root {
+      --bg: #f3f5f9;
+      --surface: #ffffff;
+      --surface-2: #eef2f7;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --accent-text: #1d4ed8;
+      --success: #10b981;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+      --radius: 14px;
+    }
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --border: #1f2937;
+      --accent: #3b82f6;
+      --accent-soft: rgba(59, 130, 246, 0.16);
+      --accent-text: #93c5fd;
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    }
+    [data-theme="warm"] {
+      --bg: #f6f1e7;
+      --surface: #fffdf8;
+      --surface-2: #efe7d8;
+      --text: #2c241b;
+      --muted: #786958;
+      --border: #e5dac6;
+      --accent: #b45309;
+      --accent-soft: #fef3c7;
+      --accent-text: #92400e;
+      --shadow: 0 2px 10px rgba(66, 48, 25, 0.07);
+    }
+    [data-theme="white"] {
+      --bg: #ffffff;
+      --surface: #ffffff;
+      --surface-2: #f4f4f5;
+      --text: #09090b;
+      --muted: #71717a;
+      --border: #e4e4e7;
+      --accent: #18181b;
+      --accent-soft: #f4f4f5;
+      --accent-text: #18181b;
+      --shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.45;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    /* Header */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      box-shadow: var(--shadow);
+    }
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #2563eb, #4f46e5);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+    .brand-text h1 { font-size: 16px; font-weight: 800; letter-spacing: -0.2px; }
+    .brand-text p { font-size: 11.5px; color: var(--muted); }
+
+    .header-actions { display: flex; align-items: center; gap: 8px; }
+    .icon-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 7px 11px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: transform 0.12s, border-color 0.15s;
+    }
+    .icon-btn:active { transform: scale(0.96); }
+    .icon-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 16px 14px 48px;
+    }
+
+    /* Search Bar */
+    .search-wrap {
+      position: relative;
+      margin-bottom: 14px;
+    }
+    .search-input {
+      width: 100%;
+      padding: 13px 42px 13px 42px;
+      border-radius: 13px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 14.5px;
+      outline: none;
+      box-shadow: var(--shadow);
+      transition: border-color 0.2s;
+    }
+    .search-input:focus { border-color: var(--accent); }
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      font-size: 16px;
+      pointer-events: none;
+    }
+    .clear-btn {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: var(--surface-2);
+      color: var(--muted);
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: none;
+      font-size: 14px;
+      line-height: 1;
+    }
+    .clear-btn.show { display: grid; place-items: center; }
+
+    /* Pills / Tabs */
+    .pills-row {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+      scrollbar-width: none;
+    }
+    .pills-row::-webkit-scrollbar { display: none; }
+    .pill {
+      flex-shrink: 0;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s;
+    }
+    .pill .cnt {
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--muted);
+    }
+    .pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .pill.active .cnt {
+      background: rgba(255, 255, 255, 0.22);
+      color: #fff;
+    }
+
+    /* Series Grid */
+    .series-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 12px;
+    }
+    .series-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: transform 0.15s, border-color 0.15s;
+    }
+    .series-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .series-card:active { transform: scale(0.99); }
+    .series-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .grp-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+    .grp-SSC { background: #dbeafe; color: #1d4ed8; }
+    .grp-Railway { background: #ffedd5; color: #c2410c; }
+    .grp-Police { background: #dcfce7; color: #15803d; }
+    .grp-Other { background: #f3e8ff; color: #7e22ce; }
+    [data-theme="dark"] .grp-SSC { background: rgba(37,99,235,0.22); color: #93c5fd; }
+    [data-theme="dark"] .grp-Railway { background: rgba(234,88,12,0.22); color: #fdba74; }
+    [data-theme="dark"] .grp-Police { background: rgba(22,163,74,0.22); color: #86efac; }
+    [data-theme="dark"] .grp-Other { background: rgba(147,51,234,0.22); color: #d8b4fe; }
+
+    .series-count { font-size: 12.5px; font-weight: 700; color: var(--muted); }
+    .series-name { font-size: 15px; font-weight: 700; color: var(--text); }
+    .series-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+      color: var(--accent-text);
+      font-weight: 600;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+    }
+
+    /* Series Detail Header */
+    .sub-header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      box-shadow: var(--shadow);
+    }
+    .back-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .sub-title-wrap h2 { font-size: 16px; font-weight: 800; margin-bottom: 3px; }
+    .sub-title-wrap p { font-size: 12.5px; color: var(--muted); }
+
+    /* Test List */
+    .section-heading {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin: 14px 2px 10px;
+    }
+    .test-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .test-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 13px 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .test-info { flex: 1; min-width: 0; cursor: pointer; }
+    .test-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 6px;
+      word-break: break-word;
+    }
+    .test-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .tag {
+      font-size: 11.5px;
+      padding: 2px 8px;
+      border-radius: 7px;
+      background: var(--surface-2);
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .tag.done {
+      background: rgba(16, 185, 129, 0.14);
+      color: #059669;
+    }
+    [data-theme="dark"] .tag.done { color: #34d399; }
+
+    .test-actions { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
+    .bm-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--muted);
+      font-size: 16px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+    .bm-btn.saved { color: #eab308; border-color: #eab308; background: rgba(234, 179, 8, 0.12); }
+    .start-btn {
+      border: none;
+      background: var(--accent);
+      color: #fff;
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .start-btn:active { opacity: 0.88; }
+
+    .load-more-btn {
+      width: 100%;
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--accent-text);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Loading & Empty */
+    .state-box {
+      text-align: center;
+      padding: 48px 20px;
+      color: var(--muted);
+    }
+    .spinner {
+      width: 34px;
+      height: 34px;
+      border: 3.5px solid var(--border);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      margin: 0 auto 12px;
+      animation: spin 0.75s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Fullscreen Test Viewer */
+    .viewer {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: #fff;
+      display: none;
+      flex-direction: column;
+    }
+    .viewer.open { display: flex; }
+    .viewer-bar {
+      height: 48px;
+      background: #111827;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 12px;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .viewer-btn {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 11px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .viewer-title {
+      font-size: 13px;
+      font-weight: 600;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      flex: 1;
+      text-align: center;
+    }
+    .viewer-frame {
+      flex: 1;
+      width: 100%;
+      border: none;
+      background: #fff;
+    }
+
+    @media (max-width: 540px) {
+      .test-card { flex-direction: column; align-items: stretch; }
+      .test-actions { justify-content: flex-end; padding-top: 4px; border-top: 1px dashed var(--border); }
+      .start-btn { flex: 1; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="header-inner">
+      <div class="brand" id="brandHome">
+        <div class="brand-icon">M</div>
+        <div class="brand-text">
+          <h1>Mock Test Hub</h1>
+          <p id="totalSubtitle">Loading tests...</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn" id="savedToggle" title="Saved Tests">★ <span id="savedCount">0</span></button>
+        <button class="icon-btn" id="themeBtn" title="Change Theme">☀️ Light</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="app">
+    <div class="state-box">
+      <div class="spinner"></div>
+      <p>Mock tests load ho rahe hain...</p>
+    </div>
+  </main>
+
+  <!-- Inbuilt Test Viewer -->
+  <div class="viewer" id="viewer">
+    <div class="viewer-bar">
+      <button class="viewer-btn" id="closeViewer">← Back</button>
+      <div class="viewer-title" id="viewerTitle">Mock Test</div>
+      <a class="viewer-btn" id="openNewTab" target="_blank" rel="noopener">New Tab ↗</a>
+    </div>
+    <iframe class="viewer-frame" id="viewerFrame"></iframe>
+  </div>
+
+  <script>
+    const THEMES = [
+      { id: 'light', label: '☀️ Light' },
+      { id: 'dark',  label: '🌙 Dark' },
+      { id: 'warm',  label: '📜 Warm' },
+      { id: 'white', label: '⬜ White' }
+    ];
+
+    const state = {
+      series: [],
+      seriesMap: new Map(),
+      tests: [],
+      testMap: new Map(),
+      view: 'home', // 'home' | 'series' | 'saved'
+      group: 'All',
+      search: '',
+      activeSeriesId: null,
+      activeSec: 'All',
+      activeSub: 'All',
+      seriesSearch: '',
+      pageLimit: 50,
+      saved: new Set(JSON.parse(localStorage.getItem('mt_saved') || '[]')),
+      opened: new Set(JSON.parse(localStorage.getItem('mt_opened') || '[]')),
+      viewerOpen: false
+    };
+
+    const app = document.getElementById('app');
+    const viewer = document.getElementById('viewer');
+    const viewerFrame = document.getElementById('viewerFrame');
+    const viewerTitle = document.getElementById('viewerTitle');
+    const openNewTab = document.getElementById('openNewTab');
+    const savedToggle = document.getElementById('savedToggle');
+    const savedCountEl = document.getElementById('savedCount');
+    const themeBtn = document.getElementById('themeBtn');
+
+    // Theme Setup
+    let themeIdx = Math.max(0, THEMES.findIndex(t => t.id === (localStorage.getItem('mt_theme') || 'light')));
+    function applyTheme() {
+      const t = THEMES[themeIdx];
+      document.documentElement.setAttribute('data-theme', t.id);
+      themeBtn.textContent = t.label;
+      localStorage.setItem('mt_theme', t.id);
+    }
+    applyTheme();
+    themeBtn.addEventListener('click', () => {
+      themeIdx = (themeIdx + 1) % THEMES.length;
+      applyTheme();
+    });
+
+    function esc(str) {
+      return String(str || '').replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    function grpClass(g) {
+      if (g === 'SSC') return 'grp-SSC';
+      if (g === 'Railway') return 'grp-Railway';
+      if (g && g.startsWith('Police')) return 'grp-Police';
+      return 'grp-Other';
+    }
+
+    function updateSavedBadge() {
+      savedCountEl.textContent = state.saved.size;
+      savedToggle.classList.toggle('active', state.view === 'saved');
+    }
+
+    function persistSets() {
+      localStorage.setItem('mt_saved', JSON.stringify([...state.saved]));
+      localStorage.setItem('mt_opened', JSON.stringify([...state.opened]));
+      updateSavedBadge();
+    }
+
+    // Navigation with Browser Back Support
+    function goHome(push = true) {
+      state.view = 'home';
+      state.activeSeriesId = null;
+      state.pageLimit = 50;
+      if (push) history.pushState({ view: 'home' }, '');
+      updateSavedBadge();
+      render();
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    function openSeries(sid, push = true) {
+      state.view = 'series';
+      state.activeSeriesId = sid;
+      state.activeSec = 'All';
+      state.activeSub = 'All';
+      state.seriesSearch = '';
+      state.pageLimit = 50;
+      if (push) history.pushState({ view: 'series', sid }, '');
+      updateSavedBadge();
+      render();
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    function openSaved(push = true) {
+      state.view = state.view === 'saved' ? 'home' : 'saved';
+      state.pageLimit = 50;
+      if (push) history.pushState({ view: state.view }, '');
+      updateSavedBadge();
+      render();
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    function openTest(testId, push = true) {
+      const test = state.testMap.get(testId);
+      if (!test) return;
+      state.opened.add(testId);
+      persistSets();
+      state.viewerOpen = true;
+      viewerTitle.textContent = test.t;
+      openNewTab.href = test.p;
+      viewerFrame.src = test.p;
+      viewer.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      if (push) history.pushState({ view: 'test', id: testId }, '');
+      // Mark opened badge visually without full re-render
+      const card = app.querySelector(`[data-card-id="${testId}"] .test-meta`);
+      if (card && !card.querySelector('.done')) {
+        card.insertAdjacentHTML('beforeend', '<span class="tag done">✓ Opened</span>');
+      }
+    }
+
+    function closeTestViewer() {
+      if (!state.viewerOpen) return;
+      state.viewerOpen = false;
+      viewer.classList.remove('open');
+      viewerFrame.src = 'about:blank';
+      document.body.style.overflow = '';
+    }
+
+    document.getElementById('closeViewer').addEventListener('click', () => {
+      if (history.state && history.state.view === 'test') {
+        history.back();
+      } else {
+        closeTestViewer();
+      }
+    });
+
+    document.getElementById('brandHome').addEventListener('click', () => {
+      closeTestViewer();
+      state.search = '';
+      goHome(true);
+    });
+
+    savedToggle.addEventListener('click', () => {
+      closeTestViewer();
+      openSaved(true);
+    });
+
+    window.addEventListener('popstate', (e) => {
+      if (state.viewerOpen) {
+        closeTestViewer();
+        return;
+      }
+      const st = e.state;
+      if (!st || st.view === 'home') {
+        goHome(false);
+      } else if (st.view === 'series') {
+        openSeries(st.sid, false);
+      } else if (st.view === 'saved') {
+        state.view = 'saved';
+        updateSavedBadge();
+        render();
+      }
+    });
+
+    function renderTestCard(t, showSeriesName = false) {
+      const isSaved = state.saved.has(t.id);
+      const isDone = state.opened.has(t.id);
+      const ser = showSeriesName ? state.seriesMap.get(t.s) : null;
+      return `
+        <div class="test-card" data-card-id="${t.id}">
+          <div class="test-info" data-open-test="${t.id}">
+            <div class="test-title">${esc(t.t)}</div>
+            <div class="test-meta">
+              ${ser ? `<span class="tag">${esc(ser.name)}</span>` : ''}
+              ${t.sec ? `<span class="tag">🗂 ${esc(t.sec)}</span>` : ''}
+              ${t.sub ? `<span class="tag">📁 ${esc(t.sub)}</span>` : ''}
+              ${t.q ? `<span class="tag">❓ ${t.q} Qs</span>` : ''}
+              ${t.l ? `<span class="tag">🌐 ${esc(t.l)}</span>` : ''}
+              ${isDone ? `<span class="tag done">✓ Opened</span>` : ''}
+            </div>
+          </div>
+          <div class="test-actions">
+            <button class="bm-btn ${isSaved ? 'saved' : ''}" data-bm="${t.id}" title="Save Test">${isSaved ? '★' : '☆'}</button>
+            <button class="start-btn" data-open-test="${t.id}">Start Test
